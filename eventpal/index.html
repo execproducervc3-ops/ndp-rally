@@ -148,17 +148,21 @@ const loadPlayer = () => { if (document.getElementById("v").getAttribute("src") 
   const play = (f, then) => { curF = f; A.onended = () => setTimeout(then, 450); A.muted = false; A.volume = 1; A.src = new URL("intro/audio/" + f + ".mp3?v=5", location.href).href;
     const p = A.play(); if (p && p.catch) p.catch(() => { hint.hidden = false; waitTap = () => { hint.hidden = true; waitTap = null; A.play().catch(then); }; }); };
   box.addEventListener("pointerdown", e => { if (waitTap && e.target !== skip) waitTap(); });
-  const close = () => { if (done) return; done = true; try { A.pause(); } catch (_) {} A.onended = null; box.classList.add("gone"); setTimeout(() => { box.hidden = true; cancelAnimationFrame(raf); }, 650);
+  const close = () => { if (done) return; done = true; setTimeout(() => window.EP_INTRO.onclose && window.EP_INTRO.onclose(), 0); try { A.pause(); } catch (_) {} A.onended = null; box.classList.add("gone"); setTimeout(() => { box.hidden = true; cancelAnimationFrame(raf); }, 650);
     try { localStorage.setItem("ep-intro-seen", "1"); } catch (_) {} loadPlayer(); };
   const next = () => { cur++; if (cur >= SEGS.length) return close(); const s = SEGS[cur]; say(s.h, s.p); play("s" + cur, next); };
   const start = () => { btns.innerHTML = ""; say("", "Hi, I am AVA. I look after events with Event Pal."); glow(); play("greet", next); };
   const open = () => { done = false; cur = -1; box.hidden = false; box.classList.remove("gone"); orb.style.setProperty("--lv", 0); start(); };
   skip.onclick = close;
+  // for talking to AVA (talk/ava-talk.js): stop her scripted intro when the visitor taps her, and close it on request
+  window.EP_INTRO = { close, onclose: null, waiting: () => !!waitTap,
+    stop: () => { if (done) return; cur = SEGS.length; A.onended = null; try { A.pause(); } catch (_) {} hint.hidden = true; waitTap = null; } };
   addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
   // The intro runs inside the Wix embed too (that is where visitors meet it); ?nointro turns it off.
   if (/[?&]nointro\b/.test(location.search)) { box.hidden = true; loadPlayer(); } else open();
   const r = document.getElementById("replayIntro"); if (r) r.onclick = () => { try { EP_AUDIO.pause(); } catch (_) {} open(); };
 })();
 </script>
+<script src="talk/ava-talk.js?v=1"></script>
 </body>
 </html>
