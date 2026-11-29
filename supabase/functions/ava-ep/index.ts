@@ -99,9 +99,11 @@ Deno.serve(async (req) => {
       method: "POST", headers: { "content-type": "application/json", "x-monitor-key": key },
       body: JSON.stringify({ app: "Event Pal website", from: { name, role: "Visitor", business: "rohanbullock.com/ep" },
         screen: "Website enquiry", text: `Event Pal: ${kind}\nName: ${name}\nContact: ${reach}\nEvent: ${event || "-"}\n${e.kind === "consult" ? "Best times" : "Event date"}: ${when || "-"}` }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20000),
     }).catch(() => null);
-    return r && r.ok ? json({ ok: true }, origin) : json({ ok: false, error: "That didn't go through. Please try again in a moment." }, origin, 502);
+    if (r && r.ok) return json({ ok: true }, origin);
+    console.log("contact-admin answered", r ? r.status : "nothing", r ? (await r.text()).slice(0, 200) : "");
+    return json({ ok: false, error: "That didn't go through. Please try again in a moment.", why: r ? r.status : 0 }, origin, 502);
   }
 
   const said = clean(b.said, 300);

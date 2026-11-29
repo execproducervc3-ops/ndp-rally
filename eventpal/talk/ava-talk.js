@@ -181,7 +181,7 @@
     mode("think");
     let out = null;
     try {
-      const r = await fetch(BRAIN, { method: "POST", headers: { "content-type": "application/json" },
+      const r = await fetch(BRAIN, { method: "POST", headers: { "content-type": "text/plain" },
         body: JSON.stringify({ said: text, history: history.slice(-7, -1), video: curVideo(), step: curStep(), playing: isPlaying() }), signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined });
       if (r.ok) out = await r.json();
     } catch (_) {}
@@ -251,7 +251,7 @@
     const enquiry = { kind: f.dataset.kind, name: f.name.value, phone: f.phone.value, event: f.event.value, when: f.when.value };
     btn.disabled = true; btn.textContent = "Sending…";
     let ok = false, msg = "That didn't go through. Please try again in a moment.";
-    try { const r = await fetch(BRAIN, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ enquiry }) }); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok; if (j.error) msg = j.error; } catch (_) {}
+    try { const r = await fetch(BRAIN, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ enquiry }) }); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok; if (j.error) msg = j.error; } catch (_) {}
     if (ok) { show({ html: "" }); say(["thanks"]); return; }
     btn.disabled = false; btn.textContent = f.dataset.kind === "consult" ? "Request consultation" : "Send me information"; err.hidden = false; err.textContent = msg;
   }
