@@ -9,7 +9,8 @@
 //
 // Public (the page can't keep a secret), so: only from the Event Pal page's addresses, small inputs,
 // a per-visitor rate limit, and a short answer budget.
-// Secrets: ANTHROPIC_API_KEY (needed for understanding), MONITOR_KEY (optional, for enquiries).
+// Secrets: ANTHROPIC_API_KEY (needed for understanding), MONITOR_KEY (Telegram alerts via AVA). Enquiries are always
+// saved first to the private table ep_enquiries, so none are lost if Telegram isn't working.
 const PAGES = "https://execproducervc3-ops.github.io/ndp-rally/eventpal/talk/";
 const ALLOWED = [/^https:\/\/([a-z0-9-]+\.)*rohanbullock\.com$/, /^https:\/\/execproducervc3-ops\.github\.io$/, /^https:\/\/([a-z0-9-]+\.)*filesusr\.com$/, /^https:\/\/([a-z0-9-]+\.)*wixsite\.com$/, /^https:\/\/askvincy\.com$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 const cors = (origin: string) => ({ "Access-Control-Allow-Origin": origin || "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" });
@@ -93,16 +94,23 @@ Deno.serve(async (req) => {
     const e = b.enquiry, kind = e.kind === "consult" ? "Consultation request" : "Information request";
     const name = clean(e.name, 60), reach = clean(e.phone, 60), event = clean(e.event, 300), when = clean(e.when, 60);
     if (!name || !(reach.replace(/\D/g, "").length >= 7 || /^\S+@\S+\.\S+$/.test(reach))) return json({ error: "Please add your name and a phone number or email." }, origin, 400);
+    // 1. keep it, whatever happens next (Supabase table ep_enquiries, private)
+    const SB = Deno.env.get("SUPABASE_URL") || "", SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+    const db = (path: string, init: RequestInit) => fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: SR, Authorization: `Bearer ${SR}`, "content-type": "application/json", ...(init.headers || {}) } }).catch(() => null);
+    const saved = SB && SR ? await db("ep_enquiries", { method: "POST", headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ kind: e.kind === "consult" ? "consult" : "info", name, contact: reach, event: event || null, timing: when || null }) }) : null;
+    const row = saved && saved.ok ? (await saved.json())[0] : null;
+    // 2. tell Rohan on Telegram, through AVA's admin channel
     const key = Deno.env.get("MONITOR_KEY") || "";
-    if (!key) return json({ ok: false, error: "That isn't switched on yet. Please try again later." }, origin, 503);
-    const r = await fetch("https://askvincy.com/api/contact-admin", {
+    const r = key ? await fetch("https://askvincy.com/api/contact-admin", {
       method: "POST", headers: { "content-type": "application/json", "x-monitor-key": key },
       body: JSON.stringify({ app: "Event Pal website", from: { name, role: "Visitor", business: "rohanbullock.com/ep" },
         screen: "Website enquiry", text: `Event Pal: ${kind}\nName: ${name}\nContact: ${reach}\nEvent: ${event || "-"}\n${e.kind === "consult" ? "Best times" : "Event date"}: ${when || "-"}` }),
       signal: AbortSignal.timeout(20000),
-    }).catch(() => null);
-    if (r && r.ok) return json({ ok: true }, origin);
-    console.log("contact-admin answered", r ? r.status : "nothing", r ? (await r.text()).slice(0, 200) : "");
+    }).catch(() => null) : null;
+    if (r && r.ok && row) await db(`ep_enquiries?id=eq.${row.id}`, { method: "PATCH", body: JSON.stringify({ sent_to_telegram: true }) });
+    if (!(r && r.ok)) console.log("contact-admin answered", r ? r.status : "nothing", r ? (await r.text()).slice(0, 200) : "");
+    if (row || (r && r.ok)) return json({ ok: true }, origin);
     return json({ ok: false, error: "That didn't go through. Please try again in a moment.", why: r ? r.status : 0 }, origin, 502);
   }
 
