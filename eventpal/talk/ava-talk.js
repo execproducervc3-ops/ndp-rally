@@ -2,12 +2,12 @@
 // Tap her disc (on the intro screen, or the small one that stays in the corner afterwards) and speak, or type.
 // She answers with her own recorded lines and drives the player: "show me the sport one", "how do outlets work?"
 // (she jumps to that step and its narration explains it), "pause", "carry on", "can someone call me?".
+// When someone's interested she asks: more information, or schedule a consultation? and takes their details.
 // What she says comes only from talk/lines.json. Understanding comes from the ava-ep cloud function; if that
 // can't be reached she still follows simple requests (video and step names, pause, play) on her own.
 (() => {
   const BRAIN = "https://qpctzuwveswsstzhjrfn.supabase.co/functions/v1/ava-ep";
   const BASE = new URL("talk/", document.currentScript ? document.currentScript.src.replace(/talk\/ava-talk\.js.*$/, "") : location.href).href;
-  const TEL = "tel:+17844985056";
   let LINES = {}, CAT = {}, ENV = {};
   Promise.all([fetch(BASE + "lines.json?v=1").then((r) => r.json()), fetch(BASE + "catalog.json?v=1").then((r) => r.json()), fetch(BASE + "audio/env.json?v=1").then((r) => r.json())])
     .then(([l, c, e]) => { LINES = l; CAT = c; ENV = e; }).catch(() => {});
@@ -117,7 +117,7 @@
   function wire(el) {
     el.querySelectorAll("[data-typed]").forEach((f) => (f.onsubmit = (e) => { e.preventDefault(); unlock(); const q = f.q.value.trim(); if (q) { f.q.value = ""; heard(q); } }));
     el.querySelectorAll("[data-watch]").forEach((b) => (b.onclick = () => { hush(); leaveIntro(); }));
-    el.querySelectorAll("[data-enq]").forEach((b) => (b.onclick = () => openForm()));
+    el.querySelectorAll("[data-enq]").forEach((b) => (b.onclick = () => openForm(b.dataset.enq)));
     el.querySelectorAll("[data-form]").forEach((f) => (f.onsubmit = (e) => { e.preventDefault(); sendForm(f); }));
   }
 
@@ -195,8 +195,8 @@
     const later = [];
     let html = "";
     for (const a of acts) {
-      if (a.act === "call") html += `<div class="row"><a class="go" href="${TEL}">Call Rohan · 784 498 5056</a>${acts.some((x) => x.act === "enquire") ? "" : `<button type="button" data-enq>Have him call me</button>`}</div>`;
-      else if (a.act === "enquire") { formHtml = form(); html = formHtml + html; }
+      if (a.act === "offer") html += offerBtns();
+      else if (a.act === "info" || a.act === "consult") { html = form(a.act) + html; }
       else later.push(a);
     }
     if (introOpen() && !later.some((a) => a.act === "play")) html += `<div class="row aiBtns" style="justify-content:center"><button class="aiGo" type="button" data-watch>Watch the videos</button></div>`;
@@ -215,8 +215,10 @@
     const has = (...w) => w.some((x) => s.includes(" " + x));
     if (has("pause", "stop", "wait", "hold on")) return { lines: ["pause"], do: [{ act: "pause" }] };
     if (has("continue", "carry on", "resume", "keep going", "go on", "play")) return { lines: ["resume"], do: [{ act: "resume" }] };
-    if (has("price", "cost", "how much", "charge", "fee")) return { lines: ["price"], do: [{ act: "call" }] };
-    if (has("call me", "contact", "book", "phone", "speak to", "talk to someone", "rohan")) return { lines: ["enquire"], do: [{ act: "enquire" }, { act: "call" }] };
+    if (has("price", "cost", "how much", "charge", "fee")) return { lines: ["price"], do: [{ act: "offer" }] };
+    if (has("consult", "meeting", "book", "appointment", "schedule")) return { lines: ["consult"], do: [{ act: "consult" }] };
+    if (has("more information", "more info", "information", "brochure", "details", "send me")) return { lines: ["info"], do: [{ act: "info" }] };
+    if (has("call me", "contact", "phone", "speak to", "talk to someone", "rohan", "interested", "sign up")) return { lines: ["offer"], do: [{ act: "offer" }] };
     if (has("bye", "thank", "that's all", "done")) return { lines: ["bye"], do: [{ act: "close" }] };
     let video = has("mas", "band", "carnival", "costume", "masquerade") ? "mas" : has("sport", "cricket", "football", "netball", "tournament", "match", "game") ? "sports" : has("fete", "party", "concert") ? "fete" : null;
     // a step whose title matches best (in the named video, else the one they're watching, then the rest)
@@ -236,22 +238,22 @@
     return { lines: ["again"], do: [] };
   }
 
-  // ---------------------------------------------------------------- "have Rohan call me"
-  let formHtml = "";
-  const form = () => `<form class="avForm" data-form><input name="name" placeholder="Your name" autocomplete="name" maxlength="60" required>
-    <input name="phone" placeholder="Phone or WhatsApp number" autocomplete="tel" inputmode="tel" maxlength="30" required>
+  // ---------------------------------------------------------------- more information or a consultation
+  const offerBtns = () => `<div class="row"><button class="go" type="button" data-enq="info">More information</button><button type="button" data-enq="consult">Schedule a consultation</button></div>`;
+  const form = (kind) => `<form class="avForm" data-form data-kind="${kind}"><input name="name" placeholder="Your name" autocomplete="name" maxlength="60" required>
+    <input name="phone" placeholder="Phone, WhatsApp or email" autocomplete="tel" maxlength="60" required>
     <textarea name="event" placeholder="Your event: what, where, roughly how many people" maxlength="300"></textarea>
-    <input name="when" placeholder="When is it?" maxlength="60"><div class="avErr" hidden></div>
-    <div class="row"><button class="go" type="submit">Send to Rohan</button></div></form>`;
-  function openForm() { lastYou = ""; show({ you: "", html: form() + `<div class="row"><a href="${TEL}">Or call 784 498 5056</a></div>` }); say(["enquire"]); }
+    ${kind === "consult" ? `<input name="when" placeholder="Best days and times for you" maxlength="60">` : `<input name="when" placeholder="When is your event?" maxlength="60">`}<div class="avErr" hidden></div>
+    <div class="row"><button class="go" type="submit">${kind === "consult" ? "Request consultation" : "Send me information"}</button></div></form>`;
+  function openForm(kind) { lastYou = ""; show({ you: "", html: form(kind) }); say([kind]); }
   async function sendForm(f) {
     const err = $(".avErr", f), btn = $("button[type=submit]", f);
-    const enquiry = { name: f.name.value, phone: f.phone.value, event: f.event.value, when: f.when.value };
+    const enquiry = { kind: f.dataset.kind, name: f.name.value, phone: f.phone.value, event: f.event.value, when: f.when.value };
     btn.disabled = true; btn.textContent = "Sending…";
-    let ok = false, msg = "That didn't go through. Please call 784 498 5056.";
+    let ok = false, msg = "That didn't go through. Please try again in a moment.";
     try { const r = await fetch(BRAIN, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ enquiry }) }); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok; if (j.error) msg = j.error; } catch (_) {}
     if (ok) { show({ html: "" }); say(["thanks"]); return; }
-    btn.disabled = false; btn.textContent = "Send to Rohan"; err.hidden = false; err.textContent = msg;
+    btn.disabled = false; btn.textContent = f.dataset.kind === "consult" ? "Request consultation" : "Send me information"; err.hidden = false; err.textContent = msg;
   }
 
   // ---------------------------------------------------------------- the intro screen and the corner disc

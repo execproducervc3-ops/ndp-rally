@@ -5,7 +5,7 @@
 //
 //   POST { said, history: [{who:"visitor"|"ava", text}], video, step, playing }
 //     -> { lines: ["jump"], do: [{ act: "play", video: "fete", step: 12 }] }
-//   POST { enquiry: { name, phone, event, when } }   -> passed to Rohan through AVA's admin channel
+//   POST { enquiry: { kind: "info"|"consult", name, phone, event, when } }   -> passed to Rohan through AVA's admin channel
 //
 // Public (the page can't keep a secret), so: only from the Event Pal page's addresses, small inputs,
 // a per-visitor rate limit, and a short answer budget.
@@ -44,8 +44,9 @@ ${lines}
 ACTIONS:
   {"act":"play","video":"fete|sports|mas","step":N}  play a video from step N (omit step to start from the beginning)
   {"act":"pause"}   {"act":"resume"}
-  {"act":"enquire"}  open the form where they leave name, number and event details for Rohan
-  {"act":"call"}     show the button to phone Rohan
+  {"act":"offer"}    show two buttons: "More information" and "Schedule a consultation"
+  {"act":"info"}     open the form to send them more information
+  {"act":"consult"}  open the form to schedule a consultation
   {"act":"close"}    they're done talking
 
 THE VIDEOS AND WHAT EACH STEP SAYS:
@@ -58,8 +59,9 @@ HOW TO DECIDE:
 - Which video or what's on offer, unclear which: ["which"].
 - What is Event Pal / who is it for / who are you / how does it start / is it private / where is it from:
   ["what_is"] / ["who_for"] / ["about_ava"] / ["start"] / ["private"] / ["local"].
-- Price, contracts, availability, dates, anything not covered by a step: ["price"] or ["ask_rohan"], do [{"act":"call"}].
-- They want to be contacted, book, or say yes to a call: ["enquire"], do [enquire, call].
+- Price, contracts, availability, dates, anything not covered by a step: ["price"] or ["ask_rohan"], do [{"act":"offer"}].
+- They're interested or want to be contacted: ["offer"], do [offer]. They want more information: ["info"], do [info].
+  They want a consultation, meeting or appointment: ["consult"], do [consult]. Never give out a phone number.
 - Stop/pause/wait: ["pause"], do [pause]. Continue/go on/play: ["resume"], do [resume].
 - Nothing understandable: ["again"]. Unrelated to Event Pal or events: ["only_ep"]. Goodbye/thanks/that's all: ["bye"], do [close].
 - At most 2 lines, at most 2 actions. Never invent line ids, videos or steps.
@@ -71,7 +73,7 @@ const clean = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u001f
 
 function check(out: { lines?: unknown; do?: unknown }) {
   const lines = (Array.isArray(out.lines) ? out.lines : []).filter((l) => typeof l === "string" && LINES![l]).slice(0, 2) as string[];
-  const acts = (Array.isArray(out.do) ? out.do : []).filter((a: any) => a && ["play", "pause", "resume", "enquire", "call", "close"].includes(a.act)).slice(0, 2)
+  const acts = (Array.isArray(out.do) ? out.do : []).filter((a: any) => a && ["play", "pause", "resume", "offer", "info", "consult", "close"].includes(a.act)).slice(0, 2)
     .map((a: any) => a.act !== "play" ? { act: a.act } : (CAT![a.video] ? { act: "play", video: a.video, ...(Number.isInteger(a.step) && a.step >= 0 && a.step < CAT![a.video].steps.length ? { step: a.step } : {}) } : null))
     .filter(Boolean);
   return { lines: lines.length ? lines : ["again"], do: acts };
@@ -83,22 +85,23 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(ok ? origin : "") });
   if (req.method !== "POST" || !ok) return json({ error: "not here" }, "", 403);
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
-  if (limited(ip)) return json({ lines: ["ask_rohan"], do: [{ act: "call" }], slow: true }, origin);
+  if (limited(ip)) return json({ lines: ["offer"], do: [{ act: "offer" }], slow: true }, origin);
   let b: any;
   try { b = await req.json(); } catch { return json({ error: "bad json" }, origin, 400); }
 
   if (b.enquiry) {                                      // a promoter left their details for Rohan
-    const e = b.enquiry, name = clean(e.name, 60), phone = clean(e.phone, 30).replace(/[^\d+ ()-]/g, ""), event = clean(e.event, 300), when = clean(e.when, 60);
-    if (!name || phone.replace(/\D/g, "").length < 7) return json({ error: "Please add your name and a phone number." }, origin, 400);
+    const e = b.enquiry, kind = e.kind === "consult" ? "Consultation request" : "Information request";
+    const name = clean(e.name, 60), reach = clean(e.phone, 60), event = clean(e.event, 300), when = clean(e.when, 60);
+    if (!name || !(reach.replace(/\D/g, "").length >= 7 || /^\S+@\S+\.\S+$/.test(reach))) return json({ error: "Please add your name and a phone number or email." }, origin, 400);
     const key = Deno.env.get("MONITOR_KEY") || "";
-    if (!key) return json({ ok: false, error: "Enquiries aren't switched on yet. Please call 784 498 5056." }, origin, 503);
+    if (!key) return json({ ok: false, error: "That isn't switched on yet. Please try again later." }, origin, 503);
     const r = await fetch("https://askvincy.com/api/contact-admin", {
       method: "POST", headers: { "content-type": "application/json", "x-monitor-key": key },
       body: JSON.stringify({ app: "Event Pal website", from: { name, role: "Visitor", business: "rohanbullock.com/ep" },
-        screen: "Website enquiry", text: `New Event Pal enquiry\nName: ${name}\nPhone: ${phone}\nEvent: ${event || "-"}\nWhen: ${when || "-"}` }),
+        screen: "Website enquiry", text: `Event Pal: ${kind}\nName: ${name}\nContact: ${reach}\nEvent: ${event || "-"}\n${e.kind === "consult" ? "Best times" : "Event date"}: ${when || "-"}` }),
       signal: AbortSignal.timeout(8000),
     }).catch(() => null);
-    return r && r.ok ? json({ ok: true }, origin) : json({ ok: false, error: "That didn't go through. Please call 784 498 5056." }, origin, 502);
+    return r && r.ok ? json({ ok: true }, origin) : json({ ok: false, error: "That didn't go through. Please try again in a moment." }, origin, 502);
   }
 
   const said = clean(b.said, 300);
