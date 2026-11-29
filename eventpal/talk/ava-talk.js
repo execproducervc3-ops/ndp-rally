@@ -232,10 +232,16 @@
     }
     if (best && !(video && best.v !== video && best.score < 4)) return { lines: ["jump"], do: [{ act: "play", video: best.v, step: best.n }] };
     if (video) return { lines: ["here_" + video], do: [{ act: "play", video }] };
-    if (has("what is", "what's event pal", "event pal")) return { lines: ["what_is"], do: [] };
-    if (has("who are you", "ava")) return { lines: ["about_ava"], do: [] };
-    if (has("video", "show me", "watch")) return { lines: ["which"], do: [] };
-    return { lines: ["again"], do: [] };
+    if (has("who are you", "what are you", "are you a", "are you real", "are you human", "your name", "robot", "ai ", "ava", "yourself", "what can you do", "what do you do")) return { lines: ["about_ava"], do: [] };
+    if (has("who is it for", "who's it for", "who can use", "who uses", "for me", "wedding", "funeral", "conference", "church", "school")) return { lines: ["who_for"], do: [] };
+    if (has("how do i start", "get started", "start", "set up", "setup", "sign on", "brief", "how does it work", "how do i use")) return { lines: ["start"], do: [] };
+    if (has("private", "privacy", "secure", "security", "safe", "my data", "who can see")) return { lines: ["private"], do: [] };
+    if (has("where", "who made", "who built", "built", "made", "saint vincent", "st vincent", "svg", "local", "caribbean")) return { lines: ["local"], do: [] };
+    if (has("what is", "what's", "whats", "what does", "tell me about", "explain", "event pal", "about")) return { lines: ["what_is"], do: [] };
+    if (has("video", "show me", "watch", "demo")) return { lines: ["which"], do: [] };
+    if (has("hello", "hi ", "hey", "good morning", "good afternoon", "good evening")) return { lines: ["invite"], do: [] };
+    // Heard them clearly but have no matching answer: don't ask them to repeat it.
+    return { lines: ["ask_rohan"], do: [{ act: "offer" }] };
   }
 
   // ---------------------------------------------------------------- more information or a consultation
