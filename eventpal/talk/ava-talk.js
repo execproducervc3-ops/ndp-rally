@@ -103,7 +103,8 @@
     if (introOpen()) {
       const t = $("#aiText");
       t.innerHTML = (lastYou ? `<p class="avYou fade">“${esc(lastYou)}”</p>` : "") + (ava ? `<p class="fade">${esc(ava)}</p>` : "");
-      const b = $("#aiBtns"); b.innerHTML = extra;
+      // The typing box is always there on the intro screen too: inside the Wix box the microphone often isn't allowed.
+      const b = $("#aiBtns"); b.innerHTML = extra + `<div class="row" style="justify-content:center;width:100%;margin-top:10px">${typedBox()}</div>`;
       wire(b);
     } else {
       card.hidden = false; bub.hidden = true;
