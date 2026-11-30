@@ -32,6 +32,7 @@
   .avaDock .avTyped{width:100%}
   .avYou{color:#A3A7AE;font:italic 500 15px Inter,sans-serif}
   .avaDock{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:Inter,system-ui,sans-serif}
+  .vids .avaDock{position:absolute;right:10px;bottom:10px}
   .avaDock[hidden]{display:none}
   .avaDock .dk{width:68px;height:68px;border-radius:50%;border:3px solid #F5B82E;background:radial-gradient(circle at 40% 35%,#3A3D44,#1C1D21 70%);color:#fff;font:400 20px/1 Anton,Impact,sans-serif;letter-spacing:2px;cursor:pointer;
     box-shadow:0 0 calc(6px + var(--lv,0)*40px) calc(var(--lv,0)*8px) rgba(245,184,46,calc(.25 + var(--lv,0)*.6)),0 6px 18px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
@@ -53,7 +54,7 @@
   const dock = document.createElement("div");
   dock.className = "avaDock"; dock.hidden = true;
   dock.innerHTML = `<div class="card" hidden aria-live="polite"></div><div class="bub" hidden>Tap me to ask a question</div><button class="dk" type="button" aria-label="Talk to AVA">AVA</button>`;
-  document.body.appendChild(dock);
+  (document.querySelector(".vids") || document.body).appendChild(dock);
   const card = $(".card", dock), dk = $(".dk", dock), bub = $(".bub", dock);
 
   // ---------------------------------------------------------------- her voice
