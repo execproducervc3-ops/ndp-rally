@@ -72,6 +72,13 @@
   html.embed .wrap{padding:6px}html.embed h1,html.embed .lead{display:none}html.embed .wrap>.replay{display:inline-flex}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url%28%2523g%29'/%3E%3C/svg%3E")}
   .wrap,main,body>*{position:relative}
+  .legal{margin:14px 2px 0;font:400 11px/1.6 Inter,sans-serif;color:#7C8088}
+  .legal summary{list-style:none;cursor:pointer;display:inline}.legal summary::-webkit-details-marker{display:none}
+  .legal summary b{font-weight:600;color:#A3A7AE;text-decoration:underline;text-underline-offset:2px;margin-left:6px}
+  .legal[open] summary b{color:#F5B82E}
+  .legal{position:relative}
+  .legbox{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:min(680px,calc(100vw - 40px));padding:14px 16px;background:#1C1D21;border:1px solid #3A3D44;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.55);color:#A3A7AE}
+  .legbox p{margin:0}.legbox p+p{margin-top:8px}
 </style>
 <script>if(/embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -96,6 +103,10 @@
     <button class="vid" type="button" data-v="sports" aria-current="false"><span class="th">SPORT<small>3:40</small></span><span class="vt"><b>Event Pal for sport</b><span>19 steps · 6 chapters</span><em></em></span></button>
   </aside>
   </div>
+  <details class="legal"><summary>© 2026 The Pal Business Ecosystem. All rights reserved.<b>Copyright notice</b></summary>
+    <div class="legbox"><p>Event Pal, AVA, Pal Monitor, Access Pal and Restaurant Pal, and the software, designs, screens, videos, images and text on this page, are the property of The Pal Business Ecosystem. None of it may be copied, reproduced, shared or used to build a similar product without written permission.</p>
+    <p>The screens shown are illustrations. Names, bands, teams, figures and costumes in them are examples, not real customer data. Features described may change as Event Pal develops, and nothing on this page is an offer or contract until agreed in writing.</p></div>
+  </details>
 </div>
 <script>
 // One viewer, two videos. Picking one in the list plays it straight away (the click lets the browser play sound).
