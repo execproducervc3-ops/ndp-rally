@@ -131,7 +131,7 @@ const loadPlayer = () => { if (document.getElementById("v").getAttribute("src") 
   const box = document.getElementById("avaIntro"), txt = document.getElementById("aiText"), btns = document.getElementById("aiBtns"),
         orb = document.getElementById("aiOrb"), orbw = document.getElementById("aiOrbW"), skip = document.getElementById("aiSkip"), hint = document.getElementById("aiHint");
   const CONTACT = "tel:+17844985056";   // where "Talk to us about your next event" goes (WhatsApp, email or a contact page)
-  const SEGS = [{"h": "What is Event Pal?", "p": "Event Pal is an all-in-one event management system that runs your whole event from one place. Tickets and the gate, the big screens, the bars and food, and a view of everything in real time as it happens all work together as one system. Watching over it is AVA, your personal assistant and your eyes at the event."}, {"h": "", "p": "No more juggling a ticket company, a screen crew, a bar spreadsheet and a dozen WhatsApp groups. Event Pal ties every part together, so what happens at the gate shows up in your numbers, what sells at the bar shows up on your screen, and you know what&#x27;s going on without having to be everywhere at once."}, {"h": "One system, every part of your event", "p": ""}];
+  const SEGS = [{"h": "What is Event Pal?", "p": "Event Pal is an all-in-one event management system that runs your whole event from one place. Tickets and the gate, the big screens, the bars and food, and a view of everything in real time as it happens all work together as one system. Watching over it is AVA, your personal assistant and your eyes at the event.", "f": "s0"}, {"h": "One system, every part of your event", "p": "", "f": "s2"}];
   const A = new Audio(); A.preload = "auto"; let raf = 0, cur = -1, done = false;
   const say = (h, p) => { txt.innerHTML = (h ? `<h2 class="fade">${h}</h2>` : "") + (p ? `<p class="fade">${p}</p>` : ""); };
   const buttons = list => { btns.innerHTML = ""; list.forEach(([label, fn, alt, href]) => { const b = document.createElement(href ? "a" : "button");
@@ -150,7 +150,7 @@ const loadPlayer = () => { if (document.getElementById("v").getAttribute("src") 
   box.addEventListener("pointerdown", e => { if (waitTap && e.target !== skip) waitTap(); });
   const close = () => { if (done) return; done = true; setTimeout(() => window.EP_INTRO.onclose && window.EP_INTRO.onclose(), 0); try { A.pause(); } catch (_) {} A.onended = null; box.classList.add("gone"); setTimeout(() => { box.hidden = true; cancelAnimationFrame(raf); }, 650);
     try { localStorage.setItem("ep-intro-seen", "1"); } catch (_) {} loadPlayer(); };
-  const next = () => { cur++; if (cur >= SEGS.length) return close(); const s = SEGS[cur]; say(s.h, s.p); play("s" + cur, next); };
+  const next = () => { cur++; if (cur >= SEGS.length) return close(); const s = SEGS[cur]; say(s.h, s.p); play(s.f || ("s" + cur), next); };
   const start = () => { btns.innerHTML = ""; say("", "Hi, I am AVA. I look after events with Event Pal."); glow(); play("greet", next); };
   const open = () => { done = false; cur = -1; box.hidden = false; box.classList.remove("gone"); orb.style.setProperty("--lv", 0); start(); };
   skip.onclick = close;
@@ -163,6 +163,6 @@ const loadPlayer = () => { if (document.getElementById("v").getAttribute("src") 
   const r = document.getElementById("replayIntro"); if (r) r.onclick = () => { try { EP_AUDIO.pause(); } catch (_) {} open(); };
 })();
 </script>
-<script src="talk/ava-talk.js?v=2"></script>
+<script src="talk/ava-talk.js?v=3"></script>
 </body>
 </html>

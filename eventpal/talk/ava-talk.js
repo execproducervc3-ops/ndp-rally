@@ -268,15 +268,8 @@
   let quietClose = false;
   function dockUp(quiet) { dock.hidden = false; extra = ""; lastYou = ""; if (!quiet) { bub.hidden = false; setTimeout(() => (bub.hidden = true), 6000); } }
   function leaveIntro(quiet) { quietClose = !!quiet; if (window.EP_INTRO && introOpen()) window.EP_INTRO.close(); else dockUp(quiet); }
-  function onIntroReady() {
-    const orb = $("#aiOrb");
-    if (!orb) { dock.hidden = false; return; }
-    orb.setAttribute("role", "button"); orb.setAttribute("tabindex", "0"); orb.setAttribute("aria-label", "Talk to AVA");
-    orb.addEventListener("click", (e) => { if (window.EP_INTRO && window.EP_INTRO.waiting()) return; e.stopPropagation(); listen(); });
-    orb.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); listen(); } });
-    const hint = document.createElement("p"); hint.className = "aiTalkHint"; hint.innerHTML = SR ? "<b>Tap AVA</b> to ask her anything, or tell her what to show you" : "<b>Tap AVA</b> to type her a question";
-    $("#aiOrbW").after(hint);
-  }
+  // The intro is not interactive: she introduces Event Pal, then moves to her disc beside the videos.
+  function onIntroReady() {}
   dk.onclick = () => { bub.hidden = true; card.hidden = false; listen(); };
   // the intro closes by itself when she finishes: then she moves to the corner
   if (window.EP_INTRO) { onIntroReady(); window.EP_INTRO.onclose = () => { dockUp(quietClose); quietClose = false; }; }
