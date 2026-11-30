@@ -9,7 +9,7 @@
   const BRAIN = "https://qpctzuwveswsstzhjrfn.supabase.co/functions/v1/ava-ep";
   const BASE = new URL("talk/", document.currentScript ? document.currentScript.src.replace(/talk\/ava-talk\.js.*$/, "") : location.href).href;
   let LINES = {}, CAT = {}, ENV = {};
-  Promise.all([fetch(BASE + "lines.json?v=1").then((r) => r.json()), fetch(BASE + "catalog.json?v=1").then((r) => r.json()), fetch(BASE + "audio/env.json?v=1").then((r) => r.json())])
+  Promise.all([fetch(BASE + "lines.json?v=1").then((r) => r.json()), fetch(BASE + "catalog.json?v=2").then((r) => r.json()), fetch(BASE + "audio/env.json?v=1").then((r) => r.json())])
     .then(([l, c, e]) => { LINES = l; CAT = c; ENV = e; }).catch(() => {});
 
   const $ = (s, el = document) => el.querySelector(s);
