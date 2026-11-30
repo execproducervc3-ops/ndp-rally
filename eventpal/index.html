@@ -113,7 +113,7 @@ const unlock = (which) => {
 const pick = (which, play) => {
   if (play) unlock(which);
   document.querySelectorAll(".vid").forEach(b => { const on = b.dataset.v === which; b.setAttribute("aria-current", String(on)); b.querySelector("em").textContent = on && play ? "NOW PLAYING" : ""; });
-  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=4" + (play ? "&autoplay=1" : "");
+  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=5" + (play ? "&autoplay=1" : "");
 };
 // On phones, size the frame to the video page's content so nothing scrolls inside it.
 const fit = () => { const f = document.getElementById("v"); if (innerWidth > 700) { f.style.height = ""; return; }

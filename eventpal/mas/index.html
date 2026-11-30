@@ -787,7 +787,7 @@ body::before{display:none!important}
 </style>
 <script>
 (function(){const v=document.getElementById('vp');
-const nudge=()=>dispatchEvent(new Event('resize'));nudge();setTimeout(nudge,300);setTimeout(nudge,1200);
+const st=document.getElementById('st');const refit=()=>{const k=v.clientWidth/1280;if(k>0)st.style.transform='scale('+k+')'};refit();addEventListener('resize',refit);try{new ResizeObserver(refit).observe(v)}catch(_){}setInterval(refit,700);document.addEventListener('fullscreenchange',refit);document.addEventListener('webkitfullscreenchange',refit);
 v.addEventListener('click',()=>{const b=document.getElementById('pp');if(b)b.click()});})();
 </script>
 
