@@ -778,5 +778,19 @@ draw();
 if(/[?&]autoplay/.test(location.search))setTimeout(()=>run(Math.min(S.length-1,Math.max(0,+(new URLSearchParams(location.search).get('s')||0))),true),300);
 })();
 </script>
+<style id="clean">
+.wrap>h1,.wrap>.lead,.ctl,.sec,.credit{display:none!important}
+html,body{margin:0!important;height:100%;overflow:hidden!important;background:#000!important}
+body::before{display:none!important}
+.wrap{padding:0!important;margin:0!important;max-width:none!important}
+#vp{position:fixed!important;left:50%;top:50%;width:1208px!important;height:680px!important;margin:0!important;transform-origin:center center;cursor:pointer;border:0!important;overflow:visible!important}
+#st{overflow:visible!important}
+</style>
+<script>
+(function(){const v=document.getElementById('vp');
+function fit(){const s=Math.min(innerWidth/1270,innerHeight/690);v.style.transform='translate(-50%,-50%) scale('+s+') translateX(-24px)'}
+addEventListener('resize',fit);fit();
+v.addEventListener('click',()=>{const b=document.getElementById('pp');if(b)b.click()});})();
+</script>
 </body>
 </html>
