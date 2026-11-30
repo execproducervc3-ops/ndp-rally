@@ -15,9 +15,9 @@
   .wrap{max-width:1240px;margin:0 auto;padding:20px 16px 30px}
   h1{font:800 clamp(26px,4vw,42px) "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.5px;margin:0;color:#F4F7FA;display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1::before{content:"";width:7px;height:.85em;border-radius:3px;background:var(--y)}h1 span{color:var(--y)}h1 .dot{font-style:normal}
   .lead{color:var(--mut);margin:6px 0 14px}
-  .stage{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-  .main{flex:999 1 640px;min-width:0}
-  .vids{position:relative;flex:0 0 210px;max-width:210px;background:#1C1D21;border-radius:16px;padding:12px 8px 98px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 2px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
+  .stage{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column}
+  .vids{position:relative;flex:0 0 210px;max-width:210px;background:#1C1D21;border-radius:16px;padding:12px 8px 90px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 2px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
   .vids h2{font:700 16px Inter,sans-serif;margin:0;padding:0 8px 4px}
   .vid{display:flex;gap:8px;align-items:center;width:100%;padding:8px;border-radius:12px;border:0;background:transparent;color:#F4F7FA;cursor:pointer;text-align:left;font:inherit}
   .vid:hover{background:#26282D}
@@ -27,7 +27,7 @@
   .th small{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.75);border-radius:4px;padding:0 3px;font:500 9px Inter,sans-serif;font-variant-numeric:tabular-nums}
   .vt{display:flex;flex-direction:column;gap:2px;min-width:0}.vt b{font-size:13px;line-height:1.2}.vt span{font-size:11px;color:var(--mut)}.vt em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--y);min-height:13px}
   @media (max-width:900px){.vids{max-width:none;flex-basis:100%}}
-  iframe{display:block;width:1px;min-width:100%;aspect-ratio:16/9;min-height:360px;border:0;border-radius:14px;background:#26282D}
+  iframe{display:block;width:1px;min-width:100%;flex:1 0 auto;aspect-ratio:16/9;min-height:360px;border:0;border-radius:16px;background:#07070b}
   html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{overflow-x:hidden;max-width:100%}
   /* AVA's intro: black screen, her disc lights up with her voice; skippable at every step */
@@ -113,7 +113,7 @@ const unlock = (which) => {
 const pick = (which, play) => {
   if (play) unlock(which);
   document.querySelectorAll(".vid").forEach(b => { const on = b.dataset.v === which; b.setAttribute("aria-current", String(on)); b.querySelector("em").textContent = on && play ? "NOW PLAYING" : ""; });
-  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=5" + (play ? "&autoplay=1" : "");
+  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=6" + (play ? "&autoplay=1" : "");
 };
 // On phones, size the frame to the video page's content so nothing scrolls inside it.
 const fit = () => { const f = document.getElementById("v"); if (innerWidth > 700) { f.style.height = ""; return; }
@@ -163,6 +163,6 @@ const loadPlayer = () => { if (document.getElementById("v").getAttribute("src") 
   const r = document.getElementById("replayIntro"); if (r) r.onclick = () => { try { EP_AUDIO.pause(); } catch (_) {} open(); };
 })();
 </script>
-<script src="talk/ava-talk.js?v=3"></script>
+<script src="talk/ava-talk.js?v=4"></script>
 </body>
 </html>
