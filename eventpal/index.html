@@ -92,8 +92,8 @@
   <aside class="vids" aria-label="Videos">
     <h2>Videos</h2>
     <button class="vid" type="button" data-v="mas" aria-current="true"><span class="th">MAS<small>6:57</small></span><span class="vt"><b>Event Pal for mas bands</b><span>40 steps · 8 chapters</span><em></em></span></button>
-    <button class="vid" type="button" data-v="fete" aria-current="false"><span class="th">FETE<small>5:05</small></span><span class="vt"><b>Event Pal for fetes</b><span>30 steps · 6 chapters</span><em></em></span></button>
-    <button class="vid" type="button" data-v="sports" aria-current="false"><span class="th">SPORT<small>3:15</small></span><span class="vt"><b>Event Pal for sport</b><span>19 steps · 6 chapters</span><em></em></span></button>
+    <button class="vid" type="button" data-v="fete" aria-current="false"><span class="th">FETE<small>5:43</small></span><span class="vt"><b>Event Pal for fetes</b><span>30 steps · 6 chapters</span><em></em></span></button>
+    <button class="vid" type="button" data-v="sports" aria-current="false"><span class="th">SPORT<small>3:40</small></span><span class="vt"><b>Event Pal for sport</b><span>19 steps · 6 chapters</span><em></em></span></button>
   </aside>
   </div>
 </div>
@@ -113,7 +113,7 @@ const unlock = (which) => {
 const pick = (which, play) => {
   if (play) unlock(which);
   document.querySelectorAll(".vid").forEach(b => { const on = b.dataset.v === which; b.setAttribute("aria-current", String(on)); b.querySelector("em").textContent = on && play ? "NOW PLAYING" : ""; });
-  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=6" + (play ? "&autoplay=1" : "");
+  const f = document.getElementById("v"); f.title = V[which]; f.src = which + "/?embed&r=7" + (play ? "&autoplay=1" : "");
 };
 // On phones, size the frame to the video page's content so nothing scrolls inside it.
 const fit = () => { const f = document.getElementById("v"); if (innerWidth > 700) { f.style.height = ""; return; }
