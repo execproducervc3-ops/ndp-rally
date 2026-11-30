@@ -1,797 +1,404 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event Pal for mas bands</title>
-<meta name="description" content="One system for mas bands: sections with waiting lists, registration with sizes and a PIN, payment plans with AVA reminders, supplier orders and tagged stock, a packing line with the Assembler page, costume collection, the rope, all-inclusive drinks and meals on the road, the big screens and Pal Monitor.">
-<meta property="og:title" content="Event Pal for mas bands · powered by AVA">
-<meta property="og:description" content="One system for mas bands: sections with waiting lists, registration with sizes and a PIN, payment plans with AVA reminders, supplier orders and tagged stock, a packing line with the Assembler page, costume collection, the rope, all-inclusive drinks and meals on the road, the big screens and Pal Monitor.">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Pal for mas bands · powered by AVA</title>
+<meta name="description" content="Event Pal for mas bands, told through one masquerader's year: registration, payments, the packing line, collection and the road. Narrated by AVA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--y:#FFE000;--c:#3FD0FF;--bg:#0b0b10;--card:#15151c;--ink:#f4f4f6;--mut:#a3a3ad;--ok:#4be38a;--amb:#ffb020;--ev1:#ff3d8b;--ev2:#ff9a3d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px;font-size:clamp(28px,4vw,46px);margin:0;color:var(--y)}
-h1 span{color:var(--c)}
-.lead{color:var(--mut);margin:6px 0 16px;font-size:16px}
-.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px}
-.vp{position:relative;width:100%;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 60%,#16161f,#07070b 75%);border:1px solid #23232c;border-radius:18px;overflow:hidden}
-.st{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
-.lbl{position:absolute;font-size:13px;font-weight:800;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
-@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pulse{50%{opacity:.55}}
-/* promoter tablet */
-.tab{position:absolute;left:36px;top:150px;width:330px;height:430px;background:#121218;border:10px solid #2a2a33;border-radius:22px;overflow:hidden}
-.tab .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px}
-.pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0d3b1e;color:var(--ok)}
-.pill.warn{background:#3b2e05;color:var(--amb)}
-.sts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 12px}
-.sts div{background:#1c1c24;border-radius:10px;padding:8px}
-.sts span{display:block;font-size:10px;color:var(--mut)}
-.sts b{font-size:18px}
-.tb{position:absolute;left:12px;right:12px;top:114px;bottom:10px;display:flex;flex-direction:column;gap:5px;font-size:12px}
-.tb .h{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase;margin-top:2px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1c1c24;border-radius:9px;padding:6px 10px}
-.row b{font-size:13px}.row i{font-style:normal;color:var(--mut);font-size:11px}
-.row.on{outline:2px solid var(--y)}.row.ok{outline:2px solid var(--ok)}.row.amb{outline:2px solid var(--amb)}
-.row.new{animation:pop .35s both}
-.bar{height:8px;border-radius:4px;background:#26262f;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);transition:width .8s}
-.btnr{display:flex;gap:6px}.btnr div{flex:1;text-align:center;padding:8px 4px;border-radius:9px;background:#22222c;border:1px solid #33333d;font-weight:800;font-size:12px;transition:background .25s,color .25s}
-.btnr div.on{background:var(--y);color:#111}
-.ck{color:var(--ok);font-weight:800}
-.ava-msg{background:#0c2733;border:1px solid #1d5a73;color:#cdeefa;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.35;animation:pop .35s both}
-.ava-msg b{color:var(--c)}
-.bub{max-width:88%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.35;animation:pop .3s both}
-.bub.me{align-self:flex-end;background:#2b2b36}.bub.ava{align-self:flex-start;background:#0c2733;border:1px solid #1d5a73;color:#d7f3ff}
-.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kp div{background:#f7f7f2;color:#15151c;border-radius:9px;padding:7px}.kp b{display:block;font-size:17px}.kp span{font-size:10px;color:#55555c}
-.proto{display:flex;flex-direction:column;gap:5px}
-.proto div{display:flex;gap:8px;align-items:center;padding:6px 9px;border-radius:9px;background:#1c1c24;opacity:.35;transition:opacity .4s,background .4s}
-.proto div.lit{opacity:1;background:#2a2610}.proto div b{width:20px;height:20px;border-radius:50%;background:var(--y);color:#111;display:flex;align-items:center;justify-content:center;font-size:11px;flex:none}
-.proto div span{font-weight:800}.proto div i{font-style:normal;color:var(--mut);font-size:10.5px;margin-left:auto;text-align:right}
-/* AVA core */
-.ava{position:absolute;left:540px;top:300px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1d6e8f,#0a2433 70%);border:3px solid #3fb6e0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ava.hot{animation:avah 1.2s ease-in-out infinite}
-@keyframes avah{50%{box-shadow:0 0 44px 8px rgba(63,208,255,.4)}}
-.ava b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;letter-spacing:2px;color:#fff;line-height:1}.ava span{font-size:10.5px;color:#bfefff;margin-top:4px;line-height:1.25}
-.think{position:absolute;left:520px;top:458px;width:190px;text-align:center;font-size:11.5px;font-weight:700;color:#bfefff;opacity:0;transition:opacity .3s}
-.think.show{opacity:1}
-/* big screen */
-.bs{position:absolute;left:770px;top:40px;width:480px;height:277px;background:#000;border:8px solid #2a2a33;border-radius:10px;overflow:hidden}
-.legs{position:absolute;left:990px;top:325px;width:40px;height:16px;background:#2a2a33}
-.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fade .4s both;overflow:hidden}
-.evbg{background:radial-gradient(ellipse at 30% 20%,#3a0d2a,#0a0410 70%)}
-.evt{font-family:Anton,Impact,sans-serif;font-size:50px;line-height:.95;background:linear-gradient(90deg,var(--ev1),var(--ev2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
-.evs{font-weight:800;font-size:12px;letter-spacing:4px;color:#ffd7e8;margin-top:6px}
-.wipe{position:absolute;inset:0;z-index:5;background:linear-gradient(100deg,var(--ev1),var(--ev2));transform:translateX(-110%) skewX(-12deg);animation:wipe .9s cubic-bezier(.7,0,.3,1) forwards}
-@keyframes wipe{50%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(110%) skewX(-12deg)}}
-.l3{position:absolute;left:4%;bottom:8%;display:flex;align-items:stretch;animation:l3in .6s cubic-bezier(.2,.9,.3,1.1) both}
-@keyframes l3in{from{transform:translateX(-120%)}}
-.l3 i{width:8px;background:linear-gradient(var(--ev1),var(--ev2))}.l3 div{background:rgba(10,4,16,.85);padding:6px 12px;text-align:left}.l3 b{display:block;font:400 20px Anton,Impact,sans-serif;color:#fff;letter-spacing:.5px}.l3 span{font-size:10px;font-weight:800;color:#ffc2da;letter-spacing:2px}
-.stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,#ff3d8b55,transparent 60%),radial-gradient(ellipse at 20% 0%,#3fd0ff33,transparent 50%),#07040c}
-.beam{position:absolute;top:-20%;width:60px;height:140%;background:linear-gradient(#fff3,transparent);transform-origin:top;animation:beam 3s ease-in-out infinite alternate}
-@keyframes beam{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
-.spb{position:absolute;right:3%;top:5%;padding:4px 9px;border-radius:6px;background:#fff;color:#111;font:800 11px Inter,sans-serif;animation:pop .4s both;z-index:6}
-.spb.wl{background:#0d47ff;color:#fff}
-.tko{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fade .4s both}
-.tko b{font:400 54px/1 Anton,Impact,sans-serif;letter-spacing:1px}.tko span{font-weight:800;font-size:13px;letter-spacing:3px;margin-top:6px}
-.pwg{position:absolute;inset:34px 14px 10px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-content:start}
-.pwg div{animation:pop .45s both}
-.poll{width:80%;display:flex;flex-direction:column;gap:8px;text-align:left}
-.poll div{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}.poll span{width:110px}.poll em{flex:1;height:18px;border-radius:9px;background:#22142a;overflow:hidden}.poll em i{display:block;height:100%;background:linear-gradient(90deg,var(--ev1),var(--ev2));transition:width 1.2s}
-.meter{width:80%;height:26px;border-radius:13px;background:#22142a;overflow:hidden;border:2px solid #4a2a4a}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ev1),var(--ev2),#fff3a0);transition:width 5s cubic-bezier(.3,.1,.2,1)}
-.bsa{position:absolute;left:3%;right:3%;bottom:3%;z-index:8;border-radius:6px;padding:7px 10px;font:800 12.5px/1.3 Inter,sans-serif;display:flex;gap:8px;align-items:center;animation:bsain .45s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes bsain{from{transform:translateY(160%);opacity:0}}
-.bsa.n{background:var(--y);color:#111}.bsa.u{background:#e8560a;color:#fff;animation:bsain .45s both,bsap 1.2s ease-in-out infinite}
-.bsa i{font-style:normal;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:10px;padding:2px 6px;border-radius:3px;flex:none;background:#111;color:#fff}
-@keyframes bsap{50%{box-shadow:0 0 0 3px rgba(255,255,255,.5)}}
-.bse{position:absolute;bottom:-34px;font-size:24px;z-index:7;pointer-events:none;animation:bseu 3.4s linear forwards}
-@keyframes bseu{0%{transform:translateY(0) scale(.3)}10%{transform:translateY(-34px) scale(1)}85%{transform:translateY(-250px) scale(1)}100%{transform:translateY(-290px) scale(0)}}
-.ndi{position:absolute;left:770px;top:345px;font-size:11px;font-weight:800;color:var(--c);letter-spacing:1px;opacity:0;transition:opacity .4s}
+:root{--y:#F5B82E;--ink:#F4F7FA;--soft:#C7CACF;--mut:#A3A7AE;--ok:#1FB46A;--amb:#F28C28;--rec:#1C1D21;--plate:#33363C;--edge:#3A3D44}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1b1f;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#vp{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;cursor:pointer}
+#st{position:absolute;inset:0;background:#26282D;overflow:hidden}
+#st::before{content:"";position:absolute;inset:0;background:url(grain.png);background-size:240px;opacity:.28;pointer-events:none;z-index:0}
+#scene{position:absolute;inset:0;z-index:1}
+.chap{position:absolute;left:56px;top:38px;display:flex;align-items:center;gap:12px;font:600 15px Inter;letter-spacing:3px;color:var(--mut);z-index:3;transition:opacity .4s}
+.chap i{width:6px;height:22px;background:var(--y);border-radius:2px}
+.avad{position:absolute;right:56px;top:26px;width:58px;height:58px;border-radius:50%;border:3px solid var(--y);background:radial-gradient(circle at 40% 35%,#3A3D44,#1C1D21 70%);display:flex;align-items:center;justify-content:center;font:400 18px Anton,Impact,sans-serif;letter-spacing:2px;z-index:3;box-shadow:0 0 14px rgba(245,184,46,.35);transition:box-shadow .3s}
+.avad.talk{animation:talk 1.1s ease-in-out infinite}@keyframes talk{50%{box-shadow:0 0 34px 6px rgba(245,184,46,.7)}}
+.sub{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:1040px;width:max-content;background:rgba(14,15,18,.88);border-radius:14px;padding:13px 24px;font:600 22px/1.38 Inter;text-align:center;z-index:3;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:opacity .25s}
+.sub:empty{opacity:0}
+.sub b{color:var(--y);font-weight:800}
 /* devices */
-.dev{position:absolute;top:400px;background:#0b0b0f;border:6px solid #2a2a33;overflow:hidden}
-.ph{width:126px;height:258px;border-radius:20px}
-.till{left:910px;top:420px;width:210px;height:238px;border-radius:14px}
-.dev .in{position:absolute;inset:0}
-.dlbl{position:absolute;top:664px;font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
-.vf{position:absolute;inset:26px 14px 70px;border:2px solid #ffffff55;border-radius:12px}
-.vf:before{content:'';position:absolute;left:8%;right:8%;height:3px;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:sc 1.4s ease-in-out infinite}
-@keyframes sc{0%,100%{top:10%}50%{top:85%}}
-.res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:pop .3s both}
+.dev{position:absolute;background:#121316;border:10px solid var(--plate);box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;opacity:0;transform:translateY(26px) scale(.98);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.dev.tab{border-radius:28px}.dev.ph{border-radius:36px;border-width:9px}
+.dev.in{opacity:1;transform:none}
+.dlbl{position:absolute;text-align:center;font:600 13px Inter;letter-spacing:2px;color:var(--mut);opacity:0;transition:opacity .6s .3s}.dlbl.in{opacity:1}
+.dev .pad{position:absolute;inset:0;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.ph .pad{padding:26px 18px;gap:10px;background:#1f2125}
+.hd{display:flex;align-items:center;gap:10px}.hd i{width:5px;height:20px;background:var(--y);border-radius:2px}.hd b{font:800 20px "Bricolage Grotesque",Inter}.hd span{font:600 12px Inter;letter-spacing:2px;color:var(--mut)}.hd em{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft)}
+.lbl{font:600 13px Inter;letter-spacing:2px;color:var(--mut)}
+.big{font:800 60px/1 "Bricolage Grotesque",Inter;letter-spacing:-1px}
+.mid{font:800 34px/1.1 "Bricolage Grotesque",Inter}
+.y{color:var(--y)}.g{color:var(--ok)}.o{color:var(--amb)}.s{color:var(--soft)}
+.rec{border-radius:16px;background:var(--rec);box-shadow:inset 0 2px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:13px;background:var(--rec);box-shadow:inset 0 2px 6px rgba(0,0,0,.55);font:600 20px Inter;opacity:0;transform:translateX(-14px);transition:opacity .45s,transform .45s}
+.row.in{opacity:1;transform:none}.row b{font-weight:800}.row .r{color:var(--soft);font-weight:600}
+.row.ok{outline:2px solid var(--ok)}.row.amb{outline:2px solid var(--amb)}.row.ok .r{color:var(--ok)}.row.amb .r{color:var(--amb)}
+.ph .row{font-size:15px;padding:10px 12px}
+.stats{display:grid;gap:12px}.stat{padding:14px 16px}.stat .n{font:800 42px/1.05 "Bricolage Grotesque",Inter}
+.key{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:12px;background:var(--y);color:#1A1B1F;font:800 19px Inter;box-shadow:0 3px 0 #8F6510,inset 0 1px 0 rgba(255,255,255,.45)}
+.key.dim{background:var(--plate);color:var(--ink);box-shadow:none;border:1px solid var(--edge)}
+.scan{border:2px dashed var(--y);border-radius:14px;padding:14px 18px;font:700 20px Inter;background:var(--rec);display:flex;align-items:center;gap:12px}
+.msg{align-self:flex-start;max-width:86%;background:#2d3036;border-radius:14px 14px 14px 4px;padding:10px 12px;font:500 14px/1.4 Inter;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.msg.in{opacity:1;transform:none}.msg.me{align-self:flex-end;background:#3b3523;border-radius:14px 14px 4px 14px}
+.msg.ava{border:1px solid var(--y);background:#1C1D21}
+.qr{background:#fff;border-radius:12px;padding:10px;display:inline-block}
+.res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 18px Inter;padding:20px}
+.res b{font:400 54px/1 Anton,Impact,sans-serif;letter-spacing:1px}
 .res.ok{background:#0f5a2c}.res.amb{background:#6a3c00}
-.res b{font:400 30px/1 Anton,Impact,sans-serif;color:#fff}.res span{font-size:10px;font-weight:700;color:#e6ffe9;margin-top:4px;padding:0 6px}
-.gcount{position:absolute;left:8px;right:8px;bottom:10px;background:#1c1c24;border-radius:10px;padding:5px 8px;font-size:9px;color:var(--mut);display:flex;justify-content:space-between}.gcount b{color:#fff;font-size:12px}
-.offb{position:absolute;left:4px;right:4px;top:4px;z-index:9;background:#2a1f05;border:2px solid var(--amb);border-radius:8px;padding:4px 5px;font-size:8.5px;line-height:1.25;animation:pop .3s both}
-.tgrid{position:absolute;left:8px;top:28px;width:110px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.tgrid div{background:#1f1f29;border-radius:6px;padding:5px 4px;font-size:8.5px;font-weight:800;text-align:center;line-height:1.15}.tgrid div small{display:block;color:var(--mut);font-weight:600;font-size:7.5px}
-.tgrid div.hit{background:var(--y);color:#111}.tgrid div.hit small{color:#333}
-.cart{position:absolute;right:8px;top:28px;width:72px;bottom:44px;background:#16161d;border-radius:6px;padding:5px;font-size:8px;display:flex;flex-direction:column;gap:3px}
-.cart b{font-size:13px;margin-top:auto}
-.pays{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:3px}.pays div{flex:1;text-align:center;font-size:7.5px;font-weight:800;padding:6px 1px;border-radius:6px;background:#22222c;transition:background .25s}
-.pays div.on{background:var(--ok);color:#06270f}
-.thd{position:absolute;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--mut)}
-.notice{position:absolute;left:0;right:0;top:0;z-index:9;background:#2a2010;color:#fde7b0;font-size:8.5px;font-weight:700;padding:5px 6px;display:flex;gap:5px;align-items:center;animation:ndown .4s both}
-.notice i{font-style:normal;background:var(--y);color:#111;font-size:7px;padding:1px 4px;border-radius:3px}.notice em{margin-left:auto;font-style:normal;background:#3a3a44;padding:2px 6px;border-radius:5px}
-@keyframes ndown{from{transform:translateY(-100%)}}
-.wb{position:absolute;inset:26px 10px 10px;background:#16161d;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:8px;animation:pop .3s both}
-.wb b{font:400 22px Anton,Impact,sans-serif}.wb span{font-size:9px;color:var(--mut)}.wb .go{padding:7px 14px;border-radius:8px;background:var(--ok);color:#06270f;font-weight:800;font-size:11px}
-.wb .lim{display:flex;gap:3px}.wb .lim i{width:12px;height:12px;border-radius:3px;background:#33333d}.wb .lim i.u{background:var(--y)}
-.tk{position:absolute;inset:16px 8px 8px;border-radius:12px;background:linear-gradient(160deg,var(--ev1),var(--ev2));padding:7px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.tk b{font:400 14px/1 Anton,Impact,sans-serif;color:#fff;text-align:center}.tk .q{width:74px;height:74px;background:#fff;border-radius:6px;padding:4px}.tk span{font-size:8px;font-weight:800;color:#fff}.tk em{font-style:normal;font-size:9px;font-weight:800;background:#0006;color:#fff;padding:2px 8px;border-radius:999px}
-.tk .sec{display:flex;align-items:center;gap:4px;font-size:7px;letter-spacing:.5px;background:#0008;padding:2px 6px;border-radius:999px}.tk .sec i{width:9px;height:9px;border-radius:50%;border:2px solid #fff6;border-top-color:#fff;animation:spin 2.5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tgm{position:absolute;inset:0;background:#17212b;display:flex;flex-direction:column;padding:22px 6px 6px;gap:5px}
-.tgm .tgh{position:absolute;left:0;right:0;top:0;height:20px;background:#232e3c;font-size:9px;font-weight:800;display:flex;align-items:center;padding:0 8px;color:#fff}
-.tgm .m{background:#182533;border:1px solid #2b5278;border-radius:9px;padding:6px;font-size:8px;line-height:1.3;color:#e6eef6;animation:pop .35s both}
-.tgm .m b{display:block;font-size:8.5px;margin-bottom:2px}.tgm .m .gi{margin-top:5px;text-align:center;background:#2b5278;border-radius:6px;padding:4px;font-weight:800}
-.tgm .m.me{background:#2b5278;align-self:flex-end}
-.rxrow{position:absolute;left:5px;right:5px;bottom:8px;display:flex;justify-content:space-between;background:#15151b;border:1px solid #2c2c36;border-radius:999px;padding:2px}
-.rxrow span{font-size:9px;width:14px;height:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#22222c}
-.fe{position:absolute;font-size:15px;pointer-events:none;z-index:6;animation:feu 1.2s ease-out forwards}
-@keyframes feu{from{transform:translateY(0) scale(.6)}to{transform:translateY(-120px) scale(1.25);opacity:0}}
-/* photo frame */
-.fr{position:relative;width:100%;aspect-ratio:4/5;background:linear-gradient(160deg,var(--ev1),var(--ev2));border-radius:4px;padding:6%}
-.fr .pin{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px}
-.fr .tt{position:absolute;left:0;right:0;bottom:2%;text-align:center;font:400 13px/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.5px;text-shadow:0 1px 3px #0008}
-.fr.sm .tt{font-size:6px}
-/* dots/wires */
-.dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:20;pointer-events:none}
-.dot.cmd{background:#fff;box-shadow:0 0 10px 3px #fff}
-.dot.up{background:var(--c);box-shadow:0 0 8px 2px var(--c);width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
-.dot.y{background:var(--y);box-shadow:0 0 8px 2px var(--y);width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
-.finger{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.8);z-index:30;transition:left .5s ease,top .5s ease,opacity .3s;opacity:0;pointer-events:none}
-.cap{position:absolute;left:400px;right:520px;top:40px}
-.cap .n{font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--y);letter-spacing:1px}
-.cap .t{font-family:Anton,Impact,sans-serif;font-size:32px;line-height:1.05;margin:2px 0 8px}
-.cap .d{font-size:13.5px;color:#d4d4da;line-height:1.45;max-height:176px;overflow:hidden}
-/* intro */
-#intro{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 30%,#10293a 0%,#0b0b14 70%);padding:40px 52px;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .5s}
-#intro.on{opacity:1;pointer-events:auto}
-#intro .ih h2{margin:0;font:400 54px/1 Anton,Impact,sans-serif;color:var(--y);letter-spacing:1px}#intro .ih h2 span{color:var(--c)}
-#intro .il{margin:8px 0 0;font:500 18px/1.4 Inter,sans-serif;color:#e8e8f0;max-width:1000px}
-#intro .ig{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
-#intro .gc{background:rgba(255,255,255,.04);border:1px solid #2c4660;border-radius:16px;padding:14px 16px}
-#intro .gc h3{margin:0 0 8px;font:400 19px Anton,Impact,sans-serif;letter-spacing:1.5px;color:var(--y)}
-#intro .fi{display:flex;gap:9px;align-items:flex-start;padding:4px 0}
-#intro .fi i{font-style:normal;font-size:20px;line-height:1;flex:none;width:26px;text-align:center}
-#intro .fi b{display:block;font:800 14px/1.2 Inter,sans-serif;color:#fff}#intro .fi span{display:block;font:500 12px/1.3 Inter,sans-serif;color:#b9c6d6;margin-top:2px}
-#intro .ip{position:absolute;left:52px;bottom:26px;font:800 16px Inter,sans-serif;color:var(--y);letter-spacing:.5px}
-#intro.anim{background:radial-gradient(ellipse at 50% 15%,#0f2c3f 0%,#090a14 65%)}
-#intro.anim>.ih,#intro.anim>.ig,#intro.anim>.ip{display:none}
-#icv{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
-#ia{position:absolute;inset:0;pointer-events:none}
-#intro:not(.anim) #icv,#intro:not(.anim) #ia{display:none}
-.ie{position:absolute;opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),left .8s cubic-bezier(.2,.8,.2,1),top .8s cubic-bezier(.2,.8,.2,1)}
-.ie.on{opacity:1}
-#iTitle{left:50%;top:200px;transform:translate(-50%,0) scale(.85);text-align:center;white-space:nowrap}#iTitle.on{transform:translate(-50%,0) scale(1)}
-#iTitle h2{margin:0;font:400 110px/0.95 Anton,Impact,sans-serif;color:var(--y);letter-spacing:2px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
-#iTitle p{margin:12px 0 0;font:800 20px Inter,sans-serif;letter-spacing:5px;color:#dff4ff;text-transform:uppercase}
-#iTitle.top{left:40px;top:24px;transform:scale(.36);transform-origin:0 0;text-align:left}
-.iscr{width:100%;height:100%;background:#05050a;border:10px solid #202231;border-radius:14px;overflow:hidden;box-shadow:0 0 60px rgba(63,208,255,.2)}
-.iscri{position:relative;width:100%;height:100%}
-.istand{width:90px;height:22px;margin:0 auto;background:#202231}
-#iScr{left:640px;top:110px;width:580px;height:326px;transform:translateY(30px)}#iScr.on{transform:none}
-#iPh{left:170px;top:120px;width:200px;height:400px;border:9px solid #2a2b38;border-radius:30px;background:#0b0b10;overflow:hidden;transform:translateY(30px)}#iPh.on{transform:none}
-#iPh .in{position:absolute;inset:0}
-#iBig{left:410px;top:220px;width:560px;text-align:center;transform:scale(.6)}#iBig.on{transform:none}
-#iBig b{display:block;font:400 84px/1 Anton,Impact,sans-serif;white-space:nowrap}#iBig span{font:800 18px Inter,sans-serif;letter-spacing:3px}
-#iCnt{right:70px;top:96px;text-align:right;transform:translateX(30px)}#iCnt.on{transform:none}
-#iCnt small{display:block;font:800 14px Inter,sans-serif;letter-spacing:3px;color:#aeb3d6}#iCnt b{font:400 72px/1 Anton,Impact,sans-serif;color:#fff}
-#iCards{left:90px;top:150px;width:1100px;display:flex;gap:22px}
-#iCards>div{flex:1;background:#13141e;border:2px solid #2c3260;border-radius:18px;padding:18px;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s}
-#iCards>div.on{opacity:1;transform:none}
-#iCards b{display:block;font:400 30px/1.05 Anton,Impact,sans-serif;color:var(--y);letter-spacing:.5px}#iCards span{display:block;font:600 15px/1.4 Inter,sans-serif;color:#cfd8e6;margin-top:8px}#iCards i{font-style:normal;font-size:40px}
-#iStock{left:50%;top:150px;width:760px;transform:translate(-50%,30px);background:#12131c;border:2px solid #2c3260;border-radius:18px;padding:22px 26px}#iStock.on{transform:translate(-50%,0)}
-#iStock .sh{font:400 24px Anton,Impact,sans-serif;color:var(--y);letter-spacing:2px}
-#iStock .sr{display:flex;gap:14px;margin-top:14px}#iStock .sr div{flex:1;background:#1b1d2c;border-radius:12px;padding:12px}#iStock .sr b{display:block;font:400 42px Anton,Impact,sans-serif;color:#fff}#iStock .sr small{font:700 12px Inter,sans-serif;color:#aeb3d6;letter-spacing:1px}
-#iStock .sr div.m{background:#3a2405}#iStock .sr div.m b{color:var(--amb)}
-#iMon{left:50%;top:120px;width:880px;transform:translate(-50%,30px);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#iMon.on{transform:translate(-50%,0)}
-#iMon div{background:#13141e;border:2px solid #2c3260;border-radius:16px;padding:16px;animation:pop .5s both}#iMon small{font:800 12px Inter,sans-serif;letter-spacing:2px;color:#aeb3d6}#iMon b{display:block;font:400 46px/1.05 Anton,Impact,sans-serif;color:#fff}#iMon span{font:700 13px Inter,sans-serif;color:var(--ok)}
-#iOrb{left:50%;top:150px;width:230px;height:230px;margin-left:-115px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1d6e8f,#0a2433 70%);border:4px solid #3fb6e0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:avah 1.4s ease-in-out infinite}
-#iOrb b{font:400 64px/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:4px}#iOrb span{font:700 14px Inter,sans-serif;color:#bfefff;margin-top:4px}
-.ibub{position:absolute;max-width:360px;padding:12px 16px;border-radius:16px;font:600 17px/1.35 Inter,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}
-.ibub.on{opacity:1;transform:none}.ibub.q{background:#2b2b36;color:#fff}.ibub.a{background:#0c2733;border:2px solid #1d5a73;color:#d7f3ff}.ibub.al{background:#3a2405;border:2px solid var(--amb);color:#ffe2b0}
-#iProto{left:50%;top:180px;transform:translateX(-50%);display:flex;gap:12px}
-#iProto div{width:140px;padding:16px 10px;border-radius:16px;background:#13141e;border:2px solid #2c3260;text-align:center;opacity:.2;transform:translateY(14px);transition:opacity .4s,transform .4s,border-color .4s}
-#iProto div.lit{opacity:1;transform:none;border-color:var(--y)}#iProto b{display:block;font:400 34px Anton,Impact,sans-serif;color:var(--y)}#iProto span{font:800 16px Inter,sans-serif;color:#fff}
-#iFin{left:50%;top:190px;transform:translate(-50%,0) scale(.7);text-align:center;white-space:nowrap}#iFin.on{transform:translate(-50%,0) scale(1)}
-#iFin b{display:block;font:400 80px/1.05 Anton,Impact,sans-serif;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.7)}#iFin b.y{color:var(--y)}#iFin b.c{color:var(--c);font-size:56px;margin-top:10px}
-#iChip{left:50px;bottom:34px;padding:12px 18px;border-radius:14px;background:rgba(10,12,28,.9);border:2px solid var(--y);transform:translateY(20px)}#iChip.on{transform:none}
-#iChip b{display:block;font:800 22px Inter,sans-serif;color:#fff}#iChip span{font:600 15px Inter,sans-serif;color:#cfd3ef}
-/* controls & notes */
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
-.ctl button{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;border:1px solid #33333d;background:#1c1c24;color:var(--ink);cursor:pointer}
-.ctl button.on{background:var(--y);color:#111;border-color:var(--y)}
-.ctl #pp{background:var(--y);color:#111;border-color:var(--y)}
-.sec{margin-top:28px}.sec h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:1px;font-size:clamp(22px,3vw,32px);color:var(--y);margin:0}.sec h2 span{color:var(--c)}.sec>p{color:var(--mut);margin:4px 0 14px;font-size:15px}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.notes div{background:var(--card);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mut);line-height:1.45}
-.notes b{color:var(--ink);display:block;margin-bottom:4px}
-.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
-.caps div{background:#0d1c24;border:1px solid #1d4a5e;border-radius:12px;padding:12px 14px;font-size:14px;color:#b9d4df;line-height:1.4}
-.caps b{display:block;color:#fff;margin-bottom:3px}.caps i{font-style:normal;margin-right:6px}
-.protl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;counter-reset:p}
-.protl div{background:var(--card);border-top:3px solid var(--y);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--mut);line-height:1.4}
-.protl b{display:block;color:#fff;font-size:15px;margin-bottom:4px}.protl b:before{counter-increment:p;content:counter(p) ' · ';color:var(--y)}
-.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
-.fl>div{background:var(--card);border-radius:12px;padding:14px 16px}.fl h3{margin:0 0 8px;font:400 19px Anton,Impact,sans-serif;letter-spacing:1px;color:var(--y)}
-.fl ul{margin:0;padding-left:18px;color:#c9c9d1;font-size:13.5px;line-height:1.45}.fl li{margin:3px 0}
-.mcap{display:none}
-.introhtml{display:none}
-.credit{color:#6f6f78;font-size:12px;margin-top:18px}
-html.embed .wrap{padding:6px 6px 10px}html.embed h1,html.embed .lead,html.embed .sec,html.embed .credit{display:none}
-@media (max-width:700px){
-.wrap{padding:10px 8px 24px}h1{font-size:22px}.lead{font-size:13px;margin:4px 0 10px}.vp{border-radius:12px}.cap{display:none}
-.mcap{display:block;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:130px}
-.mcap .n{font-family:Anton,Impact,sans-serif;color:var(--y);font-size:14px;letter-spacing:1px}.mcap .t{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1;margin:2px 0 6px}.mcap .d{font-size:14px;line-height:1.45;color:#d4d4da}
-.ctl{margin-top:10px;gap:6px}.ctl>span[style*="flex:1"]{display:none}.ctl #pp,.ctl #nb{flex:1;font-size:14px;padding:10px}
-#stepBtns{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}#stepBtns::-webkit-scrollbar{display:none}#stepBtns button{flex:none;font-size:13px;padding:8px 11px}
-.introhtml{display:block;margin:14px 0 0}.introhtml h3{font:400 18px Anton,Impact,sans-serif;color:var(--y);letter-spacing:1px;margin:14px 0 6px}.introhtml li{margin:5px 0;font-size:14px;color:#dcdce4}.introhtml li b{color:#fff}.introhtml ul{padding-left:0;list-style:none;margin:0}
-}
-@media (prefers-reduced-motion:reduce){.beam,.ava.hot,#iOrb{animation:none}}
-
-/* ===== Event Pal equipment skin (from the Event Pal design system) ===== */
-:root{--y:#F5B82E;--c:#F5B82E;--bg:#26282D;--card:#1C1D21;--ink:#F4F7FA;--mut:#A3A7AE;--ok:#1FB46A;--amb:#F28C28}
-body{background:#26282D}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url%28%2523g%29'/%3E%3C/svg%3E")}
-.wrap{position:relative;z-index:1}
-h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.5px;color:var(--ink);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1::before{content:"";width:7px;height:.85em;border-radius:3px;background:var(--y)}
-h1 span{color:var(--y)}
-.big{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:0}
-.vp{border:1px solid #3A3D44}
-.tab{background:#1C1D21;border-color:#3A3D44}
-.row,.sts div{background:#2B2E34}
-.bar{background:#3A3D44}
-.btnr div{background:#2B2E34;border-color:#3A3D44}
-.btnr div.on{color:#1A1B1F;box-shadow:0 2px 0 #8F6510}
-.pill{background:#123b27;color:var(--ok)}.pill.warn{background:#3d2a12;color:var(--amb)}
-.go{color:#1A1B1F}
-.ava-msg,.bub.ava,.ibub.a{background:#1C1D21;border:1px solid var(--y);color:#F4F7FA;border-radius:4px 10px 10px 10px}
-.ava-msg b{color:var(--y)}
-.bub.me{background:#3A3D44}
-.ava,#iOrb{background:radial-gradient(circle at 40% 35%,#3A3D44,#1C1D21 70%);border-color:var(--y)}
-.ava span,.think,#iOrb span{color:#F5D58A}
-.ctl button{background:#1C1D21;border-color:#3A3D44;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.ctl button.on,.ctl #pp{background:var(--y);color:#1A1B1F;border-color:var(--y);box-shadow:0 3px 0 #8F6510,inset 0 1px 0 rgba(255,255,255,.45)}
-#intro .fi i{color:var(--y);font-style:normal;display:flex;align-items:center;justify-content:center}
-#iCnt small,#iStock .sr small,#iMon small{color:#A3A7AE}
-.iscr{border-color:#3A3D44;box-shadow:0 0 50px rgba(245,184,46,.12)}.istand{background:#3A3D44}
-.credit{color:#8A8E95}
-.fl h3 .epi{color:var(--y);vertical-align:-3px;margin-right:6px}
-#intro .ih h2,.ih h2{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-1px;color:var(--ink)}#intro .ih h2 span,.ih h2 span{color:var(--y)}
-#iTitle h2,#iFin b{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-2px}
-#iFin b.c{color:#F4F7FA}
-/* ===== end skin ===== */
-
-/* ===== Event Pal player ===== */
-.ctl.epp{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:10px;padding:12px 16px 14px;background:#17181B;border:1px solid #3A3D44;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.epp .pbar{display:flex;gap:4px;cursor:pointer}
-.epp .pseg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
-.epp .trk{position:relative;height:5px;margin:1.5px 0;border-radius:3px;background:#3A3D44;overflow:hidden;transition:height .15s,margin .15s}
-.epp .pseg.on .trk{height:8px;margin:0}
-.epp .trk i{position:absolute;left:0;top:0;bottom:0;width:0;background:#F5B82E;border-radius:3px}
-.epp .pseg:hover .trk{height:8px;margin:0}
-.epp .nm{all:unset;cursor:pointer;font:500 12px Inter,system-ui,sans-serif;color:#A3A7AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.epp .pseg.on .nm{color:#F5B82E;font-weight:700}
-.epp .nm:focus-visible{outline:2px solid #F4F7FA;outline-offset:2px}
-.epp .prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:none;padding:0}
-.epp #pp{width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#F5B82E;color:#1A1B1F;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #8F6510,inset 0 1px 0 rgba(255,255,255,.45)}
-.epp .ib{width:40px;height:40px;padding:0;border-radius:10px;border:0;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
-.epp .ib:hover{background:#26282D}
-.epp .tm{font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#C7CACF}
-.epp .now{font:600 14px Inter,system-ui,sans-serif;color:#F4F7FA;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.epp .now em{font-style:normal;color:#A3A7AE;font-weight:500}
-.epp #nb,.epp #fs{height:36px;padding:0 12px;border-radius:8px;border:1px solid #3A3D44;background:#26282D;color:#F4F7FA;font:600 13px Inter,system-ui,sans-serif;box-shadow:none}
-.sndblk{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(7,7,11,.72)}
-.sndblk button{display:flex;align-items:center;gap:12px;padding:18px 28px;border:0;border-radius:999px;background:#F5B82E;color:#1A1B1F;font:800 20px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #8F6510,inset 0 1px 0 rgba(255,255,255,.45)}
-.epp #fs{width:36px;padding:0;display:flex;align-items:center;justify-content:center}
-@media (max-width:700px){.epp .nm{font-size:10px}.epp .now{flex-basis:100%;order:9}}
-@media (max-width:600px){.ctl.epp{padding:10px 10px 12px;gap:8px;border-radius:12px}.epp .nm{display:none}.epp .pbar{gap:3px}.epp .prow{gap:8px;flex-wrap:wrap}.epp #ptime{font-size:12px;white-space:nowrap}.epp #nb,.epp #fs{height:34px;padding:0 9px;font-size:12px;white-space:nowrap}.epp .now{font-size:13px}.ctl.epp #pp,.ctl.epp #nb{flex:none}.epp #nb{margin-left:auto}.epp .prow{gap:6px}.epp #pp{width:46px;height:46px;flex:none}.epp .ib{width:34px;height:34px}html.embed .introhtml{display:none!important}.mcap{display:none!important}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html.full,html.full body{background:#0b0b0e}html.full .wrap{max-width:none;padding:0;margin:0}html.full h1,html.full .lead,html.full .sec,html.full .credit,html.full .introhtml,html.full .mcap,html.full .cap{display:none!important}html.full .vp{width:min(100vw,calc((100vh - 84px)*16/9));margin:0 auto;border-radius:0;border:0}html.full .ctl.epp{box-sizing:border-box;width:min(100vw,calc((100vh - 84px)*16/9));max-width:100vw;margin:6px auto 0;border-radius:0}html.full .epp .pbar,html.full .epp .prow{width:100%;min-width:0;box-sizing:border-box}@media (max-height:520px){html.full .epp .nm{display:none}html.full .ctl.epp{padding:6px 12px 8px;gap:5px;margin-top:2px}html.full .epp .prow{flex-wrap:nowrap}html.full .epp .now{flex-basis:auto;order:0;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}html.full .epp #pp{width:40px;height:40px}}
-@media (max-width:400px){.epp #pprev{display:none}}
-@media (max-width:700px){html,body{overflow-x:hidden;max-width:100%}.wrap{overflow-x:hidden}.mcap{min-height:0!important;padding:10px 12px!important}.mcap .t{font-size:19px!important}.mcap .d{font-size:13px!important}}
-:fullscreen .wrap{max-width:none;padding:10px}
-/* ===== end player ===== */
+.z{position:absolute;box-sizing:border-box;transition:all .5s}
+.arrow{position:absolute;font:800 34px Inter;color:var(--y);opacity:0;transition:opacity .5s .4s}.arrow.in{opacity:1}
+.fade{opacity:0;transition:opacity .5s}.fade.in{opacity:1}
+/* chapter card */
+#card{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 55%,#33363C,#1C1D21 70%);opacity:0;pointer-events:none;transition:opacity .5s}
+#card.on{opacity:1}
+#card::before{content:"";position:absolute;inset:0;background:url(grain.png);background-size:240px;opacity:.28}
+#card .n{font:600 16px Inter;letter-spacing:6px;color:var(--mut)}
+#card .t{display:flex;align-items:center;gap:22px;font:800 104px/1 "Bricolage Grotesque",Inter;letter-spacing:-3px}
+#card .t i{width:10px;height:88px;background:var(--y);border-radius:3px}
+#card .s{font:400 24px Inter;color:var(--soft)}
+/* start screen */
+#start{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 50%,#33363C,#16171A 75%)}
+#start::before{content:"";position:absolute;inset:0;background:url(grain.png);background-size:240px;opacity:.28}
+#start h1{margin:0;display:flex;align-items:center;gap:20px;font:800 86px/1 "Bricolage Grotesque",Inter;letter-spacing:-2px;position:relative}
+#start h1 i{width:10px;height:74px;background:var(--y);border-radius:3px}
+#start p{margin:0;font:500 24px Inter;color:var(--soft);position:relative}
+#start .key{position:relative;height:62px;font-size:21px;padding:0 30px;gap:12px}
+#start[hidden]{display:none}
+#pp,#stepBtns{position:absolute;left:-9999px}
 </style>
-<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
 <body>
-<div class="wrap">
-<h1>EVENT PAL FOR MAS BANDS <span>· POWERED BY AVA</span></h1>
-<p class="lead">One system for mas bands: sections with waiting lists, registration with sizes and a PIN, payment plans with AVA reminders, supplier orders and tagged stock, a packing line with the Assembler page, costume collection, the rope, all-inclusive drinks and meals on the road, the big screens and Pal Monitor.</p>
-<div class="vp" id="vp"><div class="st" id="st">
-<svg id="wires" width="1280" height="720" style="position:absolute;inset:0">
-<g fill="none" stroke="#24384a" stroke-width="3" stroke-dasharray="6 6">
-<path id="w_t" d="M366 380 C 450 380, 470 375, 540 375"/>
-<path id="w_b" d="M690 350 C 740 320, 760 250, 770 200"/>
-<path id="w_g" d="M640 450 C 660 510, 760 520, 833 528"/>
-<path id="w_l" d="M615 450 C 640 560, 900 400, 1015 420"/>
-<path id="w_p" d="M690 395 C 900 370, 1120 360, 1193 400"/>
-</g></svg>
-<div class="lbl" style="left:36px;top:120px">1 · Band leader · Pal Monitor</div>
-<div class="lbl" style="left:770px;top:14px">2 · Big screens</div>
-<div class="tab"><div class="hd"><b class="big" style="font-size:20px;color:var(--y)">EVENT PAL</b><span class="pill" id="pill">● Live</span></div>
-<div class="sts"><div><span>On the road</span><b id="kIn">0</b></div><div><span>Registered</span><b id="kSold">0</b></div><div><span>Paid EC$</span><b id="kBar">0</b></div></div>
-<div class="tb" id="tb"></div></div>
-<div class="ava" id="ava"><b>AVA</b><span>watches · works it out<br>· tells the right person</span></div>
-<div class="think" id="think"></div>
-<div class="bs" id="bs"></div><div class="legs"></div>
-<div class="ndi" id="ndi">▶ EVENT PAL BOX · FULL NDI → LED WALLS + LIVESTREAM</div>
-<div class="dev ph" id="dg" style="left:770px"><div class="in"></div></div>
-<div class="dev till" id="dt"><div class="in"></div></div>
-<div class="dev ph" id="dp" style="left:1130px"><div class="in"></div></div>
-<div class="dlbl" style="left:776px">Rope &amp; collection</div><div class="dlbl" style="left:960px">Band house &amp; trucks</div><div class="dlbl" style="left:1132px" id="dpl">Masquerader phone</div>
-<div id="intro" class="on"><canvas id="icv" width="1280" height="720"></canvas><div id="ia"></div>
-<div class="ih"><h2>YOUR BAND. <span>ONE SYSTEM.</span></h2><p class="il">From registration to the last road: sections and costumes, payment plans, the band house till, supplier orders and tagged stock, the packing line, costume collection, the rope, drinks and meals on the trucks, the big screens, Pal Monitor on your phone, and AVA in every part of it.</p></div>
-<div class="ig">
-<div class="gc"><h3>REGISTRATION</h3><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c3 0 6-1 9-2 3 1 6 2 9 2 0 7-4 12-9 14C7 18 3 13 3 6z"/><path d="M8 10.5h2.5M13.5 10.5H16M9 15c2 1.3 4 1.3 6 0"/></svg></i><div><b>Sections &amp; costumes</b><span>Frontline to backline, sizes, limits</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><div><b>Early bird</b><span>First hundred, then full price by itself</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v6h-6M17 18h0.5"/></svg></i><div><b>One code each</b><span>Every costume they play, on one QR code</span></div></div></div>
-<div class="gc"><h3>PAYMENTS</h3><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><div><b>Payment plans</b><span>Deposit, instalments, balance</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M12 7.5v5M9.5 10h5"/></svg></i><div><b>AVA reminds them</b><span>A week before each payment</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></i><div><b>Band house &amp; online</b><span>Cash, card machine, your processor</span></div></div></div>
-<div class="gc"><h3>PACKING &amp; COLLECTION</h3><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v6h-6M17 18h0.5"/></svg></i><div><b>Tagged stock</b><span>Supplier orders, a QR tag on every piece</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><div><b>Assembler page</b><span>Scan each piece, the costume lights up</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg></i><div><b>Collection</b><span>Bag and backpiece, ID, PIN for a friend</span></div></div></div>
-<div class="gc"><h3>ON THE ROAD</h3><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><div><b>The rope</b><span>In, wrong section, or not in this band</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.5 8a4.5 4.5 0 0 1-9 0z"/><path d="M12 15.5V21M8.5 21h7"/></svg></i><div><b>Drinks &amp; meals</b><span>Your limits, across every truck</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></i><div><b>Where's my band?</b><span>The truck on the map</span></div></div></div>
-<div class="gc"><h3>AVA &amp; CONTROL</h3><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></i><div><b>The stage</b><span>Your band on the big screens</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M12 7.5v5M9.5 10h5"/></svg></i><div><b>AVA on watch</b><span>Stock, trucks, queues</span></div></div><div class="fi"><i><svg class="epi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9M9 20V4M15 20v-8M21 20V7"/></svg></i><div><b>Pal Monitor &amp; report</b><span>Per section: paid, owed, collected</span></div></div></div>
-</div>
-<div class="ip">▶ Tap to see a whole band, from registration to the last road · 40 steps</div></div>
-<div class="cap" id="cap"><div class="n" id="capN"></div><div class="t" id="capT"></div><div class="d" id="capD"></div></div>
-<div class="finger" id="finger"></div>
+<div id="vp"><div id="st">
+ <div id="scene"></div>
+ <div class="chap" id="chap"><i></i><span id="chapT"></span></div>
+ <div class="avad" id="avad">AVA</div>
+ <div class="sub" id="sub"></div>
+ <div id="card"><div class="n" id="cardN"></div><div class="t"><i></i><span id="cardT"></span></div><div class="s" id="cardS"></div></div>
+ <div id="start"><h1><i></i>Event Pal for mas bands</h1><p>One masquerader's carnival, from registration to the last road</p><span class="key"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#1A1B1F"/></svg>Tap to play with sound</span></div>
 </div></div>
-<div class="mcap" aria-live="polite"><div class="n" id="mN"></div><div class="t" id="mT"></div><div class="d" id="mD"></div></div>
-<div class="ctl epp" role="group" aria-label="Video player">
-<div class="pbar" id="pbar"></div>
-<div class="prow">
-<button id="pp" aria-label="Play"></button>
-<button class="ib" id="pprev" aria-label="Previous step"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F4F7FA" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-<button class="ib" id="pnext" aria-label="Next step"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F4F7FA" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-<span class="tm" id="ptime">0:00 / 0:00</span>
-<span class="now" id="pnow"></span>
-<button id="nb" aria-pressed="true">Voice on</button>
-<button id="fs" aria-label="Full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F4F7FA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-<span id="stepBtns" hidden></span>
-</div>
-</div>
-<div class="introhtml"><p><b>Your band, one system.</b> Registration, payment plans, the band house, costume pickup and the road, all watched over by AVA.</p></div>
-<div class="sec"><h2>EVERYTHING IN <span>EVENT PAL FOR MAS BANDS</span></h2><p>The full list, from registration to the last road.</p>
-<div class="fl">
-<div><h3><svg class="epi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg>Set-up</h3><ul><li>One band brief, online or as a PDF sent to AVA on Telegram; AVA builds a draft for you to check</li><li>Sections and costumes: frontline, midline, backline, prices, sizes and limits</li><li>Graphics built from your band launch flyers and media, so everything matches your theme</li></ul></div>
-<div><h3><svg class="epi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c3 0 6-1 9-2 3 1 6 2 9 2 0 7-4 12-9 14C7 18 3 13 3 6z"/><path d="M8 10.5h2.5M13.5 10.5H16M9 15c2 1.3 4 1.3 6 0"/></svg>Registration &amp; payments</h3><ul><li>Masqueraders register for a costume; early bird pricing if you want it</li><li>One QR code per masquerader, holding every costume they play, each with its own payment plan</li><li>Deposit, instalments and balance dates you set; Event Pal tracks what's owed</li><li>AVA reminds each masquerader a week before a payment is due</li><li>Online payments through your own card processor: the pay link carries their code, so payments land on the right person by themselves</li><li>The money goes straight to your account; Event Pal only keeps the record</li></ul></div>
-<div><h3><svg class="epi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>Band house</h3><ul><li>Scan the code: paid, owed and every payment so far</li><li>Cash into the Event Pal drawer; card on your own card machine with the approval code recorded; receipt by WhatsApp</li><li>Costume pickup only when paid in full, in the right size; every pickup recorded, never collected twice</li></ul></div>
-<div><h3><svg class="epi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>On the road</h3><ul><li>The rope: in the band, wrong section, or not in this band</li><li>All-inclusive drinks on the trucks, with your limits counted across every truck; water always free</li><li>Breakfast and lunch: one plate each, the meal they chose, portions counted as you serve</li><li>Restock: the support van is told, and cases are scanned onto the truck</li><li>Where's my band? AVA shows the truck on the map</li></ul></div>
-<div><h3><svg class="epi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M12 7.5v5M9.5 10h5"/></svg>AVA, screens &amp; Pal Monitor</h3><ul><li>Your band and section on the big screens as you cross the stage</li><li>AVA is your eyes on the road: low stock, a stopped truck, a queue at the food</li><li>Pal Monitor: masqueraders on the road, drinks, meals and every truck</li><li>After the road: per section, money in, money owed, costumes collected, drinks and plates used</li><li>Private: no one else sees your registrations, payments or band information</li></ul></div>
-</div></div>
-<p class="credit">Narration voice: LibriTTS speaker 847 via Piper TTS, licensed CC BY 4.0. The band, sections, people and amounts in this demo are made up. This demo shows one possible band: it doesn't set how your band must run, and it doesn't show every Event Pal feature.</p>
-</div>
+<button id="pp" type="button" aria-label="Play">Play</button><span id="stepBtns"></span>
 <script>
-var ppState=function(){};
-const $=id=>document.getElementById(id);let tok=0;const SPEED=+(new URLSearchParams(location.search).get('speed')||1);const sl=(ms,t)=>new Promise((a,b)=>setTimeout(()=>t===tok?a():b('x'),ms/SPEED));
-function fit(){const vp=$('vp'),st=$('st');st.style.transform=`scale(${vp.clientWidth/1280})`}addEventListener('resize',fit);fit();
-const TIMING={"intro": {"dur": 6456}, "steps": [{"id": "brief", "t": "The brief", "d": "It starts with the brief. Fill it in, or send the PDF to me on Telegram, and I'll set up a draft of your band for you to check.", "ms": 7608}, {"id": "sections", "t": "Sections and costumes", "d": "Add your sections. Frontline, midline, backline. Prices, sizes, and how many each section can take. When a section is full, registration stops and a waiting list opens.", "ms": 11807}, {"id": "look", "t": "Your look", "d": "The graphics are built from your band launch flyers and media, so everything matches your theme.", "ms": 5472}, {"id": "register", "t": "Registration", "d": "Masqueraders register for a costume. They pick their section, give their sizes, and set a four digit PIN that protects their costume. Early bird pricing for the first hundred, if you want it.", "ms": 11928}, {"id": "juniors", "t": "Junior masqueraders", "d": "Children play under a parent or guardian. The parent holds the account, pays, and says who collects.", "ms": 5880}, {"id": "qr", "t": "One code each", "d": "Every masquerader gets one QR code. It holds every costume they're playing, each with its own payment plan.", "ms": 6528}, {"id": "plan", "t": "Payment plans", "d": "Deposit to register. A payment by May. The balance by June. You set the plan, Event Pal tracks what's owed.", "ms": 8688}, {"id": "remind", "t": "AVA reminds them", "d": "A week before each payment's due, I remind the masquerader. No chasing.", "ms": 5352}, {"id": "online", "t": "Pay online", "d": "They can pay online through your own card processor. Their pay link carries their code, so every payment lands on the right person, by itself.", "ms": 7632}, {"id": "money", "t": "Your money", "d": "The money goes straight to your account. Event Pal only keeps the record.", "ms": 4368}, {"id": "deadline", "t": "Missed the deadline", "d": "Miss the final deadline, and the deposit stays with the band. The costume goes to the first person on the waiting list, and I let them know.", "ms": 8760}, {"id": "sizes", "t": "Size changes", "d": "Sizes can change until the closing date your band sets. After that, they're locked. Only the band can make a change, and only if a spare is in stock.", "ms": 9984}, {"id": "orders", "t": "Supplier orders", "d": "Because sizes come in with every registration, Event Pal builds your order for each supplier. Every piece, in every size, for every section, plus the spares you choose.", "ms": 10704}, {"id": "receive", "t": "Receiving and tags", "d": "When a shipment lands, every piece is counted in against the order and gets its own QR tag. You see what arrived, and what the supplier still owes.", "ms": 8640}, {"id": "paidlist", "t": "The paid list", "d": "Packing starts from one list. Only costumes paid in full are on it, oldest first. When someone clears their balance, they join the list by themselves.", "ms": 9960}, {"id": "assemble", "t": "Step by step", "d": "Each assembler has a simple Assembler page. They tap next package, and the page shows one step at a time, full screen. Headpiece. Collar. Monokini, in her size. They scan each tag, the piece lights up green on the costume picture, and the page moves straight on to the next one.", "ms": 20136}, {"id": "wrong", "t": "Wrong piece", "d": "Scan the wrong piece, or the wrong size, and it's refused. I tell them exactly which one to fetch instead.", "ms": 6312}, {"id": "park", "t": "Not available", "d": "If a piece or an item isn't there, the assembler types a short note, and carries on without it. The rest of the package still gets packed.", "ms": 8472}, {"id": "summary", "t": "Summary and approval", "d": "At the end, a summary page shows everything that was packed, and anything missing, with its note. The assembler checks it and approves the package.", "ms": 8352}, {"id": "team", "t": "More hands", "d": "Add as many assemblers as you need, each on their own Assembler page. Each package goes to one person only, so no costume is packed twice.", "ms": 8928}, {"id": "rack", "t": "On the rack", "d": "A complete package gets its label, with the masquerader's code and a rack spot, and I tell them their costume is ready to collect. One that's missing something goes to the waiting shelf. Scan any package label, and it shows whether it's complete, or exactly what's still missing.", "ms": 16608}, {"id": "till", "t": "The band house till", "d": "At the band house, scan their code. You see what they've paid, what's left, and every payment so far.", "ms": 5880}, {"id": "cash", "t": "Cash or card", "d": "Cash goes in the Event Pal drawer. Card goes on your own card machine, and the approval code goes in Event Pal. Receipt by WhatsApp.", "ms": 9480}, {"id": "mypage", "t": "Their own page", "d": "Each masquerader scans their code to open their own page. Their costume's progress, their payments, and who's collecting. If a friend is collecting, they enter the friend's name, and their PIN to confirm it.", "ms": 13224}, {"id": "collect", "t": "Collection", "d": "Collection day. Scan the code. The desk shows where their bag and backpiece are, and who's allowed to collect. Both items are scanned out, the ID is checked, and it's done.", "ms": 12216}, {"id": "friend", "t": "Collecting for a friend", "d": "A friend collecting? The desk shows the name the masquerader gave. No name given, and it's in person only. A screenshot of a code isn't enough.", "ms": 9768}, {"id": "once", "t": "Collected once", "d": "Every collection is recorded. A costume can't be collected twice. Lost your phone? Show your ID at the desk, and you get a new code. The old one stops working.", "ms": 12000}, {"id": "reopen", "t": "Late changes", "d": "Something added after the bag was packed? The package is reopened, pieces are scanned out and back into stock, and it's labelled again.", "ms": 7968}, {"id": "rope", "t": "The rope", "d": "On the road, scan the code at the rope. In the band, in the wrong section, or not in this band. You'll know straight away. Every scan adds to your headcount. Not everyone will be scanned, but you'll get a good picture of who's out.", "ms": 14053}, {"id": "drinks", "t": "Drinks truck", "d": "All-inclusive drinks on the truck. Scan, then tap the drink. Your limits, counted across every truck. Water's always free.", "ms": 8784}, {"id": "food", "t": "Breakfast and lunch", "d": "Breakfast and lunch too. One plate each, the meal they chose at registration, and you see what's left as you serve.", "ms": 7032}, {"id": "restock", "t": "Restock", "d": "When the beer runs low, the support van knows. Cases are scanned onto the truck when they land.", "ms": 5640}, {"id": "where", "t": "Where's my band?", "d": "Lost your band? Ask me. I'll show you the truck on the map, and how to catch up.", "ms": 5592}, {"id": "stage", "t": "The stage", "d": "Coming up to the stage, the big screens show your band and your section. Your moment, in full view.", "ms": 6024}, {"id": "eyes", "t": "AVA's watching", "d": "I'm your eyes on the road. Stock low, a truck stopped, a queue at the food. I'll tell you.", "ms": 6192}, {"id": "monitor", "t": "Pal Monitor", "d": "You follow it all in Pal Monitor, as it happens. Registrations and payments, the packing line, and every package, complete or not. Tap an incomplete package to see what it's missing, or see every missing piece across the whole band in one list. Then on the road, masqueraders, drinks, meals, and where every truck is.", "ms": 19848}, {"id": "report", "t": "After the road", "d": "After the road, the report. Per section. Costume costs against prices, money in, deposits kept, and costumes collected. One click exports it for your accountant.", "ms": 11688}, {"id": "stock", "t": "Drinks and meals", "d": "Every drink and every plate, counted. What you used, and what's left.", "ms": 4248}, {"id": "private", "t": "Private", "d": "No one else sees your registrations, your payments, or your band's information. Your band, kept secure.", "ms": 6000}, {"id": "yourway", "t": "Your band, your way", "d": "This isn't how your band has to be run, and it isn't everything Event Pal can do. Your band, your way. Managed by Event Pal.", "ms": 9142}]};
-function qr(seed){seed=seed||0;let c='';const n=21;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const fx=x>13?x-14:x,fy=y>13?y-14:y;const v=f?([0,6].includes(fx)||[0,6].includes(fy)||(fx>1&&fx<5&&fy>1&&fy<5)):(((x*7919+y*31+seed*104729)%13)<6);if(v)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 23 23" style="width:100%;height:100%;background:#fff;display:block" shape-rendering="crispEdges"><g fill="#000">${c}</g></svg>`}
-const SELFIE=h=>`<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;filter:hue-rotate(${h||0}deg)"><defs><radialGradient id="sbg${h||0}" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#7a2d66"/><stop offset="1" stop-color="#120414"/></radialGradient></defs><rect width="200" height="250" fill="url(#sbg${h||0})"/><circle cx="30" cy="70" r="8" fill="#ff9a3d" opacity=".7"/><circle cx="165" cy="60" r="10" fill="#3fd0ff" opacity=".6"/><path d="M40 250 Q44 196 76 184 Q100 176 124 184 Q156 196 160 250Z" fill="#f2f2f2"/><rect x="88" y="150" width="24" height="32" rx="8" fill="#6b4a3a"/><ellipse cx="100" cy="128" rx="30" ry="36" fill="#7a5442"/><path d="M70 120 Q72 88 100 88 Q128 88 130 120 Q122 102 100 102 Q78 102 70 120Z" fill="#1a1110"/><path d="M86 140 Q100 152 114 140" fill="none" stroke="#2a1410" stroke-width="3" stroke-linecap="round"/><ellipse cx="89" cy="124" rx="3" ry="3.5" fill="#1a1110"/><ellipse cx="111" cy="124" rx="3" ry="3.5" fill="#1a1110"/></svg>`;
-const frame=(h,sm)=>`<div class="fr${sm?' sm':''}"><div class="pin">${SELFIE(h)}</div><div class="tt">SUNSET SOCA FETE</div></div>`;
-// ---------- big screen scenes ----------
-const BS={
-idle:()=>`<div class="sc" style="background:#05050a"><div class="big" style="font-size:40px;color:var(--y)">EVENT PAL</div><div style="font-size:11px;color:var(--mut);letter-spacing:3px;margin-top:4px">WAITING FOR THE SHOW</div></div>`,
-opener:()=>`<div class="sc evbg"><div class="evt">SUNSET<br>SOCA FETE</div><div class="evs">SATURDAY · BEACHFRONT · GATES 4PM</div><div class="wipe"></div></div>`,
-qr:()=>`<div class="sc evbg" style="flex-direction:row;gap:24px"><div style="width:120px;height:120px;padding:6px;background:#fff;border-radius:10px">${qr()}</div><div style="text-align:left"><div class="evt" style="font-size:34px">SCAN TO<br>JOIN THE SHOW</div><div class="evs" style="letter-spacing:2px">PHOTOS · REACTIONS · GAMES</div></div></div>`,
-live:()=>`<div class="sc"><div class="stage"><i class="beam" style="left:20%"></i><i class="beam" style="left:70%;animation-delay:1s"></i></div><div class="l3"><i></i><div><b>DJ CORAL B</b><span>ON STAGE NOW · MAIN STAGE</span></div></div></div>`,
-wall:n=>`<div class="sc" style="background:#0a0410;justify-content:flex-start"><div style="margin-top:8px;font:400 15px Anton,Impact,sans-serif;letter-spacing:1px;color:#ffc2da">THE CROWD, LIVE</div><div class="pwg">${Array.from({length:n||12},(_,i)=>`<div style="animation-delay:${i*.08}s">${frame(i*37,1)}</div>`).join('')}</div></div>`,
-poll:()=>`<div class="sc evbg"><div class="big" style="font-size:24px;color:#fff;margin-bottom:10px">WHICH SONG CLOSES THE NIGHT?</div><div class="poll"><div><span>Road March</span><em><i id="pa" style="width:5%"></i></em></div><div><span>Groovy anthem</span><em><i id="pb" style="width:5%"></i></em></div><div><span>Throwback</span><em><i id="pc" style="width:5%"></i></em></div></div></div>`,
-shake:()=>`<div class="sc evbg"><div class="big" style="font-size:44px;color:#fff;animation:pulse .6s infinite">SHAKE!</div><div class="meter" style="margin-top:14px"><i id="shm"></i></div><div class="evs">THE WHOLE CROWD POWERS THE DROP</div></div>`,
-tko:(n,bg,fg)=>`<div class="tko" style="background:${bg};color:${fg}"><b>${n}</b><span>PROUD SPONSOR OF SUNSET SOCA FETE</span></div>`,
-};
-function bs(k,...a){$('bs').innerHTML=BS[k](...a)}
-function bsAdd(html){$('bs').insertAdjacentHTML('beforeend',html)}
-// ---------- devices ----------
-const GATE={
-scan:(n)=>`<div class="vf"></div><div style="position:absolute;left:0;right:0;top:8px;text-align:center;font-size:9px;font-weight:800;color:#ddd">GATE A · SCAN TICKET</div><div class="gcount"><span>Gate A</span><b>${n||0}</b></div>`,
-ok:(t,n)=>`<div class="res ok"><b>✓ IN</b><span>${t}</span></div><div class="gcount"><span>Gate A</span><b>${n}</b></div>`,
-amb:(t,s)=>`<div class="res amb"><b>✕ STOP</b><span>${t}</span><span style="opacity:.8">${s||''}</span></div>`,
-};
-const TILL={
-sell:(hit,pay,total)=>`<div class="thd"><span>BAR 2 · TILL 1</span><span>● online</span></div><div class="tgrid">${[['Beer','$8'],['Rum punch','$12'],['Water','$4'],['Soft drink','$5'],['Rum shot','$7'],['Juice','$6']].map((x,i)=>`<div class="${hit&&hit.includes(i)?'hit':''}">${x[0]}<small>${x[1]}</small></div>`).join('')}</div><div class="cart">${(hit||[]).map(i=>`<span>${['2 × Beer','Rum punch','Water','Soft drink','Rum shot','Juice'][i]}</span>`).join('')}<b>${total||'$0'}</b></div><div class="pays">${['Cash','Card','Ticket','Wristband','Tap ✓'].map(p=>`<div class="${pay===p?'on':''}">${p}</div>`).join('')}</div>`,
-};
-function gate(k,...a){$('dg').querySelector('.in').innerHTML=GATE[k](...a)}
-function till(html){$('dt').querySelector('.in').innerHTML=html}
-function phone(html,lbl){$('dp').querySelector('.in').innerHTML=html;if(lbl)$('dpl').textContent=lbl}
-const ticket=(type,col)=>`<div class="tk" style="${col?'background:'+col:''}"><b>SUNSET<br>SOCA FETE</b><div class="q sq">${qr(1)}</div><span class="sec">🔒 SECURED · CODE CHANGES <i></i></span><em>${type}</em><span>Sat · #SSF-20418</span></div>`;
-// secured codes refresh on the phone every few seconds
-let qseed=1;setInterval(()=>{qseed++;document.querySelectorAll('.sq').forEach(q=>{q.innerHTML=qr(qseed);q.animate([{opacity:.3},{opacity:1}],{duration:300})})},2500);
-const tgAlert=(title,body,gi)=>`<div class="tgm"><div class="tgh">🤖 Event Pal Watch</div><div class="m"><b>${title}</b>${body}${gi?'<div class="gi">👍 Got it</div>':''}</div></div>`;
-// ---------- tablet panels ----------
-function tb(html){$('tb').innerHTML=html}
-function tbAdd(html){$('tb').insertAdjacentHTML('beforeend',html)}
-// ---------- motion helpers ----------
-const st=$('st');
-function travel(pathId,cls,dur,rev){const p=$(pathId),L=p.getTotalLength(),d=document.createElement('i');d.className='dot '+cls;st.appendChild(d);const t0=performance.now();
-return new Promise(res=>{(function f(n){const k=Math.min(1,(n-t0)/dur),pt=p.getPointAtLength((rev?1-k:k)*L);d.style.left=pt.x+'px';d.style.top=pt.y+'px';if(k<1&&d.isConnected)requestAnimationFrame(f);else{d.remove();res()}})(t0)})}
-function count(id,to,ms,fmt){const e=$(id);if(!e)return;const from=parseInt((e.textContent||'0').replace(/\D/g,''))||0,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms),v=Math.round(from+(to-from)*k);e.textContent=fmt?fmt(v):v.toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
-function think(txt){const e=$('think');if(txt){e.textContent=txt;e.classList.add('show');$('ava').classList.add('hot')}else{e.classList.remove('show');$('ava').classList.remove('hot')}}
-async function tapEl(el,t){if(!el)return;const f=$('finger'),r=el.getBoundingClientRect(),s=st.getBoundingClientRect(),sc=s.width/1280;f.style.opacity=1;f.style.left=((r.left+r.width/2-s.left)/sc-23)+'px';f.style.top=((r.top+r.height/2-s.top)/sc-23)+'px';await sl(550,t);el.classList.add('on');await sl(250,t);f.style.opacity=0}
-function emojiUp(n){const E=['💛','🔥','🙌','🎉','💃','🎺','👏'];for(let i=0;i<n;i++)setTimeout(()=>{const b=document.createElement('span');b.className='bse';b.textContent=E[Math.floor(Math.random()*7)];b.style.left=(Math.random()<.5?6+Math.random()*80:480-16-34-Math.random()*80)+'px';$('bs').appendChild(b);setTimeout(()=>b.remove(),3500)},i*260)}
-function cap(n,tt,d){$('capN').textContent='STEP '+n;$('capT').textContent=tt;$('capD').textContent=d;$('mN').textContent='STEP '+n;$('mT').textContent=tt;$('mD').textContent=d}
-function reset(){introHide();document.querySelectorAll('.dot').forEach(d=>d.remove());think('');$('pill').className='pill';$('pill').textContent='● Live';$('ndi').style.opacity=0;$('finger').style.opacity=0;$('dpl').textContent='Masquerader phone'}
-// per-step base state: numbers so far, by step id
-const K={"brief": [0, 0, 0], "sections": [0, 0, 0], "look": [0, 0, 0], "register": [0, 412, 0], "juniors": [0, 612, 0], "qr": [0, 612, 0], "plan": [0, 612, 0], "remind": [0, 612, 0], "online": [0, 612, 96400], "money": [0, 612, 96400], "deadline": [0, 612, 148600], "sizes": [0, 612, 148600], "orders": [0, 612, 148600], "receive": [0, 612, 148600], "paidlist": [0, 612, 148600], "assemble": [0, 612, 210000], "wrong": [0, 612, 210000], "park": [0, 612, 210000], "summary": [0, 612, 210000], "team": [0, 612, 210000], "rack": [0, 612, 210000], "till": [0, 612, 210000], "cash": [0, 612, 280000], "mypage": [0, 612, 280000], "collect": [0, 612, 280000], "friend": [0, 612, 280000], "once": [0, 612, 280000], "reopen": [0, 612, 280000], "rope": [412, 612, 336000], "drinks": [412, 612, 336000], "food": [412, 612, 336000], "restock": [412, 612, 336000], "where": [412, 612, 336000], "stage": [412, 612, 336000], "eyes": [412, 612, 336000], "monitor": [412, 612, 336000], "report": [412, 612, 336000], "stock": [412, 612, 336000], "private": [412, 612, 336000], "yourway": [412, 612, 336000]};
-const IDLE=["brief","sections","look"];
-function base(n){reset();const id=S[n].id,k=K[id]||[0,0,0];$('kIn').textContent=k[0].toLocaleString();$('kSold').textContent=k[1].toLocaleString();$('kBar').textContent=k[2].toLocaleString();
- bs(IDLE.includes(id)?'idle':'live');gate('scan',k[0]);till(TILL.sell());phone(masPass());tb('')}
-// ---------- the steps ----------
-const S=TIMING.steps;let narrOn=true;
-// shorter on-screen captions where the narration is long (the voice says it all)
-const SHORT={};
-const capText=i=>SHORT[S[i].id]||S[i].d;
-const pace=(t,i)=>{const D=(narrOn?S[i].ms:Math.max(9000,S[i].ms*.75))/SPEED,t0=performance.now();return async f=>{const w=f*D-(performance.now()-t0);if(w>0)await sl(w*SPEED,t)}};
-// ---------- mas band bits ----------
-Object.assign(BS,{
- idle:()=>`<div class="sc" style="background:#05050a"><div class="big" style="font-size:40px;color:var(--y)">EVENT PAL</div><div style="font-size:11px;color:var(--mut);letter-spacing:3px;margin-top:4px">EMBER MAS · REGISTRATION OPEN</div></div>`,
- opener:()=>`<div class="sc evbg"><div class="evt">EMBER<br>MAS</div><div class="evs">2027 · THREE SECTIONS · MARDI GRAS</div><div class="wipe"></div></div>`,
- live:()=>`<div class="sc"><div class="stage"><i class="beam" style="left:20%"></i><i class="beam" style="left:70%;animation-delay:1s"></i></div><div class="l3"><i></i><div><b>EMBER MAS</b><span>ON THE ROAD · MARDI GRAS</span></div></div></div>`,
- crossing:()=>`<div class="sc evbg"><div class="evs" style="letter-spacing:3px">CROSSING THE STAGE NOW</div><div class="evt" style="font-size:44px">EMBER MAS</div><div class="evs">SECTION · FIRE DANCERS · 412 MASQUERADERS</div><div class="wipe"></div></div>`,
- report:()=>`<div class="sc evbg"><div class="evs" style="letter-spacing:3px">AFTER THE ROAD</div><div class="evt" style="font-size:40px">EMBER MAS</div><div class="evs">REPORT READY · 612 MASQUERADERS</div></div>`,
- finale:()=>`<div class="sc evbg"><div class="evt" style="font-size:40px">YOUR BAND.<br>YOUR WAY.</div><div class="evs">EVENT PAL · POWERED BY AVA</div></div>`
-});
-Object.assign(GATE,{
- scan:(n)=>`<div class="vf"></div><div style="position:absolute;left:0;right:0;top:8px;text-align:center;font-size:9px;font-weight:800;color:#ddd">ROPE · SCAN QR CODE</div><div class="gcount"><span>In the band</span><b>${n||0}</b></div>`,
- ok:(t,n)=>`<div class="res ok"><b>✓ IN</b><span>${t}</span></div><div class="gcount"><span>In the band</span><b>${n}</b></div>`,
-});
-Object.assign(TILL,{
- sell:()=>`<div class="thd"><span>BAND HOUSE · TILL 1</span><span>● online</span></div><div style="position:absolute;inset:24px 8px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 10px Inter;color:#aaa">Scan a masquerader's QR code</div>`,
- house:(who,paid,owed,extra)=>`<div class="thd"><span>BAND HOUSE · TILL 1</span><span>● online</span></div><div style="padding:26px 10px 8px;display:flex;flex-direction:column;gap:6px"><b style="font-size:13px;color:#fff">${who}</b><span style="font-size:9px;color:#aaa">EM-7Q4K · Fire Dancers · backline · M</span><div style="display:flex;gap:6px"><div style="flex:1;background:#1c1d21;border-radius:6px;padding:5px"><small style="font-size:8px;color:#aaa;display:block">Paid</small><b style="color:#6ee0a4;font-size:12px">${paid}</b></div><div style="flex:1;background:#1c1d21;border-radius:6px;padding:5px"><small style="font-size:8px;color:#aaa;display:block">Owed</small><b style="color:#f7b57a;font-size:12px">${owed}</b></div></div>${extra||''}</div>`,
- grid:(head,items,hit,foot)=>`<div class="thd"><span>${head}</span><span>● online</span></div><div class="tgrid">${items.map((x,i)=>`<div class="${hit===i?'hit':''}">${x[0]}<small>${x[1]}</small></div>`).join('')}</div><div class="cart"><span>${foot||''}</span></div>`,
-});
-const masPass=(sec)=>`<div class="tk" style="background:#2a2c31"><b>EMBER<br>MAS</b><div class="q">${qr(7)}</div><em>${sec||'FIRE DANCERS'}</em><span>Tanisha · EM-7Q4K</span></div>`;
-const chat=(h,lbl)=>phone(`<div class="tgm" id="chat"><div class="tgh">${h}</div></div>`,lbl);
-const say=(m,me)=>{const c=$('chat');if(c){c.insertAdjacentHTML('beforeend',`<div class="m${me?' me':''}">${m}</div>`);const ms=c.querySelectorAll('.m');if(ms.length>4)ms[0].remove()}};
-const scr=(html,lbl)=>phone(`<div style="position:absolute;inset:0;padding:22px 10px 10px;display:flex;flex-direction:column;gap:6px;color:#eee;font:600 9px Inter">${html}</div>`,lbl);
-const mapPh=(x,y,msg)=>scr(`<b style="font:800 12px Inter;color:#fff">Where's my band?</b><svg viewBox="0 0 140 120" style="width:100%;background:#1c1d21;border-radius:8px"><path d="M10 110 V80 H50 V50 H100 V20 H130" fill="none" stroke="#3a3d44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="8" width="24" height="10" rx="2" fill="#33363c"/><text x="124" y="15.5" text-anchor="middle" font-size="5" fill="#f5b82e" font-weight="700">STAGE</text><circle cx="${x}" cy="${y}" r="6" fill="#f5b82e" stroke="#1a1b1f" stroke-width="1.5"/><circle cx="60" cy="96" r="4" fill="#5aa9e6" stroke="#fff" stroke-width="1.2"/><text x="66" y="98" font-size="6" fill="#fff">You</text></svg><span style="color:#ccc">${msg}</span>`,'Masquerader phone');
-
-const SF={
-brief: async (t,at)=>{bs('idle');chat('🤖 AVA · Event Pal','Band leader phone');
- await at(.04);say('📄 ember-mas-brief.pdf',1);travel('w_p','up',600,true);think('Reading the brief…');
- const F=[['Band','Ember Mas 2027'],['Sections','Fire Dancers · Ocean Spirit · Golden Hour'],['Days','J\'ouvert · Mardi Gras'],['Included','Drinks · breakfast · lunch']];
- tb('<div class="h">Band brief · from Telegram</div>');for(const [i,[a,b]] of F.entries()){tbAdd(`<div class="row new"><i>${a}</i><b>${b}</b></div>`);await at(.12+i*.07)}
- think('');await at(.58);say('Got it. Your band\'s draft is ready to check.');tbAdd(`<div class="row ok new"><b>Draft set up by AVA</b><span class="ck">✓</span></div>`);
- await at(.8);say('Draft only. Nothing is public until you approve it.');await at(.97)},
-sections: async (t,at)=>{bs('idle');scr(`<b style="font:800 12px Inter;color:#fff">Add a section</b><span>Name · Fire Dancers</span><span>Costume · Frontline / Backline</span><span>Sizes · XS–3XL</span><span>Limit · 150</span>`,'Band leader phone');
- tb('<div class="h">Sections and costumes</div>');
- const R=[['Fire Dancers · frontline','EC$1,450 · 40'],['Fire Dancers · backline','EC$650 · 150'],['Ocean Spirit · frontline','EC$1,250 · 30'],['Ocean Spirit · backline','EC$600 · 150'],['Golden Hour · midline','EC$850 · 80'],['Golden Hour · backline','EC$550 · 160']];
- for(const [i,[a,b]] of R.entries()){await at(.1+i*.11);tbAdd(`<div class="row new"><span><b>${a}</b></span><i>${b}</i></div>`)}
- await at(.97)},
-look: async (t,at)=>{bs('idle');scr(`<b style="font:800 12px Inter;color:#fff">Band launch media</b><span>🖼 launch-flyer.jpg</span><span>🎬 costume-reveal.mp4</span><span>🎨 colours · ember red, gold</span>`,'Band leader phone');
- await at(.15);travel('w_p','up',600,true);think('Building your graphics…');tb('<div class="h">Graphics pack</div><div class="row new"><i>From</i><b>your launch flyer &amp; media</b></div>');
- await at(.4);think('');bs('opener');travel('w_b','cmd',600);tbAdd('<div class="row ok new"><b>Big screens, phones, passes</b><span class="ck">✓</span></div>');
- await at(.7);tbAdd('<div class="row new"><i>Theme</i><b>matches your band</b></div>');await at(.97)},
-register: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">Register · Ember Mas</b><span>Section · Fire Dancers</span><span>Costume · Backline · EC$650</span><span>Size · M</span><span style="color:#6ee0a4">Early bird · EC$50 off</span><div class="gi" style="margin-top:4px">REGISTER</div>`,'Masquerader phone');
- tb('<div class="h">Registrations</div><div class="row new"><span><b>Early bird</b> <i>first 100</i></span><b id="eb">0</b></div>');
- await at(.2);count('eb',100,2500);count('kSold',412,3500);travel('w_p','up',600,true);
- await at(.5);tbAdd('<div class="row new"><span><b>Fire Dancers</b></span><b>148</b></div><div class="row new"><span><b>Ocean Spirit</b></span><b>117</b></div><div class="row new"><span><b>Golden Hour</b></span><b>147</b></div>');
- await at(.8);tbAdd('<div class="row amb new"><b>Early bird</b><i>sold out · full price now</i></div>');await at(.97)},
-qr: async (t,at)=>{bs('opener');phone(masPass(),'Masquerader phone');
- await at(.2);tb('<div class="h">Tanisha · EM-7Q4K · one code</div><div class="row new"><span><b>Mardi Gras</b> <i>Fire Dancers backline</i></span><i>own plan</i></div>');
- await at(.45);tbAdd('<div class="row new"><span><b>J\'ouvert</b> <i>Golden Hour backline</i></span><i>own plan</i></div>');
- await at(.7);tbAdd('<div class="ava-msg"><b>AVA:</b> One code for every costume she plays.</div>');await at(.97)},
-plan: async (t,at)=>{bs('opener');phone(masPass(),'Masquerader phone');
- tb('<div class="h">Payment plan · Fire Dancers backline</div>');
- const P=[['Deposit to register','30% · EC$195'],['Second payment','30% · by 1 May'],['Balance','by 15 June']];
- for(const [i,[a,b]] of P.entries()){await at(.1+i*.17);tbAdd(`<div class="row new"><i>${a}</i><b>${b}</b></div>`)}
- await at(.66);tbAdd('<div class="h">Owed across the band</div><div class="row amb new"><b>Still to pay</b><b id="ow">EC$0</b></div>');count('ow',148600,2000,v=>'EC$'+v.toLocaleString());await at(.97)},
-remind: async (t,at)=>{bs('opener');chat('🤖 AVA · Ember Mas','Masquerader phone');
- await at(.1);travel('w_p','up',600);say('Hi Tanisha 👋 EC$195 is due on 1 May for your Fire Dancers costume. <div class="gi">PAY NOW</div>');
- tb('<div class="h">Reminders · a week before</div><div class="row new"><i>Sent today</i><b id="rm">0</b></div>');count('rm',214,2500);
- await at(.6);tbAdd('<div class="row ok new"><b>No chasing</b><span class="ck">✓</span></div>');await at(.97)},
-online: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">Ember Mas · pay</b><span>Tanisha · EM-7Q4K</span><span>Fire Dancers · second payment</span><b style="font:800 16px Inter;color:#f5b82e">EC$195</b><span style="color:#aaa">Card details on your processor's secure page</span><div class="gi" id="pay">PAY</div>`,'Masquerader phone');
- tb('<div class="h">Online payments</div>');
- await at(.3);const g=$('pay');g&&(g.style.background='var(--ok)',g.style.color='#06270f',g.textContent='PAID ✓');travel('w_p','up',600,true);
- await at(.45);tbAdd('<div class="row ok new"><span><b>EM-7Q4K</b> <i>Tanisha</i></span><b>EC$195</b></div>');count('kBar',96400,2000);
- await at(.65);tbAdd('<div class="row new"><i>Matched by</i><b>the code in her pay link</b></div>');await at(.97)},
-money: async (t,at)=>{bs('opener');tb('<div class="h">Where the money goes</div>');
- await at(.15);tbAdd('<div class="row ok new"><span><b>Your processor</b></span><i>→ your account</i></div>');
- await at(.45);tbAdd('<div class="row new"><span><b>Event Pal</b></span><i>keeps the record only</i></div>');think('The record, not the money');
- await at(.97)},
-till: async (t,at)=>{bs('opener');gate('scan',0);phone(masPass(),'Masquerader phone');
- await at(.15);travel('w_l','y',600);till(TILL.house('Tanisha Browne','EC$295','EC$355'));
- tb('<div class="h">Tanisha · payments</div><div class="row new"><i>12 Feb · cash</i><b>EC$195</b></div><div class="row new"><i>2 Mar · card</i><b>EC$100</b></div>');
- await at(.6);tbAdd('<div class="row amb new"><b>Still owed</b><b>EC$355</b></div>');await at(.97)},
-cash: async (t,at)=>{bs('opener');till(TILL.house('Tanisha Browne','EC$295','EC$355','<div class="pays"><div class="on">Cash</div><div>Card</div></div>'));
- await at(.3);till(TILL.house('Tanisha Browne','EC$295','EC$355','<div class="pays"><div>Cash</div><div class="on">Card</div></div><span style="font-size:9px;color:#ccc">Approval 482913 · •••• 4417</span>'));
- await at(.55);till(TILL.house('Tanisha Browne','EC$650','EC$0','<b style="color:#6ee0a4;font-size:10px">PAID IN FULL</b>'));count('kBar',96755,800);
- chat('💬 WhatsApp · Ember Mas','Masquerader phone');say('Receipt · EC$355 · card · paid in full ✓');travel('w_p','up',600);
- tb('<div class="h">Till 1 today</div><div class="row new"><i>Cash in drawer</i><b>EC$1,840</b></div><div class="row new"><i>Card</i><b>EC$2,630</b></div>');await at(.97)},
-pickup: async (t,at)=>{bs('opener');$('dpl').textContent='Masquerader phone';phone(masPass(),'Masquerader phone');
- await at(.12);travel('w_g','cmd',500);gate('ok','PAID IN FULL · hand over · size M',212);
- tb('<div class="h">Distribution day</div><div class="row ok new"><span><b>Tanisha</b> <i>Fire Dancers · M</i></span><span class="ck">✓</span></div>');
- await at(.55);gate('amb','OWES EC$500','Send to the band house till');tbAdd('<div class="row amb new"><span><b>Marcus</b> <i>Ocean Spirit</i></span><i>owes EC$500</i></div>');await at(.97)},
-once: async (t,at)=>{bs('opener');await at(.1);gate('amb','ALREADY COLLECTED','12 Feb · 4:10pm · by Kez');
- tb('<div class="h">Pickup log</div><div class="row new"><i>EM-7Q4K · Mardi Gras</i><b>12 Feb · Kez</b></div>');
- await at(.5);tbAdd('<div class="row amb new"><b>Second try</b><i>refused</i></div>');await at(.97)},
-rope: async (t,at)=>{bs('live');phone(masPass(),'Masquerader phone');gate('scan',0);
- await at(.1);gate('ok','Fire Dancers · backline',1);count('kIn',412,3000);tb('<div class="h">Rope · Fire Dancers</div><div class="row ok new"><b>Tanisha</b><i>in the band</i></div>');
- await at(.4);gate('amb','WRONG SECTION','Ocean Spirit · two trucks back');tbAdd('<div class="row amb new"><b>Marcus</b><i>wrong section</i></div>');
- await at(.68);gate('amb','NOT IN THIS BAND','Costume not collected');tbAdd('<div class="row amb new"><b>EM-5ZZQ</b><i>turned away</i></div>');await at(.97)},
-drinks: async (t,at)=>{bs('live');const D=[['Rum punch','✓'],['Beer','✓'],['Vodka mix','✓'],['Water','free'],['Soft drink','✓'],['Juice','✓']];
- till(TILL.grid('DRINKS TRUCK 1',D,-1,'Tanisha · 3 of 8 today'));
- await at(.15);till(TILL.grid('DRINKS TRUCK 1',D,0,'Tanisha · 4 of 8 today'));travel('w_l','y',600,true);
- tb('<div class="h">Limits · counted on her code</div><div class="row new"><i>Today</i><b>4 of 8</b></div><div class="row new"><i>This hour</i><b>3 of 3</b></div>');
- await at(.55);till(TILL.grid('DRINKS TRUCK 1',D,3,'Limit this hour · water is free'));tbAdd('<div class="row amb new"><b>Next drink</b><i>in 22 min · any truck</i></div>');await at(.97)},
-food: async (t,at)=>{bs('live');const L=[['Chicken & rice','212 left'],['Fish & provision','9 left'],['Veg pelau','64 left']];
- till(TILL.grid('FOOD TRUCK · LUNCH',L,-1,'Tanisha · chose chicken'));
- await at(.2);till(TILL.grid('FOOD TRUCK · LUNCH',L,0,'Lunch served ✓ · one each'));travel('w_l','y',600,true);
- tb('<div class="h">Meals today</div><div class="row new"><i>Breakfast</i><b>571 of 612</b></div><div class="row new"><i>Lunch</i><b id="ln">188</b></div>');count('ln',240,2000);
- await at(.6);tbAdd('<div class="row amb new"><b>Fish &amp; provision</b><i>9 left · AVA told</i></div>');await at(.97)},
-restock: async (t,at)=>{bs('live');tb('<div class="h">Drinks truck 1 · stock</div><div class="row amb new"><b>Beer</b><i>3 cases left</i></div>');
- await at(.15);think('Beer low on truck 1');chat('🤖 AVA · Ember Mas','Support van phone');say('Truck 1 needs beer. 6 cases, please.');travel('w_p','up',600);
- await at(.5);think('');tbAdd('<div class="row ok new"><b>6 cases scanned in</b><span class="ck">✓</span></div>');
- await at(.7);tbAdd('<div class="row new"><i>Beer now</i><b>9 cases</b></div>');await at(.97)},
-where: async (t,at)=>{bs('live');mapPh(50,80,'Fire Dancers truck · Bay Street');
- await at(.3);mapPh(50,64,'4 minutes from you · on stage around 2:40');travel('w_p','up',600);
- tb('<div class="h">Asked AVA</div><div class="ava-msg"><b>AVA:</b> Cut through to Bay Street. You\'ll meet the truck at the corner.</div>');await at(.97)},
-stage: async (t,at)=>{bs('crossing');travel('w_b','cmd',600);
- tb('<div class="h">On the big screens</div><div class="row ok new"><b>Ember Mas</b><i>crossing now</i></div><div class="row new"><i>Section</i><b>Fire Dancers</b></div>');
- await at(.6);tbAdd('<div class="row new"><i>Next</i><b>Ocean Spirit</b></div>');await at(.97)},
-eyes: async (t,at)=>{bs('live');phone(tgAlert('Truck 2 stopped','Not moved for 12 min on Halifax Street.',1),'Band leader phone');
- tb('<div class="h">AVA on watch</div>');
- const A=[['Stock low','Beer · truck 1'],['Truck stopped','Truck 2 · 12 min'],['Queue','Food truck · 40 people']];
- for(const [i,[a,b]] of A.entries()){await at(.1+i*.18);tbAdd(`<div class="row amb new"><b>${a}</b><i>${b}</i></div>`)}
- await at(.97)},
-monitor: async (t,at)=>{bs('live');tb('<div class="h">Pal Monitor · Ember Mas</div>');
- const M=[['On the road','612'],['Drinks served','4,120'],['Meals','1,180'],['Truck 1','Bay Street'],['Truck 2','Halifax Street']];
- for(const [i,[a,b]] of M.entries()){await at(.08+i*.13);tbAdd(`<div class="row new"><i>${a}</i><b>${b}</b></div>`)}
- await at(.97)},
-report: async (t,at)=>{bs('report');tb('<div class="h">After the road · by section</div>');
- const R=[['Fire Dancers','EC$118k · owes 4k · 188/190'],['Ocean Spirit','EC$97k · owes 9k · 176/180'],['Golden Hour','EC$121k · owes 2k · 241/242']];
- for(const [i,[a,b]] of R.entries()){await at(.12+i*.2);tbAdd(`<div class="row new"><span><b>${a}</b></span><i>${b}</i></div>`)}
- await at(.97)},
-stock: async (t,at)=>{bs('report');tb('<div class="h">Used and left</div>');
- const S2=[['Drinks served','4,120'],['Breakfasts','598'],['Lunches','584'],['Beer left','14 cases'],['Rum punch left','22 litres']];
- for(const [i,[a,b]] of S2.entries()){await at(.08+i*.14);tbAdd(`<div class="row new"><i>${a}</i><b>${b}</b></div>`)}
- await at(.97)},
-private: async (t,at)=>{bs('report');tb('<div class="h">Ember Mas · who can see it</div><div class="row ok new"><span><b>Band leader</b></span><i>everything</i></div><div class="row new"><span><b>Section leaders</b></span><i>own section</i></div>');
- await at(.3);tbAdd('<div class="row amb new"><span><b>Other bands</b></span><i>🔒 no access</i></div><div class="row amb new"><span><b>The public</b></span><i>🔒 nothing</i></div>');
- phone(`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#ddd"><b style="font-size:26px">🔒</b><b style="font:800 10px Inter;color:#fff">Ember Mas · payments</b><span style="font:700 8px Inter">You don't have access</span></div>`,'Another band');
- await at(.97)},
-yourway: async (t,at)=>{bs('finale');tb('<div class="ava-msg"><b>AVA:</b> Your band, your way. Managed by Event Pal.</div>');phone(masPass(),'Masquerader phone');await at(.97)},
-};
-// ---------- mas band: packing line, collection and the rest (Nov 2026) ----------
-const dl=(a,b)=>{const L=document.querySelectorAll('.dlbl');if(L[0])L[0].textContent=a;if(L[1])L[1].textContent=b};
+const TIMING={"intro": {"dur": 6456}, "steps": [{"id": "brief", "t": "The brief", "d": "It starts with the brief. Fill it in, or send the PDF to me on Telegram, and I'll set up a draft of your band for you to check.", "ms": 7608, "ch": "Set-up"}, {"id": "sections", "t": "Sections and costumes", "d": "Add your sections. Frontline, midline, backline. Prices, sizes, and how many each section can take. When a section is full, registration stops and a waiting list opens.", "ms": 11807, "ch": "Set-up"}, {"id": "look", "t": "Your look", "d": "The graphics are built from your band launch flyers and media, so everything matches your theme.", "ms": 5472, "ch": "Set-up"}, {"id": "register", "t": "Registration", "d": "Masqueraders register for a costume. They pick their section, give their sizes, and set a four digit PIN that protects their costume. Early bird pricing for the first hundred, if you want it.", "ms": 11928, "ch": "Registration & payments"}, {"id": "juniors", "t": "Junior masqueraders", "d": "Children play under a parent or guardian. The parent holds the account, pays, and says who collects.", "ms": 5880, "ch": "Registration & payments"}, {"id": "qr", "t": "One code each", "d": "Every masquerader gets one QR code. It holds every costume they're playing, each with its own payment plan.", "ms": 6528, "ch": "Registration & payments"}, {"id": "plan", "t": "Payment plans", "d": "Deposit to register. A payment by May. The balance by June. You set the plan, Event Pal tracks what's owed.", "ms": 8688, "ch": "Registration & payments"}, {"id": "remind", "t": "AVA reminds them", "d": "A week before each payment's due, I remind the masquerader. No chasing.", "ms": 5352, "ch": "Registration & payments"}, {"id": "online", "t": "Pay online", "d": "They can pay online through your own card processor. Their pay link carries their code, so every payment lands on the right person, by itself.", "ms": 7632, "ch": "Registration & payments"}, {"id": "money", "t": "Your money", "d": "The money goes straight to your account. Event Pal only keeps the record.", "ms": 4368, "ch": "Registration & payments"}, {"id": "deadline", "t": "Missed the deadline", "d": "Miss the final deadline, and the deposit stays with the band. The costume goes to the first person on the waiting list, and I let them know.", "ms": 8760, "ch": "Registration & payments"}, {"id": "sizes", "t": "Size changes", "d": "Sizes can change until the closing date your band sets. After that, they're locked. Only the band can make a change, and only if a spare is in stock.", "ms": 9984, "ch": "Registration & payments"}, {"id": "orders", "t": "Supplier orders", "d": "Because sizes come in with every registration, Event Pal builds your order for each supplier. Every piece, in every size, for every section, plus the spares you choose.", "ms": 10704, "ch": "Costumes in"}, {"id": "receive", "t": "Receiving and tags", "d": "When a shipment lands, every piece is counted in against the order and gets its own QR tag. You see what arrived, and what the supplier still owes.", "ms": 8640, "ch": "Costumes in"}, {"id": "paidlist", "t": "The paid list", "d": "Packing starts from one list. Only costumes paid in full are on it, oldest first. When someone clears their balance, they join the list by themselves.", "ms": 9960, "ch": "Packing line"}, {"id": "assemble", "t": "Step by step", "d": "Each assembler has a simple Assembler page. They tap next package, and the page shows one step at a time, full screen. Headpiece. Collar. Monokini, in her size. They scan each tag, the piece lights up green on the costume picture, and the page moves straight on to the next one.", "ms": 20136, "ch": "Packing line"}, {"id": "wrong", "t": "Wrong piece", "d": "Scan the wrong piece, or the wrong size, and it's refused. I tell them exactly which one to fetch instead.", "ms": 6312, "ch": "Packing line"}, {"id": "park", "t": "Not available", "d": "If a piece or an item isn't there, the assembler types a short note, and carries on without it. The rest of the package still gets packed.", "ms": 8472, "ch": "Packing line"}, {"id": "summary", "t": "Summary and approval", "d": "At the end, a summary page shows everything that was packed, and anything missing, with its note. The assembler checks it and approves the package.", "ms": 8352, "ch": "Packing line"}, {"id": "team", "t": "More hands", "d": "Add as many assemblers as you need, each on their own Assembler page. Each package goes to one person only, so no costume is packed twice.", "ms": 8928, "ch": "Packing line"}, {"id": "rack", "t": "On the rack", "d": "A complete package gets its label, with the masquerader's code and a rack spot, and I tell them their costume is ready to collect. One that's missing something goes to the waiting shelf. Scan any package label, and it shows whether it's complete, or exactly what's still missing.", "ms": 16608, "ch": "Packing line"}, {"id": "till", "t": "The band house till", "d": "At the band house, scan their code. You see what they've paid, what's left, and every payment so far.", "ms": 5880, "ch": "Band house"}, {"id": "cash", "t": "Cash or card", "d": "Cash goes in the Event Pal drawer. Card goes on your own card machine, and the approval code goes in Event Pal. Receipt by WhatsApp.", "ms": 9480, "ch": "Band house"}, {"id": "mypage", "t": "Their own page", "d": "Each masquerader scans their code to open their own page. Their costume's progress, their payments, and who's collecting. If a friend is collecting, they enter the friend's name, and their PIN to confirm it.", "ms": 13224, "ch": "Band house"}, {"id": "collect", "t": "Collection", "d": "Collection day. Scan the code. The desk shows where their bag and backpiece are, and who's allowed to collect. Both items are scanned out, the ID is checked, and it's done.", "ms": 12216, "ch": "Band house"}, {"id": "friend", "t": "Collecting for a friend", "d": "A friend collecting? The desk shows the name the masquerader gave. No name given, and it's in person only. A screenshot of a code isn't enough.", "ms": 9768, "ch": "Band house"}, {"id": "once", "t": "Collected once", "d": "Every collection is recorded. A costume can't be collected twice. Lost your phone? Show your ID at the desk, and you get a new code. The old one stops working.", "ms": 12000, "ch": "Band house"}, {"id": "reopen", "t": "Late changes", "d": "Something added after the bag was packed? The package is reopened, pieces are scanned out and back into stock, and it's labelled again.", "ms": 7968, "ch": "Band house"}, {"id": "rope", "t": "The rope", "d": "On the road, scan the code at the rope. In the band, in the wrong section, or not in this band. You'll know straight away. Every scan adds to your headcount. Not everyone will be scanned, but you'll get a good picture of who's out.", "ms": 14053, "ch": "On the road"}, {"id": "drinks", "t": "Drinks truck", "d": "All-inclusive drinks on the truck. Scan, then tap the drink. Your limits, counted across every truck. Water's always free.", "ms": 8784, "ch": "On the road"}, {"id": "food", "t": "Breakfast and lunch", "d": "Breakfast and lunch too. One plate each, the meal they chose at registration, and you see what's left as you serve.", "ms": 7032, "ch": "On the road"}, {"id": "restock", "t": "Restock", "d": "When the beer runs low, the support van knows. Cases are scanned onto the truck when they land.", "ms": 5640, "ch": "On the road"}, {"id": "where", "t": "Where's my band?", "d": "Lost your band? Ask me. I'll show you the truck on the map, and how to catch up.", "ms": 5592, "ch": "On the road"}, {"id": "stage", "t": "The stage", "d": "Coming up to the stage, the big screens show your band and your section. Your moment, in full view.", "ms": 6024, "ch": "Stage & control"}, {"id": "eyes", "t": "AVA's watching", "d": "I'm your eyes on the road. Stock low, a truck stopped, a queue at the food. I'll tell you.", "ms": 6192, "ch": "Stage & control"}, {"id": "monitor", "t": "Pal Monitor", "d": "You follow it all in Pal Monitor, as it happens. Registrations and payments, the packing line, and every package, complete or not. Tap an incomplete package to see what it's missing, or see every missing piece across the whole band in one list. Then on the road, masqueraders, drinks, meals, and where every truck is.", "ms": 19848, "ch": "Stage & control"}, {"id": "report", "t": "After the road", "d": "After the road, the report. Per section. Costume costs against prices, money in, deposits kept, and costumes collected. One click exports it for your accountant.", "ms": 11688, "ch": "After"}, {"id": "stock", "t": "Drinks and meals", "d": "Every drink and every plate, counted. What you used, and what's left.", "ms": 4248, "ch": "After"}, {"id": "private", "t": "Private", "d": "No one else sees your registrations, your payments, or your band's information. Your band, kept secure.", "ms": 6000, "ch": "After"}, {"id": "yourway", "t": "Your band, your way", "d": "This isn't how your band has to be run, and it isn't everything Event Pal can do. Your band, your way. Managed by Event Pal.", "ms": 9142, "ch": "After"}]};
+const S=TIMING.steps;
+const $=id=>document.getElementById(id);
+let tok=0,playing=false,cur=0;
+const SPEED=+(new URLSearchParams(location.search).get('speed')||1);
+const sl=(ms,t)=>new Promise((a,b)=>setTimeout(()=>t===tok?a():b('x'),ms/SPEED));
+// fit the 1280x720 stage to the window
+const vp=$('vp');function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);vp.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();try{new ResizeObserver(fit).observe(document.body)}catch(_){}setInterval(fit,1000);
+// ---------- voice ----------
+const NA=(()=>{try{if(/[?&]autoplay/.test(location.search)&&parent!==window&&parent.EP_AUDIO)return parent.EP_AUDIO}catch(_){}return new Audio()})();NA.preload='auto';let narrEnd=null;
+function narrStop(){try{NA.pause()}catch(_){}if(narrEnd){narrEnd();narrEnd=null}$('avad').classList.remove('talk')}
+function narr(n){narrStop();return new Promise(res=>{narrEnd=res;const u=new URL('audio/step'+n+'.mp3?a=6',location.href).href;if(!(NA.src===u&&!NA.paused&&NA.currentTime<3))NA.src=u;NA.muted=false;
+ const done=()=>{narrEnd=null;$('avad').classList.remove('talk');res()};NA.onended=done;NA.onerror=done;$('avad').classList.add('talk');
+ const p=NA.play();if(p&&p.catch)p.catch(()=>{done();soundBlocked()})})}
+function soundBlocked(){tok++;playing=false;narrStop();ppState(false);$('start').hidden=false}
+// ---------- helpers ----------
+const sc=$('scene');
+const H=(h)=>{sc.innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>sc.querySelectorAll('.dev,.dlbl,.arrow').forEach(e=>e.classList.add('in'))))};
+const tab=(x,y,w,h,inner,label,id)=>`<div class="dev tab" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pad">${inner}</div></div>${label?`<div class="dlbl" style="left:${x}px;top:${y+h+8}px;width:${w}px">${label}</div>`:''}`;
+const ph=(x,y,w,h,inner,label,id)=>`<div class="dev ph" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="pad">${inner}</div></div>${label?`<div class="dlbl" style="left:${x}px;top:${y+h+8}px;width:${w}px">${label}</div>`:''}`;
+const ONE=(inner,label,id)=>tab(170,84,940,478,inner,label,id);                 // one big screen
+const TWO=(phone,phLabel,screen,scLabel)=>ph(200,84,232,478,phone,phLabel,'P')+`<div class="arrow" style="left:458px;top:296px">→</div>`+tab(520,84,560,478,screen,scLabel,'T');
+const hd=(b,span,em)=>`<div class="hd"><i></i><b>${b}</b><span>${span||''}</span>${em?`<em>${em}</em>`:''}</div>`;
+const row=(l,r,c,id)=>`<div class="row ${c||''}" ${id?`id="${id}"`:''}><span>${l}</span><span class="r">${r||''}</span></div>`;
+const add=(sel,h)=>{const box=typeof sel==='string'?sc.querySelector(sel):sel;if(!box)return;box.insertAdjacentHTML('beforeend',h);const el=box.lastElementChild;requestAnimationFrame(()=>requestAnimationFrame(()=>el&&el.classList.add('in')));return el};
+const showAll=sel=>sc.querySelectorAll(sel).forEach(e=>e.classList.add('in'));
+const set=(id,h)=>{const e=sc.querySelector('#'+id);if(e)e.innerHTML=h;return e};
+const cls=(id,c,on=true)=>{const e=sc.querySelector('#'+id);if(e)e.classList.toggle(c,on)};
+function count(id,to,ms,fmt){const e=sc.querySelector('#'+id);if(!e)return;const from=parseInt((e.textContent||'0').replace(/\D/g,''))||0,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/(ms/SPEED)),v=Math.round(from+(to-from)*k);e.textContent=fmt?fmt(v):v.toLocaleString('en-US');if(k<1)requestAnimationFrame(f)})()}
+function qr(n){let s=n*7919+13,r='';const on=(x,y)=>{const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);if(f){const fx=x<7?x:x-14,fy=y<7?y:y-14;return fx==0||fx==6||fy==0||fy==6||(fx>=2&&fx<=4&&fy>=2&&fy<=4)}s=(s*9301+49297)%233280;return s/233280>.52};
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(on(x,y))r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#111" style="width:100%;height:100%">${r}</svg>`}
+const QR=(size,n)=>`<div class="qr" style="width:${size}px;height:${size}px">${qr(n||7)}</div>`;
+// the costume photo with its pieces outlined; st: array of 'd' packed,'c' current,'s' missing
 const PCS=[['head','Headpiece','One size'],['collar','Collar','One size'],['mono','Monokini','34C · M'],['arms','Arm pieces','Pair'],['legs','Leg pieces','Pair · M'],['trains','Feather trains','Pair'],['back','Backpiece','One size'],['cup','Band cup','Extra'],['flag','Section flag','Extra'],['bag','Costume bag','Extra']];
 const ZN={head:[[44,32,10.5,8.5]],collar:[[45.5,42,6.5,3]],mono:[[41.5,44.5,15,18.5]],arms:[[38.5,52,5,9.5],[53.5,53.5,5,8]],legs:[[42.5,70,9.5,14]],trains:[[33,61,9.5,24],[53,61,11.5,24]],back:[[2,9,96,66]]};
-// st: array of 'd' done, 's' skipped, 'c' current, '' to do
-const costume=(st,w)=>{let z='';PCS.forEach(([id],i)=>(ZN[id]||[]).forEach(r=>{const k=st[i]||'';const look=k==='d'?'background:rgba(31,180,106,.4);border:1.5px solid #1FB46A':k==='c'?'border:1.5px solid #F5B82E;box-shadow:0 0 8px rgba(245,184,46,.9)':k==='s'?'background:rgba(242,140,40,.3);border:1.5px dashed #F28C28':'border:1px dashed rgba(255,255,255,.55)';z+=`<i style="position:absolute;left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%;border-radius:${id==='back'?'40%':'3px'};box-sizing:border-box;${look}"></i>`}));
- return `<div style="position:relative;width:${w}px;aspect-ratio:2060/2576;border-radius:6px;overflow:hidden;flex:none"><img src="costume.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${z}</div>`};
-const dots=st=>`<div style="display:flex;gap:2px;margin:3px 0">${PCS.map((p,i)=>`<i style="flex:1;height:3px;border-radius:2px;background:${st[i]==='d'?'#1FB46A':st[i]==='s'?'#F28C28':st[i]==='c'?'#F5B82E':'#2b2e34'}"></i>`).join('')}</div>`;
-const stArr=(n,cur,skip)=>PCS.map((p,i)=>i===skip&&i<n?'s':i<n?'d':i===cur?'c':'');
-const ASM=(st,i,msg,col)=>{const p=PCS[Math.min(i,9)];return `<div class="thd"><span>ASSEMBLER · DESK 2</span><span>● online</span></div><div style="position:absolute;inset:22px 8px 8px;display:flex;flex-direction:column">${dots(st)}<div style="display:flex;gap:8px;flex:1;min-height:0">${costume(st,74)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:800 7.5px Inter;letter-spacing:1px;color:#F5B82E">STEP ${Math.min(i+1,10)} OF 10${i>6?' · EXTRA':''}</span><b style="font:800 15px/1.05 'Bricolage Grotesque',Inter;color:#fff">${p[1]}</b><span style="font:800 11px Inter;color:#F5B82E">${p[2]}</span><span style="font:600 8px Inter;color:${col||'#ccc'};margin-top:auto;border:1px dashed ${col||'#F5B82E'};border-radius:5px;padding:4px">${msg||'Scan its QR tag'}</span></div></div></div>`};
-const ASMSUM=(st,title,rows,foot)=>`<div class="thd"><span>ASSEMBLER · SUMMARY</span><span>● online</span></div><div style="position:absolute;inset:22px 8px 8px;display:flex;gap:7px">${costume(st,62)}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font:800 10px Inter;color:#fff">${title}</b>${rows}<span style="margin-top:auto;font:800 8px Inter;background:#F5B82E;color:#1A1B1F;border-radius:5px;padding:4px;text-align:center">${foot}</span></div></div>`;
-const sumRow=(n,ok,note)=>`<span style="font:600 7.5px Inter;color:${ok?'#ccc':'#F28C28'}">${ok?'✓':'!'} ${n}${note?' · '+note:''}</span>`;
-const DESK=(who,body)=>`<div class="thd"><span>COLLECTION DESK 1</span><span>● online</span></div><div style="position:absolute;inset:24px 8px 8px;display:flex;flex-direction:column;gap:5px"><div style="display:flex;gap:6px;align-items:center">${costume([],34)}<div><b style="font-size:12px;color:#fff">${who}</b><div style="font-size:8px;color:#aaa">EM-7Q4K · Fire Dancers</div></div></div>${body}</div>`;
-const item=(n,spot,ok)=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#1c1d21;border-radius:6px;padding:5px 6px;font:700 9px Inter;${ok?'outline:1px solid #1FB46A':''}"><span>${ok?'✓ ':''}${n}</span><b style="color:#F5B82E">${spot}</b></div>`;
-const tagScan=(ok,t,s)=>gate(ok?'tag':'amb',t,s);
-Object.assign(GATE,{
- tag:(t,s)=>`<div class="res ok"><b>✓ TAG</b><span>${t}</span><span style="opacity:.8">${s||''}</span></div>`,
- tagscan:()=>`<div class="vf"></div><div style="position:absolute;left:0;right:0;top:8px;text-align:center;font-size:9px;font-weight:800;color:#ddd">SCAN A TAG</div>`,
- status:(t,s,ok)=>`<div class="res ${ok?'ok':'amb'}"><b style="font-size:22px">${ok?'✓ READY':'! MISSING'}</b><span>${t}</span><span style="opacity:.8">${s||''}</span></div>`
-});
-Object.assign(SF,{
-sections: async (t,at)=>{bs('idle');scr(`<b style="font:800 12px Inter;color:#fff">Add a section</b><span>Name · Fire Dancers</span><span>Costume · Frontline / Backline</span><span>Sizes · XS–3XL</span><span>Limit · 150</span>`,'Band leader phone');
- tb('<div class="h">Sections and costumes</div>');
- const R=[['Fire Dancers · frontline','EC$1,450 · 40'],['Fire Dancers · backline','EC$650 · 150'],['Ocean Spirit · frontline','EC$1,250 · 30'],['Ocean Spirit · backline','EC$600 · 150'],['Golden Hour · midline','EC$850 · 80']];
- for(const [i,[a,b]] of R.entries()){await at(.08+i*.09);tbAdd(`<div class="row new"><span><b>${a}</b></span><i>${b}</i></div>`)}
- await at(.62);tbAdd('<div class="row amb new"><b>Fire Dancers backline · 150 of 150</b><i>full</i></div>');
- await at(.78);tbAdd('<div class="row new"><span><b>Waiting list</b></span><i>open · 12 waiting</i></div>');await at(.97)},
-register: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">Register · Ember Mas</b><span>Section · Fire Dancers backline</span><span>Bra 34C · Bottom M · Legs M</span><span>Set a PIN · ••••</span><span style="color:#6ee0a4">Early bird · EC$50 off</span><div class="gi" style="margin-top:4px">REGISTER</div>`,'Masquerader phone');
- tb('<div class="h">Registrations</div><div class="row new"><span><b>Early bird</b> <i>first 100</i></span><b id="eb">0</b></div>');
- await at(.15);count('kSold',412,3500);travel('w_p','up',600,true);
- await at(.3);tbAdd('<div class="row new"><i>Sizes taken</i><b>with every registration</b></div>');
- await at(.5);tbAdd('<div class="row ok new"><b>PIN set</b><i>protects her costume</i></div>');
- await at(.72);count('eb',100,1500);tbAdd('<div class="row amb new"><b>Early bird</b><i>sold out · full price now</i></div>');await at(.97)},
-juniors: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">Junior masquerader</b><span>Child · Kayla, age 9</span><span>Section · Little Embers</span><span>Account · her mother, Tanisha</span><span>Pays · Tanisha</span><span>Collects · Tanisha, or who she names</span>`,'Parent phone');
- await at(.2);travel('w_p','up',600,true);tb('<div class="h">Little Embers · juniors</div><div class="row new"><span><b>Kayla</b> <i>age 9</i></span><i>account: Tanisha</i></div>');
- await at(.5);tbAdd('<div class="row new"><i>Payments</i><b>by the parent</b></div>');
- await at(.72);tbAdd('<div class="row ok new"><b>Collection</b><i>parent decides</i></div>');await at(.97)},
-deadline: async (t,at)=>{bs('opener');chat('🤖 AVA · Ember Mas','Masquerader phone');
- tb('<div class="h">Final deadline · 15 June</div><div class="row amb new"><span><b>Marcus</b> <i>Ocean Spirit</i></span><i>owes EC$500</i></div>');
- await at(.3);tbAdd('<div class="row new"><i>Deposit EC$180</i><b>kept by the band</b></div>');
- await at(.5);tbAdd('<div class="row ok new"><b>Costume released</b><i>to the waiting list</i></div>');
- await at(.66);travel('w_p','up',600);say('Hi Keisha 👋 A Ocean Spirit costume just opened up for you. Register by Friday to keep it.');
- tbAdd('<div class="row new"><span><b>Keisha</b> <i>first on the list</i></span><i>told by AVA</i></div>');await at(.97)},
-sizes: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">My sizes</b><span>Bra · 34C → 36C</span><span>Bottom · M</span><span style="color:#6ee0a4">Changes allowed until 1 March</span><div class="gi" style="margin-top:4px">SAVE</div>`,'Masquerader phone');
- tb('<div class="h">Size changes · cut-off 1 March</div><div class="row ok new"><b>Tanisha</b><i>34C → 36C · saved</i></div>');
- await at(.4);tbAdd('<div class="row new"><i>Cut-off set by</i><b>the band, in Event Pal</b></div>');
- await at(.6);tbAdd('<div class="row amb new"><b>After 1 March</b><i>locked</i></div>');
- await at(.78);tbAdd('<div class="row new"><i>Band change, spare in stock</i><b>allowed</b></div>');await at(.97)},
-orders: async (t,at)=>{bs('idle');tb('<div class="h">Supplier order · Fire Dancers backline</div>');
- const R=[['Monokini 34C · M','38'],['Monokini 36D · L','22'],['Arm pieces','150'],['Leg pieces M','61'],['Headpieces','150']];
- for(const [i,[a,b]] of R.entries()){await at(.1+i*.1);tbAdd(`<div class="row new"><span><b>${a}</b></span><b>${b}</b></div>`)}
- await at(.68);tbAdd('<div class="row ok new"><b>Spares</b><i>+5% · your choice</i></div>');await at(.97)},
-receive: async (t,at)=>{bs('idle');dl('Tag printer','Receiving');gate('tagscan');
- till(`<div class="thd"><span>RECEIVING · SHIPMENT 3</span><span>● online</span></div><div style="padding:26px 10px 8px;display:flex;flex-direction:column;gap:5px;font:700 9px Inter">${item('Leg pieces M','61 ordered')}${item('Counted in','<span id=rc>0</span>')}</div>`);
- await at(.15);count('rc',51,2500);tb('<div class="h">Shipment 3 · against the order</div>');
- await at(.3);tagScan(true,'Leg pieces · M','Section · Fire Dancers');tbAdd('<div class="row ok new"><b>Each piece</b><i>own QR tag</i></div>');
- await at(.6);tbAdd('<div class="row new"><i>Leg pieces M</i><b>51 of 61 arrived</b></div>');
- await at(.75);tbAdd('<div class="row amb new"><b>Supplier still owes</b><i>10 · leg pieces M</i></div>');await at(.97)},
-paidlist: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');gate('tagscan');till(ASM([],0,'Tap next package'));
- tb('<div class="h">Packing list · paid in full, oldest first</div><div class="row new"><span><b>1</b> Tanisha <i>Fire Dancers</i></span><i>paid 2 Dec</i></div><div class="row new"><span><b>2</b> Kez <i>Golden Hour</i></span><i>paid 2 Dec</i></div><div class="row new"><span><b>3</b> Shara <i>Ocean Spirit</i></span><i>paid 3 Dec</i></div>');
- await at(.55);count('kBar',98200,800);tbAdd('<div class="row ok new"><b>Marcus cleared his balance</b><i>joins the list</i></div>');await at(.97)},
-assemble: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');gate('tagscan');
- till(ASM(stArr(0,0),0));tb('<div class="h">Tanisha · Fire Dancers · package</div>');
- for(let i=0;i<3;i++){await at(.18+i*.22);tagScan(true,PCS[i][1],PCS[i][2]);till(ASM(stArr(i+1,i+1),i+1));tbAdd(`<div class="row ok new"><b>${PCS[i][1]}</b><i>${PCS[i][2]} · packed</i></div>`)}
- await at(.97)},
-wrong: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');till(ASM(stArr(3,3),3));gate('tagscan');tb('<div class="h">Tanisha · package · step 4</div>');
- await at(.15);tagScan(false,'Wrong piece','Section 1 arm pieces');till(ASM(stArr(3,3),3,'Wrong tag · fetch Fire Dancers arm pieces, rack A3','#F28C28'));tbAdd('<div class="row amb new"><b>Wrong tag</b><i>Section 1 arm pieces · refused</i></div>');
- await at(.6);tagScan(true,'Arm pieces','Fire Dancers');till(ASM(stArr(4,4),4));tbAdd('<div class="row ok new"><b>Arm pieces</b><i>right tag · packed</i></div>');await at(.97)},
-park: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');gate('tagscan');till(ASM(stArr(4,4),4));tb('<div class="h">Tanisha · package · step 5</div>');
- await at(.15);till(ASM(stArr(4,4),4,'Note: no medium leg pieces left on rack L3','#F28C28'));
- tbAdd('<div class="row amb new"><b>Leg pieces M</b><i>not there · note left</i></div>');await at(.5);till(ASM(stArr(5,5,4),5,'Continued without it'));gate('tag','Feather trains','Pair');tbAdd('<div class="row ok new"><b>Rest of the package</b><i>still packed</i></div>');
- await at(.75);till(ASM(stArr(6,6,4),6));await at(.97)},
-summary: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');gate('tagscan');const st=stArr(10,-1,4);
- till(ASMSUM(st,'9 of 10 packed · 1 missing',[0,1,2,3,5,6].map(i=>sumRow(PCS[i][1],true)).join('')+sumRow('Leg pieces M',false,'none on rack L3'),'APPROVE PACKAGE'));
- tb('<div class="h">Summary · Tanisha</div><div class="row ok new"><b>9 items</b><i>packed</i></div><div class="row amb new"><b>Leg pieces M</b><i>note: none on rack L3</i></div>');
- await at(.7);tbAdd('<div class="row new"><i>Checked and approved</i><b>Shanice · desk 2</b></div>');await at(.97)},
-team: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');gate('tagscan');till(ASM(stArr(2,2),2));
- tb('<div class="h">Assemblers on the line</div>');
- const R=[['Shanice · desk 2','Tanisha · step 3'],['Devon · desk 1','Kez · step 8'],['Keisha · desk 3','Shara · step 1']];
- for(const [i,[a,b]] of R.entries()){await at(.12+i*.15);tbAdd(`<div class="row new"><span><b>${a}</b></span><i>${b}</i></div>`)}
- await at(.66);tbAdd('<div class="row ok new"><b>One package, one assembler</b><span class="ck">✓</span></div>');await at(.97)},
-rack: async (t,at)=>{bs('idle');dl('Label scanner','Label printer');chat('🤖 AVA · Ember Mas','Masquerader phone');
- till(`<div class="thd"><span>LABEL PRINTED</span><span>● online</span></div><div style="padding:30px 10px 8px;display:flex;gap:8px;align-items:center"><div class="q" style="width:56px">${qr(7)}</div><div style="font:700 9px Inter;color:#ccc"><b style="font-size:12px;color:#fff">Kez · Golden Hour</b><br>EM-3H8P<br><b style="color:#F5B82E;font-size:14px">Rack 3-C-12</b></div></div>`);
- await at(.2);travel('w_p','up',600);say('Your Golden Hour costume is packed and ready to collect 🎉');
- await at(.5);gate('status','Kez · complete','Rack 3-C-12 · ready',true);tb('<div class="h">Scan any package label</div><div class="row ok new"><b>Kez</b><i>complete · rack 3-C-12</i></div>');
- await at(.72);gate('status','Tanisha · 1 missing','Leg pieces M · waiting shelf',false);tbAdd('<div class="row amb new"><b>Tanisha</b><i>waiting shelf · leg pieces M</i></div>');await at(.97)},
-mypage: async (t,at)=>{bs('opener');scr(`<b style="font:800 12px Inter;color:#fff">Hi Tanisha</b>${costume(PCS.map(()=>'d'),70)}<span style="color:#6ee0a4">✓ Paid in full · ✓ Packed</span><span>Ready to collect</span><span>Someone else collecting?</span><span style="background:#1c1d21;border-radius:5px;padding:4px">Name · Jolene Browne</span><span style="background:#1c1d21;border-radius:5px;padding:4px">PIN · ••••</span>`,'Masquerader phone');
- await at(.3);travel('w_p','up',600,true);tb('<div class="h">Tanisha · her page</div><div class="row ok new"><b>Costume</b><i>ready to collect</i></div><div class="row new"><i>Payments</i><b>EC$650 · paid</b></div>');
- await at(.62);tbAdd('<div class="row ok new"><b>Collector · Jolene Browne</b><i>confirmed with PIN</i></div>');await at(.97)},
-collect: async (t,at)=>{bs('opener');dl('Rope & collection','Collection desk');phone(masPass(),'Masquerader phone');
- await at(.1);gate('status','Tanisha · paid in full','collecting in person',true);till(DESK('Tanisha Browne',`<span style="font:700 8.5px Inter;color:#6ee0a4">● Paid in full · in person</span>${item('Costume bag','3-C-12')}${item('Backpiece','BP-41')}`));
- await at(.35);till(DESK('Tanisha Browne',`<span style="font:700 8.5px Inter;color:#6ee0a4">● Paid in full · in person</span>${item('Costume bag','3-C-12',1)}${item('Backpiece','BP-41')}`));
- await at(.55);till(DESK('Tanisha Browne',`<span style="font:700 8.5px Inter;color:#6ee0a4">● ID checked</span>${item('Costume bag','3-C-12',1)}${item('Backpiece','BP-41',1)}`));
- tb('<div class="h">Collection day</div><div class="row ok new"><span><b>Tanisha</b> <i>bag + backpiece</i></span><span class="ck">✓</span></div>');await at(.97)},
-friend: async (t,at)=>{bs('opener');dl('Rope & collection','Collection desk');gate('status','Tanisha · paid in full','collector: Jolene Browne',true);
- till(DESK('Tanisha Browne',`<div style="border:1px solid #F5B82E;border-radius:6px;padding:5px;font:700 9px Inter">Named by Tanisha:<br><b style="font-size:12px;color:#fff">Jolene Browne</b><br><span style="color:#aaa">check her ID</span></div>`));
- tb('<div class="h">Collecting for a friend</div><div class="row ok new"><b>Jolene</b><i>named by Tanisha · ID checked</i></div>');
- await at(.5);gate('amb','IN PERSON ONLY','No collector named');till(DESK('Marcus Hazell',`<div style="border:1px solid #F28C28;border-radius:6px;padding:5px;font:700 9px Inter;color:#F28C28">COLLECT IN PERSON ONLY<br><span style="color:#ccc">no name given</span></div>`));
- tbAdd('<div class="row amb new"><b>Screenshot of Marcus\'s code</b><i>refused</i></div>');await at(.97)},
-once: async (t,at)=>{bs('opener');dl('Rope & collection','Collection desk');await at(.1);gate('amb','ALREADY COLLECTED','12 Feb · 4:10pm · by Tanisha');
- tb('<div class="h">Collection log</div><div class="row new"><i>EM-7Q4K · Mardi Gras</i><b>12 Feb · Tanisha</b></div><div class="row amb new"><b>Second try</b><i>refused</i></div>');
- await at(.5);tbAdd('<div class="row new"><span><b>Lost phone · Kez</b></span><i>ID checked</i></div>');
- await at(.7);tbAdd('<div class="row ok new"><b>New code issued</b><i>old one stops working</i></div>');await at(.97)},
-reopen: async (t,at)=>{bs('idle');dl('Tag scanner','Assembler page');
- till(ASMSUM(PCS.map(()=>'d'),'Reopened · Kez',sumRow('Extra feathers added',true)+sumRow('Pieces scanned out',true)+sumRow('Back into stock',true),'RELABEL'));
- tb('<div class="h">Late change · Kez</div><div class="row new"><i>Add-on bought</i><b>extra feathers</b></div>');
- await at(.4);gate('tag','Scanned out','back into stock');tbAdd('<div class="row new"><i>Package</i><b>reopened</b></div>');
- await at(.7);tbAdd('<div class="row ok new"><b>Labelled again</b><span class="ck">✓</span></div>');await at(.97)},
-rope: async (t,at)=>{bs('live');dl('Rope & collection','Band house & trucks');phone(masPass(),'Masquerader phone');gate('scan',0);
- await at(.08);gate('ok','Fire Dancers · backline',1);count('kIn',412,3000);tb('<div class="h">Rope · Fire Dancers</div><div class="row ok new"><b>Tanisha</b><i>in the band</i></div>');
- await at(.26);gate('amb','WRONG SECTION','Ocean Spirit · two trucks back');tbAdd('<div class="row amb new"><b>Marcus</b><i>wrong section</i></div>');
- await at(.44);gate('amb','NOT IN THIS BAND','Costume not collected');tbAdd('<div class="row amb new"><b>EM-5ZZQ</b><i>turned away</i></div>');
- await at(.62);tbAdd('<div class="row new"><i>Headcount so far</i><b>412 scanned</b></div>');
- await at(.8);tbAdd('<div class="row new"><i>Not everyone scans</i><b>a good picture</b></div>');await at(.97)},
-monitor: async (t,at)=>{bs('live');tb('<div class="h">Pal Monitor · Ember Mas</div>');
- const R=[['Registered · paid in full','612 · 516'],['Packing line','3 assemblers · 9 an hour'],['Packages','498 complete · 6 incomplete'],['Collected','402'],['On the road','412 · 4 trucks']];
- for(const [i,[a,b]] of R.entries()){await at(.08+i*.1);tbAdd(`<div class="row new"><span><b>${a.split(' · ')[0]}</b> <i>${a.split(' · ')[1]||''}</i></span><i>${b}</i></div>`)}
- await at(.6);tbAdd('<div class="row amb new"><b>Tanisha · incomplete</b><i>leg pieces M</i></div>');
- await at(.75);tbAdd('<div class="row amb new"><b>Missing across the band</b><i>8 pieces</i></div>');await at(.97)},
-report: async (t,at)=>{bs('report');tb('<div class="h">After the road · by section</div>');
- const R=[['Fire Dancers','cost EC$61k · price EC$97k'],['Money in','EC$336,000'],['Deposits kept','EC$2,340'],['Costumes collected','606 of 612']];
- for(const [i,[a,b]] of R.entries()){await at(.1+i*.14);tbAdd(`<div class="row new"><span><b>${a}</b></span><i>${b}</i></div>`)}
- await at(.72);tbAdd('<div class="row ok new"><b>Export for your accountant</b><i>CSV</i></div>');await at(.97)}
-});
+const zone=(k,pid)=>k==='d'?(pid==='back'?'background:rgba(31,180,106,.1);border:3px solid #1FB46A':'background:rgba(31,180,106,.4);border:3px solid #1FB46A'):k==='c'?'border:3px solid #F5B82E;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 24px rgba(245,184,46,.9)':k==='s'?'background:rgba(242,140,40,.3);border:3px dashed #F28C28':'border:2px dashed rgba(255,255,255,.6)';
+const costume=(st,h,id)=>{let z='';PCS.forEach(([pid],i)=>(ZN[pid]||[]).forEach((r,j)=>{z+=`<i class="z" data-p="${i}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%;border-radius:${pid==='back'?'40%':'8px'};${zone(st[i]||'',pid)}"></i>`}));
+ return `<div ${id?`id="${id}"`:''} style="position:relative;height:${h}px;aspect-ratio:2060/2576;border-radius:14px;overflow:hidden;flex:none"><img src="costume.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${z}</div>`};
+const paint=(id,st)=>{const c=sc.querySelector('#'+id);if(!c)return;c.querySelectorAll('.z').forEach(z=>{z.setAttribute('style',z.getAttribute('style').replace(/;(background|border|box-shadow).*$/,'')+';'+zone(st[+z.dataset.p]||'',PCS[+z.dataset.p][0]))})};
+const stA=(done,curI,skip)=>PCS.map((p,i)=>i===skip&&i<done?'s':i<done?'d':i===curI?'c':'');
+const dots=(st,id)=>`<div ${id?`id="${id}"`:''} style="display:flex;gap:5px">${PCS.map((p,i)=>`<i style="flex:1;height:6px;border-radius:9px;background:${st[i]==='d'?'#1FB46A':st[i]==='s'?'#F28C28':st[i]==='c'?'#F5B82E':'#2b2e34'}"></i>`).join('')}</div>`;
+// ---------- subtitles ----------
+function subs(text,ms,t){const parts=text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g).map(x=>x.trim()).filter(Boolean);const total=parts.reduce((a,p)=>a+p.length,0);let acc=0;const t0=performance.now();
+ const hi=p=>p.replace(/\b(AVA|Event Pal|Pal Monitor|Assembler page|QR tag|PIN|waiting list|green)\b/g,'<b>$1</b>');
+ (async()=>{for(const p of parts){if(t!==tok)return;$('sub').innerHTML=hi(p);acc+=p.length;const w=acc/total*ms-(performance.now()-t0)*SPEED;if(w>0)try{await sl(w,t)}catch(_){return}}})()}
+// ---------- the scenes ----------
+const SC={
+brief: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA · Event Pal</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'BAND LEADER\'S PHONE',
+  hd('Band brief','FROM TELEGRAM')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.06);add('#chat','<div class="msg me">📄 ember-mas-brief.pdf</div>');
+ const R=[['Band','Ember Mas 2027'],['Sections','Fire Dancers · Ocean Spirit · Golden Hour'],['Days','J\'ouvert · Mardi Gras'],['Included','Drinks · breakfast · lunch']];
+ for(const [i,[a,b]] of R.entries()){await at(.18+i*.1);add('#rows',row(a,`<b style="color:#F4F7FA">${b}</b>`))}
+ await at(.66);add('#chat','<div class="msg ava">Got it. Your band\'s draft is ready to check.</div>');add('#rows',row('<b>Draft set up by AVA</b>','ready to check','ok'));
+ await at(.85);add('#chat','<div class="msg ava">Nothing is public until you approve it.</div>');await at(.98)},
+sections: async (at)=>{
+ H(ONE(hd('Sections and costumes','EMBER MAS 2027')+`<div id="rows" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><div id="wl" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ const R=[['Fire Dancers · frontline','EC$1,450 · 40'],['Fire Dancers · backline','EC$650 · 150'],['Ocean Spirit · frontline','EC$1,250 · 30'],['Ocean Spirit · backline','EC$600 · 150'],['Golden Hour · midline','EC$850 · 80'],['Golden Hour · backline','EC$550 · 160']];
+ for(const [i,[a,b]] of R.entries()){await at(.06+i*.06);add('#rows',row(`<b>${a}</b>`,b))}
+ await at(.5);add('#wl',row('<b>Fire Dancers · backline</b>','150 of 150 · full','amb'));
+ await at(.7);add('#wl',row('<b>Registration</b>','stopped · waiting list open · 12 waiting','ok'));await at(.98)},
+look: async (at)=>{
+ H(TWO(`<b style="font:800 16px Inter">Band launch media</b>${row('🖼 launch-flyer.jpg','')}${row('🎬 costume-reveal.mp4','')}${row('🎨 ember red · gold','')}`,'BAND LEADER\'S PHONE',
+  hd('Graphics pack','BUILT FROM YOUR LAUNCH')+`<div id="gp" style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>`,'EVENT PAL'));
+ setTimeout(()=>showAll('#P .row'),300);
+ const G=[['BIG SCREENS','<div style="font:400 40px/1 Anton;background:linear-gradient(90deg,#ff5a3c,#F5B82E);-webkit-background-clip:text;color:transparent">EMBER MAS</div>'],['PHONES','<div style="font:800 22px Inter">Ember Mas · pay</div>'],['PASSES','<div style="font:400 26px Anton">EMBER<br>MAS</div>'],['STAGE','<div style="font:600 15px Inter;letter-spacing:3px">CROSSING THE STAGE</div>']];
+ for(const [i,[a,b]] of G.entries()){await at(.18+i*.14);add('#gp',`<div class="rec fade" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 30% 20%,#3a1a14,#1C1D21 70%)"><span class="lbl">${a}</span>${b}</div>`)}
+ await at(.98)},
+register: async (at)=>{
+ H(TWO(`<b style="font:800 17px Inter">Register · Ember Mas</b><div id="f" style="display:flex;flex-direction:column;gap:8px"></div>`,'TANISHA\'S PHONE',
+  hd('Registrations','EMBER MAS 2027')+`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="rec stat"><div class="lbl">REGISTERED</div><div class="n" id="rg">0</div></div><div class="rec stat"><div class="lbl">EARLY BIRD · FIRST 100</div><div class="n y" id="eb">0</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ const F=[['Section','Fire Dancers · backline'],['Bra · bottom · legs','34C · M · M'],['Set a PIN','• • • •'],['Early bird','EC$50 off','ok']];
+ for(const [i,[a,b,c]] of F.entries()){await at(.08+i*.12);add('#f',row(a,b,c))}
+ await at(.25);count('rg',412,3500);add('#rows',row('<b>Sizes</b>','taken with every registration','ok'));
+ await at(.5);add('#rows',row('<b>PIN</b>','protects her costume','ok'));
+ await at(.72);count('eb',100,1200);await at(.82);add('#rows',row('<b>Early bird</b>','sold out · full price now','amb'));await at(.98)},
+juniors: async (at)=>{
+ H(TWO(`<b style="font:800 17px Inter">Junior masquerader</b><div id="f" style="display:flex;flex-direction:column;gap:8px"></div>`,'TANISHA\'S PHONE',
+  hd('Little Embers','JUNIOR SECTION')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ const F=[['Child','Kayla, 9'],['Section','Little Embers'],['Account','Tanisha (mother)']];
+ for(const [i,[a,b]] of F.entries()){await at(.06+i*.1);add('#f',row(a,b))}
+ await at(.3);add('#rows',row('<b>Kayla</b> · age 9','account holder: Tanisha'));
+ await at(.48);add('#rows',row('<b>Payments</b>','made by the parent','ok'));
+ await at(.66);add('#rows',row('<b>Collection</b>','the parent, or who she names','ok'));await at(.98)},
+qr: async (at)=>{
+ H(TWO(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px"><div style="font:400 30px/1 Anton,Impact;text-align:center">EMBER<br>MAS</div>${QR(160,7)}<div class="lbl" style="color:#F4F7FA">TANISHA · EM-7Q4K</div></div>`,'TANISHA\'S PHONE',
+  hd('Tanisha Browne','EM-7Q4K · ONE CODE')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.2);add('#rows',row('<b>Mardi Gras</b> · Fire Dancers backline','own payment plan'));
+ await at(.45);add('#rows',row('<b>J\'ouvert</b> · Golden Hour backline','own payment plan'));
+ await at(.7);add('#rows',row('<b>One code</b>','every costume she plays','ok'));await at(.98)},
+plan: async (at)=>{
+ H(ONE(hd('Payment plan','FIRE DANCERS BACKLINE · EC$650')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div><div class="stats" style="grid-template-columns:1fr 1fr;margin-top:auto"><div class="rec stat"><div class="lbl">PAID SO FAR</div><div class="n g" id="pd">EC$0</div></div><div class="rec stat"><div class="lbl">STILL OWED ACROSS THE BAND</div><div class="n o" id="ow">EC$0</div></div></div>`,'EVENT PAL'));
+ const P=[['Deposit to register','30% · EC$195'],['Second payment','30% · by 1 May'],['Balance','by 15 June']];
+ for(const [i,[a,b]] of P.entries()){await at(.1+i*.15);add('#rows',row(`<b>${a}</b>`,b))}
+ await at(.62);count('pd',96400,1500,v=>'EC$'+v.toLocaleString());count('ow',148600,1800,v=>'EC$'+v.toLocaleString());await at(.98)},
+remind: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA · Ember Mas</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'TANISHA\'S PHONE',
+  hd('Reminders','A WEEK BEFORE EACH PAYMENT')+`<div class="stats" style="grid-template-columns:1fr"><div class="rec stat"><div class="lbl">SENT TODAY</div><div class="n" id="rm">0</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.12);add('#chat','<div class="msg ava">Hi Tanisha 👋 EC$195 is due on 1 May for your Fire Dancers costume.</div>');count('rm',214,2500);
+ await at(.4);add('#chat','<div class="msg ava" style="text-align:center"><span class="key" style="height:34px;font-size:13px;padding:0 14px">PAY NOW</span></div>');
+ await at(.62);add('#rows',row('<b>No chasing</b>','AVA sends them','ok'));await at(.98)},
+online: async (at)=>{
+ H(TWO(`<b style="font:800 17px Inter">Ember Mas · pay</b>${row('Tanisha','EM-7Q4K')}${row('Second payment','EC$195')}<div style="font:500 13px Inter;color:#A3A7AE">Card details on your own processor's secure page</div><div id="pay"></div>`,'TANISHA\'S PHONE',
+  hd('Payments','SYNCED FROM YOUR PROCESSOR')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ setTimeout(()=>showAll('#P .row'),300);
+ await at(.25);add('#pay','<div class="fade" style="text-align:center"><span class="key" style="height:42px;font-size:15px">PAY EC$195</span></div>');
+ await at(.5);add('#rows',row('<b>EM-7Q4K · Tanisha</b>','EC$195 · card · online','ok'));
+ await at(.7);add('#rows',row('<b>Matched by her code</b>','no one typed anything','ok'));await at(.98)},
+money: async (at)=>{
+ H(ONE(`<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:40px">
+   <div class="rec fade" id="m1" style="padding:24px 30px;text-align:center"><div class="lbl">MASQUERADER PAYS</div><div class="mid" style="margin-top:6px">EC$195</div></div>
+   <div class="arrow" style="position:static;font-size:44px">→</div>
+   <div class="rec fade" id="m2" style="padding:24px 30px;text-align:center;outline:2px solid #1FB46A"><div class="lbl">YOUR BAND'S ACCOUNT</div><div class="mid g" style="margin-top:6px">EC$195</div></div></div>
+   <div class="fade" id="m3" style="text-align:center;font:600 22px Inter;color:#C7CACF;margin-bottom:20px">Event Pal keeps the record. Not the money.</div>`,'EVENT PAL'));
+ await at(.1);cls('m1','in');await at(.35);cls('m2','in');await at(.6);cls('m3','in');await at(.98)},
+deadline: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA · Ember Mas</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'KEISHA\'S PHONE',
+  hd('Final deadline','15 JUNE')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.06);add('#rows',row('<b>Marcus</b> · Ocean Spirit','owes EC$500','amb'));
+ await at(.24);add('#rows',row('<b>Deposit EC$180</b>','kept by the band'));
+ await at(.42);add('#rows',row('<b>Costume released</b>','to the waiting list','ok'));
+ await at(.62);add('#chat','<div class="msg ava">Hi Keisha 👋 An Ocean Spirit costume just opened up for you. Register by Friday to keep it.</div>');add('#rows',row('<b>Keisha</b> · first on the list','told by AVA','ok'));await at(.98)},
+sizes: async (at)=>{
+ H(TWO(`<b style="font:800 17px Inter">My sizes</b><div id="f" style="display:flex;flex-direction:column;gap:8px"></div>`,'TANISHA\'S PHONE',
+  hd('Size changes','CLOSING DATE · 1 MARCH')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.06);add('#f',row('Bra','34C → <b class="y">36C</b>'));add('#f',row('Bottom','M'));
+ await at(.2);add('#rows',row('<b>Tanisha</b> · 34C → 36C','saved','ok'));
+ await at(.42);add('#rows',row('<b>Closing date</b>','set by your band'));
+ await at(.6);add('#rows',row('<b>After 1 March</b>','sizes locked','amb'));
+ await at(.78);add('#rows',row('<b>Band change</b>','only with a spare in stock'));await at(.98)},
+orders: async (at)=>{
+ H(ONE(hd('Supplier order','FIRE DANCERS BACKLINE · BUILT FROM REGISTRATIONS')+`<div id="rows" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><div id="sp" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ const R=[['Monokini 34C · M','38'],['Monokini 36D · L','22'],['Headpieces','150'],['Arm pieces','150'],['Leg pieces M','61'],['Feather trains','150']];
+ for(const [i,[a,b]] of R.entries()){await at(.1+i*.08);add('#rows',row(`<b>${a}</b>`,`<b style="color:#F4F7FA">${b}</b>`))}
+ await at(.66);add('#sp',row('<b>Spares</b>','+5% · your choice','ok'));await at(.98)},
+receive: async (at)=>{
+ H(TWO(`<div class="res ok fade" id="tg"><b>✓ TAGGED</b><span>Leg pieces · M</span><span style="opacity:.8">Fire Dancers</span></div>`,'TAG PRINTER',
+  hd('Shipment 3','COUNTED IN AGAINST THE ORDER')+`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="rec stat"><div class="lbl">LEG PIECES M · ORDERED</div><div class="n">61</div></div><div class="rec stat"><div class="lbl">COUNTED IN</div><div class="n g" id="rc">0</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'RECEIVING'));
+ await at(.12);count('rc',51,2600);await at(.25);cls('tg','in');add('#rows',row('<b>Every piece</b>','its own QR tag','ok'));
+ await at(.62);add('#rows',row('<b>Supplier still owes</b>','10 · leg pieces M','amb'));await at(.98)},
+paidlist: async (at)=>{
+ H(ONE(hd('Packing list','PAID IN FULL · OLDEST FIRST')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ const R=[['<b>1</b> · Tanisha Browne · Fire Dancers','paid 2 Dec'],['<b>2</b> · Kez Ollivierre · Golden Hour','paid 2 Dec'],['<b>3</b> · Shara Jack · Ocean Spirit','paid 3 Dec']];
+ for(const [i,[a,b]] of R.entries()){await at(.1+i*.1);add('#rows',row(a,b))}
+ await at(.6);add('#rows',row('<b>Marcus cleared his balance</b>','joins the list by himself','ok'));await at(.98)},
+assemble: async (at)=>{
+ const ui=(n)=>ONE(hd('Assembler','DESK 2 · SHANICE','EM-7Q4K · <b style="color:#fff">Tanisha Browne</b> · Fire Dancers')+dots(stA(n,n),'dt')+`<div style="flex:1;display:flex;gap:26px;min-height:0">${costume(stA(n,n),372,'cs')}<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-top:4px"><div class="lbl y" id="sn">STEP ${n+1} OF 10</div><div class="big" id="pn">${PCS[n][1]}</div><div class="mid y" id="pz">${PCS[n][2]}</div><div style="margin-top:auto" class="scan" id="sm">▣ Scan its QR tag</div></div></div>`,'ASSEMBLER PAGE');
+ H(ui(0));
+ for(let i=0;i<3;i++){await at(.2+i*.2);const n=i+1;paint('cs',stA(n,n));set('dt',dots(stA(n,n)).replace(/^<div[^>]*>|<\/div>$/g,''));set('sn',`STEP ${n+1} OF 10`);set('pn',PCS[n][1]);set('pz',PCS[n][2]);set('sm','<span class="g">✓ '+PCS[i][1]+' packed</span> · next piece');}
+ await at(.98)},
+wrong: async (at)=>{
+ H(ONE(hd('Assembler','DESK 2 · SHANICE','EM-7Q4K · <b style="color:#fff">Tanisha Browne</b>')+dots(stA(3,3))+`<div style="flex:1;display:flex;gap:26px;min-height:0">${costume(stA(3,3),372,'cs')}<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-top:4px"><div class="lbl y">STEP 4 OF 10</div><div class="big">Arm pieces</div><div class="mid y">Pair · Fire Dancers</div><div id="w" style="display:flex;flex-direction:column;gap:10px;margin-top:auto"></div><div class="scan" id="sm">▣ Scan its QR tag</div></div></div>`,'ASSEMBLER PAGE'));
+ await at(.2);add('#w',row('<b>Wrong tag</b>','Ocean Spirit arm pieces','amb'));set('sm','Fetch Fire Dancers arm pieces · rack A3');
+ await at(.62);add('#w',row('<b>Right tag</b>','arm pieces · packed','ok'));paint('cs',stA(4,4));set('sm','<span class="g">✓ Arm pieces packed</span> · next piece');await at(.98)},
+park: async (at)=>{
+ H(ONE(hd('Assembler','DESK 2 · SHANICE','EM-7Q4K · <b style="color:#fff">Tanisha Browne</b>')+dots(stA(4,4))+`<div style="flex:1;display:flex;gap:26px;min-height:0">${costume(stA(4,4),372,'cs')}<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-top:4px"><div class="lbl y" id="sn">STEP 5 OF 10</div><div class="big" id="pn">Leg pieces</div><div class="mid y" id="pz">Pair · M</div><div style="margin-top:auto" class="rec" id="nt"><div style="padding:14px 16px"><div class="lbl">NOT AVAILABLE? LEAVE A NOTE</div><div id="nx" style="font:500 19px Inter;margin-top:8px;min-height:26px;color:#C7CACF"></div></div></div><div id="cw"></div></div></div>`,'ASSEMBLER PAGE'));
+ await at(.12);const N='no medium leg pieces left on rack L3';for(let k=1;k<=N.length;k+=3){set('nx',N.slice(0,k));await at(.12+.25*k/N.length)}set('nx',N);
+ await at(.42);add('#cw','<div class="fade"><span class="key dim" style="border-color:#F28C28;color:#F28C28">Continue without it</span></div>');
+ await at(.56);paint('cs',stA(5,5,4));set('sn','STEP 6 OF 10');set('pn','Feather trains');set('pz','Pair');set('nx','');set('cw','');
+ await at(.8);paint('cs',stA(6,6,4));set('sn','STEP 7 OF 10');set('pn','Backpiece');set('pz','One size');await at(.98)},
+summary: async (at)=>{
+ const st=stA(10,-1,4);
+ H(ONE(hd('Assembler','SUMMARY · CHECK, THEN APPROVE','EM-7Q4K · <b style="color:#fff">Tanisha Browne</b>')+`<div style="flex:1;display:flex;gap:26px;min-height:0">${costume(st,392)}<div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="mid">9 of 10 packed · <span class="o">1 missing</span></div><div id="rows" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><div id="ap" style="margin-top:auto"></div></div></div>`,'ASSEMBLER PAGE'));
+ const okP=[0,1,2,3,5,6,7,8,9];
+ for(const [j,i] of okP.entries()){await at(.05+j*.04);add('#rows',`<div class="row ok" style="font-size:16px;padding:9px 12px"><span>✓ ${PCS[i][1]}</span></div>`)}
+ await at(.45);add('#rows',`<div class="row amb" style="grid-column:1/-1;font-size:16px;padding:9px 12px"><span>! Leg pieces M</span><span class="r">note: no medium leg pieces left on rack L3</span></div>`);
+ await at(.7);add('#ap','<div class="fade"><span class="key">Approve package</span></div>');await at(.98)},
+team: async (at)=>{
+ H(ONE(hd('Assemblers on the line','PACKING NIGHT · BAND HOUSE')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'PAL MONITOR'));
+ const R=[['<b>Shanice</b> · desk 2','Tanisha · step 7 of 10'],['<b>Devon</b> · desk 1','Kez · step 3 of 10'],['<b>Keisha</b> · desk 3','Shara · step 9 of 10'],['<b>Andre</b> · desk 4','just joined · next package']];
+ for(const [i,[a,b]] of R.entries()){await at(.1+i*.12);add('#rows',row(a,b))}
+ await at(.66);add('#rows',row('<b>One package, one assembler</b>','never packed twice','ok'));await at(.98)},
+rack: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA · Ember Mas</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'KEZ\'S PHONE',
+  `<div id="lb" class="fade" style="display:flex;gap:20px;align-items:center">${QR(130,11)}<div><div class="lbl">LABEL PRINTED</div><div class="mid">Kez Ollivierre</div><div style="font:600 17px Inter;color:#C7CACF">Golden Hour · EM-3H8P</div><div class="mid y">Rack 3-C-12</div></div></div><div class="lbl" style="margin-top:8px">SCAN ANY PACKAGE LABEL</div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'ASSEMBLER PAGE'));
+ await at(.08);cls('lb','in');await at(.22);add('#chat','<div class="msg ava">Your Golden Hour costume is packed and ready to collect 🎉</div>');
+ await at(.42);add('#rows',row('<b>Kez</b>','complete · rack 3-C-12','ok'));
+ await at(.6);add('#rows',row('<b>Tanisha</b>','waiting shelf · leg pieces M','amb'));await at(.98)},
+till: async (at)=>{
+ H(TWO(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px"><div style="font:400 30px/1 Anton,Impact;text-align:center">EMBER<br>MAS</div>${QR(150,7)}<div class="lbl" style="color:#F4F7FA">TANISHA · EM-7Q4K</div></div>`,'TANISHA\'S PHONE',
+  hd('Band house till','TILL 1')+`<div class="mid">Tanisha Browne</div><div class="stats" style="grid-template-columns:1fr 1fr"><div class="rec stat"><div class="lbl">PAID</div><div class="n g">EC$295</div></div><div class="rec stat"><div class="lbl">LEFT TO PAY</div><div class="n o">EC$355</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:8px"></div>`,'BAND HOUSE'));
+ await at(.3);add('#rows',row('12 Feb · cash','EC$195'));await at(.45);add('#rows',row('2 Mar · card','EC$100'));await at(.98)},
+cash: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">WhatsApp · Ember Mas</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'TANISHA\'S PHONE',
+  hd('Band house till','TILL 1')+`<div class="mid">Tanisha Browne</div><div style="display:flex;gap:10px" id="pay"><span class="key dim" id="b1">Cash</span><span class="key dim" id="b2">Card</span></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'BAND HOUSE'));
+ await at(.15);cls('b1','dim',false);add('#rows',row('<b>Cash</b>','into the Event Pal drawer'));
+ await at(.4);cls('b1','dim');cls('b2','dim',false);add('#rows',row('<b>Card</b> · your own machine','approval 482913'));
+ await at(.62);add('#rows',row('<b>EC$355</b>','paid in full','ok'));add('#chat','<div class="msg">🧾 Receipt · EC$355 · card · paid in full ✓</div>');await at(.98)},
+mypage: async (at)=>{
+ H(TWO(`<b style="font:800 18px Inter">Hi Tanisha</b><div style="display:flex;gap:10px;align-items:center">${costume(PCS.map(()=>'d'),96)}<div style="font:600 13px/1.5 Inter;color:#1FB46A">✓ Paid in full<br>✓ Packed<br><span style="color:#F5B82E">Ready to collect</span></div></div><div class="lbl">SOMEONE ELSE COLLECTING?</div><div id="f" style="display:flex;flex-direction:column;gap:8px"></div>`,'TANISHA\'S PAGE',
+  hd('Tanisha\'s page','OPENED WITH HER CODE')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'EVENT PAL'));
+ await at(.12);add('#rows',row('<b>Costume</b>','ready to collect','ok'));await at(.26);add('#rows',row('<b>Payments</b>','EC$650 · paid in full','ok'));
+ await at(.5);add('#f',row('Name','Jolene Browne'));await at(.62);add('#f',row('PIN','• • • •'));
+ await at(.74);add('#rows',row('<b>Collector · Jolene Browne</b>','confirmed with her PIN','ok'));await at(.98)},
+collect: async (at)=>{
+ H(TWO(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px"><div style="font:400 30px/1 Anton,Impact;text-align:center">EMBER<br>MAS</div>${QR(150,7)}<div class="lbl" style="color:#F4F7FA">TANISHA · EM-7Q4K</div></div>`,'TANISHA\'S PHONE',
+  `<div class="lbl">COLLECTION DESK 1</div><div style="display:flex;gap:14px;align-items:center">${costume(PCS.map(()=>''),96)}<div><div class="mid">Tanisha Browne</div><div style="font:600 16px Inter;color:#1FB46A">● Paid in full · collecting in person</div></div></div><div id="b" class="row in" style="font-size:22px"><span>Costume bag</span><b class="y" style="font:800 28px 'Bricolage Grotesque'">3-C-12</b></div><div id="p" class="row in" style="font-size:22px"><span>Backpiece</span><b class="y" style="font:800 28px 'Bricolage Grotesque'">BP-41</b></div><div id="k" style="margin-top:auto"><span class="key dim">Check ID</span></div>`,'COLLECTION DESK'));
+ await at(.36);cls('b','ok');set('b','<span>✓ Costume bag</span><b class="y" style="font:800 28px \'Bricolage Grotesque\'">3-C-12</b>');
+ await at(.52);cls('p','ok');set('p','<span>✓ Backpiece</span><b class="y" style="font:800 28px \'Bricolage Grotesque\'">BP-41</b>');
+ await at(.72);set('k','<span class="key">✓ ID checked · collected</span>');await at(.98)},
+friend: async (at)=>{
+ H(ONE(`<div class="lbl">COLLECTION DESK 1</div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="rec fade" id="a1" style="padding:20px;display:flex;flex-direction:column;gap:12px;outline:2px solid #1FB46A"><div class="mid">Tanisha Browne</div><div class="lbl">NAMED ON HER PAGE</div><div class="big" style="font-size:44px">Jolene Browne</div><div style="font:600 18px Inter;color:#C7CACF">Check her ID shows this name.</div><div style="margin-top:auto"><span class="key">✓ ID matches</span></div></div>
+  <div class="rec fade" id="a2" style="padding:20px;display:flex;flex-direction:column;gap:12px;outline:2px solid #F28C28"><div class="mid">Marcus Hazell</div><div class="lbl o">COLLECT IN PERSON ONLY</div><div style="font:600 19px Inter;color:#C7CACF">No collector named.</div><div style="font:700 20px Inter;color:#F28C28;margin-top:auto">A screenshot of his code isn't enough.</div></div></div>`,'COLLECTION DESK'));
+ await at(.08);cls('a1','in');await at(.42);cls('a2','in');await at(.98)},
+once: async (at)=>{
+ H(ONE(hd('Collection log','EVERY COLLECTION RECORDED')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'COLLECTION DESK'));
+ await at(.06);add('#rows',row('<b>EM-7Q4K</b> · Tanisha','collected 12 Feb · 4:10pm','ok'));
+ await at(.2);add('#rows',row('<b>EM-7Q4K</b> · second try','refused · already collected','amb'));
+ await at(.45);add('#rows',row('<b>Kez</b> · lost her phone','ID checked at the desk'));
+ await at(.62);add('#rows',row('<b>New code issued</b>','the old one stops working','ok'));await at(.98)},
+reopen: async (at)=>{
+ H(ONE(hd('Late change','KEZ OLLIVIERRE · GOLDEN HOUR')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'ASSEMBLER PAGE'));
+ await at(.08);add('#rows',row('<b>Add-on bought</b>','extra feathers'));
+ await at(.3);add('#rows',row('<b>Package reopened</b>','rack 3-C-12'));
+ await at(.5);add('#rows',row('<b>Pieces scanned out</b>','back into stock'));
+ await at(.7);add('#rows',row('<b>Labelled again</b>','ready to collect','ok'));await at(.98)},
+rope: async (at)=>{
+ H(TWO(`<div id="g" style="position:absolute;inset:0"><div class="res" style="background:#1f2125"><span class="lbl">ROPE · SCAN QR CODE</span></div></div>`,'ROPE SCANNER',
+  hd('The rope','FIRE DANCERS · MARDI GRAS')+`<div class="stats" style="grid-template-columns:1fr"><div class="rec stat"><div class="lbl">HEADCOUNT SO FAR</div><div class="n" id="hc">0</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'PAL MONITOR'));
+ const G=(c,b,s)=>set('g',`<div class="res ${c}"><b>${b}</b><span>${s}</span></div>`);
+ await at(.06);G('ok','✓ IN','Fire Dancers · backline');count('hc',412,4000);add('#rows',row('<b>Tanisha</b>','in the band','ok'));
+ await at(.24);G('amb','✕ STOP','Wrong section · Ocean Spirit');add('#rows',row('<b>Marcus</b>','wrong section','amb'));
+ await at(.42);G('amb','✕ STOP','Not in this band');add('#rows',row('<b>EM-5ZZQ</b>','turned away','amb'));
+ await at(.7);add('#rows',row('<b>Not everyone scans</b>','still a good picture of who\'s out'));await at(.98)},
+drinks: async (at)=>{
+ H(TWO(`<div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px"><div style="font:400 26px/1 Anton,Impact">EMBER MAS</div>${QR(140,7)}<div class="lbl" style="color:#F4F7FA">TANISHA</div></div>`,'TANISHA\'S PHONE',
+  hd('Drinks truck','TRUCK 1 · ALL-INCLUSIVE')+`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="d"></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'TRUCK TILL'));
+ const D=['Beer','Rum punch','Water','Soft drink','Juice','Rum shot'];D.forEach((x,i)=>add('#d',`<div class="rec fade" id="d${i}" style="padding:14px;text-align:center;font:700 18px Inter">${x}</div>`));
+ await at(.2);cls('d0','in');sc.querySelector('#d0').style.outline='2px solid #F5B82E';add('#rows',row('<b>Tanisha</b> · beer','3 of 6 today'));
+ await at(.5);add('#rows',row('<b>Your limits</b>','counted across every truck','ok'));
+ await at(.72);sc.querySelector('#d2').style.outline='2px solid #1FB46A';add('#rows',row('<b>Water</b>','always free','ok'));await at(.98)},
+food: async (at)=>{
+ H(ONE(hd('Breakfast & lunch','FOOD TRUCK · MARDI GRAS')+`<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="rec stat"><div class="lbl">CHICKEN</div><div class="n" id="f1">210</div></div><div class="rec stat"><div class="lbl">FISH</div><div class="n" id="f2">140</div></div><div class="rec stat"><div class="lbl">VEGETARIAN</div><div class="n" id="f3">62</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'TRUCK TILL'));
+ await at(.15);add('#rows',row('<b>Tanisha</b> · scanned','chicken · chosen at registration','ok'));count('f1',209,600);
+ await at(.4);add('#rows',row('<b>Second plate</b>','refused · one plate each','amb'));
+ await at(.62);count('f1',171,1800);count('f2',118,1800);count('f3',49,1800);add('#rows',row('<b>Left to serve</b>','counting down as you serve'));await at(.98)},
+restock: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">Support van</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'SUPPORT VAN',
+  hd('Truck 1 stock','AS IT HAPPENS')+`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="rec stat"><div class="lbl">BEER</div><div class="n o" id="bq">4</div><div class="lbl">CASES LEFT</div></div><div class="rec stat"><div class="lbl">RUM PUNCH</div><div class="n">9</div><div class="lbl">CASES LEFT</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'PAL MONITOR'));
+ await at(.12);add('#chat','<div class="msg ava">Truck 1 is down to 4 cases of beer. Bring 10.</div>');add('#rows',row('<b>Beer running low</b>','van told','amb'));
+ await at(.5);add('#rows',row('<b>10 cases</b>','scanned onto the truck','ok'));count('bq',14,1500);await at(.98)},
+where: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'TANISHA\'S PHONE',
+  `<div class="lbl">WHERE'S MY BAND?</div><svg viewBox="0 0 520 380" style="width:100%;flex:1;background:#1C1D21;border-radius:16px"><path d="M30 350 V260 H170 V170 H340 V70 H500" fill="none" stroke="#3A3D44" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path id="rt" d="M90 260 H170 V170 H300" fill="none" stroke="#F5B82E" stroke-width="5" stroke-dasharray="10 9" opacity="0"/><circle cx="90" cy="260" r="12" fill="#4b9fff"/><text x="70" y="295" fill="#C7CACF" font-size="16" font-family="Inter">You</text><rect x="282" y="152" width="44" height="34" rx="6" fill="#F5B82E"/><text x="268" y="140" fill="#F4F7FA" font-size="17" font-weight="700" font-family="Inter">Fire Dancers truck</text></svg>`,'AVA\'S MAP'));
+ await at(.1);add('#chat','<div class="msg me">I lost my band 😩</div>');
+ await at(.35);add('#chat','<div class="msg ava">Your truck is two blocks ahead on Bay Street. Walk up past the market to catch up.</div>');sc.querySelector('#rt').setAttribute('opacity','1');await at(.98)},
+stage: async (at)=>{
+ H(`<div class="dev tab" style="left:140px;top:84px;width:1000px;height:478px;border-color:#2a2c31"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#5a1a10,#0b0b10 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <div style="font:600 18px Inter;letter-spacing:6px;color:#F5B82E">CROSSING THE STAGE NOW</div><div style="font:400 120px/1 Anton,Impact;background:linear-gradient(90deg,#ff5a3c,#F5B82E);-webkit-background-clip:text;color:transparent">EMBER MAS</div><div id="sx" style="font:600 22px Inter;letter-spacing:4px;color:#F4F7FA">SECTION · FIRE DANCERS · 412 MASQUERADERS</div></div></div><div class="dlbl" style="left:140px;top:570px;width:1000px">THE BIG SCREENS</div>`);
+ await at(.98)},
+eyes: async (at)=>{
+ H(TWO(`<div class="hd"><b style="font-size:16px">AVA · band leader</b></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>`,'BAND LEADER\'S PHONE',
+  hd('AVA on watch','THE ROAD')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'PAL MONITOR'));
+ await at(.12);add('#chat','<div class="msg ava">Truck 2 hasn\'t moved in 12 minutes.</div>');add('#rows',row('<b>Truck 2</b>','stopped 12 min','amb'));
+ await at(.4);add('#chat','<div class="msg ava">Queue at the food truck: about 40 people.</div>');add('#rows',row('<b>Food truck</b>','queue · 40','amb'));
+ await at(.66);add('#chat','<div class="msg ava">Rum punch on truck 1: 2 cases left.</div>');add('#rows',row('<b>Truck 1</b>','rum punch low','amb'));await at(.98)},
+monitor: async (at)=>{
+ H(ONE(hd('Pal Monitor','EMBER MAS · AS IT HAPPENS')+`<div class="stats" style="grid-template-columns:repeat(4,1fr)"><div class="rec stat"><div class="lbl">PAID IN FULL</div><div class="n" id="m1">0</div></div><div class="rec stat"><div class="lbl">PACKED</div><div class="n g" id="m2">0</div></div><div class="rec stat"><div class="lbl">INCOMPLETE</div><div class="n o" id="m3">0</div></div><div class="rec stat"><div class="lbl">ON THE ROAD</div><div class="n" id="m4">0</div></div></div>
+  <div style="display:flex;gap:14px;flex:1;min-height:0"><div class="rec" style="flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><div class="lbl">INCOMPLETE · TAP TO OPEN</div><div id="inc" style="display:flex;flex-direction:column;gap:8px"></div></div><div class="rec" style="flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><div class="lbl">MISSING ACROSS THE BAND</div><div id="mis" style="display:flex;flex-direction:column;gap:8px"></div></div></div>`,'PAL MONITOR'));
+ await at(.06);count('m1',516,1500);count('m2',498,1500);count('m3',6,1500);
+ await at(.3);add('#inc',row('<b>Tanisha</b>','leg pieces M · note','amb'));
+ await at(.5);add('#mis',row('<b>Leg pieces M</b>','2 packages','amb'));add('#mis',row('<b>Arm pieces</b>','2 packages','amb'));add('#mis',row('<b>Band cup</b>','1 package','amb'));
+ await at(.75);count('m4',412,1500);await at(.98)},
+report: async (at)=>{
+ H(ONE(hd('After the road','REPORT BY SECTION')+`<div id="rows" style="display:flex;flex-direction:column;gap:10px"></div><div id="ex" style="margin-top:auto"></div>`,'PAL MONITOR'));
+ const R=[['<b>Fire Dancers</b> · costume cost','EC$61k against EC$97k in prices'],['<b>Money in</b>','EC$336,000'],['<b>Deposits kept</b>','EC$2,340'],['<b>Costumes collected</b>','606 of 612']];
+ for(const [i,[a,b]] of R.entries()){await at(.1+i*.12);add('#rows',row(a,b))}
+ await at(.72);add('#ex','<div class="fade"><span class="key">Export for your accountant · CSV</span></div>');await at(.98)},
+stock: async (at)=>{
+ H(ONE(hd('Drinks & meals','EVERY ONE COUNTED')+`<div class="stats" style="grid-template-columns:repeat(4,1fr)"><div class="rec stat"><div class="lbl">BEER</div><div class="n" id="s1">0</div></div><div class="rec stat"><div class="lbl">RUM PUNCH</div><div class="n" id="s2">0</div></div><div class="rec stat"><div class="lbl">PLATES</div><div class="n" id="s3">0</div></div><div class="rec stat"><div class="lbl">CASES LEFT</div><div class="n y" id="s4">0</div></div></div><div id="rows" style="display:flex;flex-direction:column;gap:10px"></div>`,'PAL MONITOR'));
+ await at(.08);count('s1',2310,1800);count('s2',1640,1800);count('s3',1180,1800);count('s4',11,1800);
+ await at(.5);add('#rows',row('<b>Used</b>','by truck, by drink, by meal'));await at(.7);add('#rows',row('<b>Left</b>','11 cases back to the band house','ok'));await at(.98)},
+private: async (at)=>{
+ H(ONE(`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+  <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+  <div class="big" style="font-size:52px">Your band, kept secure</div><div id="rows" style="display:flex;gap:12px"></div></div>`,'EVENT PAL'));
+ const R=['Registrations','Payments','Band information'];for(const [i,x] of R.entries()){await at(.15+i*.15);add('#rows',row(`<b>${x}</b>`,'only you','ok'))}
+ await at(.98)},
+yourway: async (at)=>{
+ H(`<div class="fade" id="fin" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+  <div style="font:800 96px/1 'Bricolage Grotesque',Inter;letter-spacing:-3px">Your band.</div><div style="font:800 96px/1 'Bricolage Grotesque',Inter;letter-spacing:-3px;color:#F5B82E">Your way.</div>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:22px;font:600 22px Inter;letter-spacing:5px;color:#C7CACF"><i style="width:6px;height:24px;background:#F5B82E;border-radius:2px"></i>MANAGED BY EVENT PAL · POWERED BY AVA</div></div>`);
+ await at(.04);cls('fin','in');await at(.98)},
 
-const STEPS=S.map(s=>async(t,at)=>{dl('Rope & collection','Band house & trucks');return SF[s.id](t,at)});
-// ---------- narration ----------
-const NA=(()=>{try{if(/[?&]autoplay/.test(location.search)&&parent!==window&&parent.EP_AUDIO)return parent.EP_AUDIO}catch(_){}return new Audio()})();NA.preload='auto';let narrEnd=null;
-function narrStop(){try{NA.pause()}catch(_){}if(narrEnd){narrEnd();narrEnd=null}}
-function narr(n){narrStop();if(!narrOn)return Promise.resolve();return new Promise(res=>{narrEnd=res;{const u=new URL('audio/step'+n+'.mp3?a=5',location.href).href;if(!(NA.src===u&&!NA.paused&&NA.currentTime<3)){NA.src=u}}NA.muted=false;NA.onended=()=>{narrEnd=null;res()};NA.onerror=()=>{narrEnd=null;res()};const p=NA.play();if(p&&p.catch)p.catch(()=>{narrEnd=null;res();if(window.soundBlocked)soundBlocked()})})}
-$('nb').onclick=()=>{narrOn=!narrOn;$('nb').textContent=narrOn?'Voice on':'Voice off';$('nb').setAttribute('aria-pressed',narrOn);if(!narrOn)narrStop()};
-// ---------- animated intro ----------
-function introShow(){const o=$('intro');o.className='on'}
-function introHide(){$('intro').className='';IC.run=false;$('ia').innerHTML=''}
-const IC={ph:[],pt:[],em:[],mode:'off',t0:0,dim:0,run:false};const icv=$('icv'),ig=icv.getContext('2d');
-function icInit(){IC.ph=[];for(let r=0;r<7;r++){const s=.5+r*.13,y=455+r*40,gap=30*s;for(let x=-10+Math.random()*gap;x<1300;x+=gap*(1+Math.random()*.6))IC.ph.push({x,y:y+Math.random()*8,s,l:0,ph:Math.random()*6.3,d:Math.random()})}IC.pt=[];IC.em=[]}
-function icMode(m){IC.mode=m;IC.t0=performance.now()}
-function icBurst(x,y,n){const C=['#FFE000','#ffffff','#3FD0FF','#ff3d8b','#ff9a3d'];const c=C[Math.floor(Math.random()*C.length)];for(let i=0;i<(n||80);i++){const a=Math.random()*6.283,v=60+Math.random()*220;IC.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,L:1.2+Math.random()*.8,c})}}
-function icEmoji(n){const E=['💛','🔥','🙌','🎉','💃','🎺','👏'];for(let i=0;i<n;i++){const side=Math.random()<.5;IC.em.push({x:side?40+Math.random()*260:980+Math.random()*260,y:740+Math.random()*120,v:90+Math.random()*80,e:E[Math.floor(Math.random()*7)],s:26+Math.random()*16,ph:Math.random()*6})}}
-function icRun(){if(IC.run)return;IC.run=true;let last=performance.now();const f=now=>{if(!IC.run){ig.clearRect(0,0,1280,720);return}const dt=Math.min(.05,(now-last)/1000);last=now;const T=(now-IC.t0)/1000;ig.clearRect(0,0,1280,720);
- for(const p of IC.ph){let tl=.05;if(IC.mode==='sparkle')tl=(Math.sin(now/300+p.ph*7)>.85)?.5:.06;else if(IC.mode==='on')tl=T*1.2>p.d?.45:.06;else if(IC.mode==='wave')tl=Math.max(.2,Math.sin(T*4-p.x/90)*.5+.5);else if(IC.mode==='all')tl=.75+.25*Math.sin(now/90+p.ph);
-  p.l+=(tl-p.l)*Math.min(1,dt*6);const w=15*p.s,h=26*p.s,x=p.x,y=p.y-h-12*p.s,a=1-IC.dim;
-  ig.globalAlpha=a;ig.fillStyle='#0d0f1c';ig.beginPath();ig.arc(p.x,p.y+14*p.s,13*p.s,0,6.283);ig.fill();
-  if(p.l>.35){ig.globalAlpha=a*(p.l-.35)*.9;ig.fillStyle=p.ph>3?'#FFE000':'#3FD0FF';ig.beginPath();ig.arc(x+w/2,y+h/2,h*.9,0,6.283);ig.fill()}
-  ig.globalAlpha=a;ig.fillStyle='#2a2e44';ig.fillRect(x-1.5*p.s,y-1.5*p.s,w+3*p.s,h+3*p.s);const l=p.l;ig.fillStyle=p.ph>3?`rgb(${Math.round(25+l*230)},${Math.round(30+l*194)},${Math.round(60-l*60)})`:`rgb(${Math.round(25+l*38)},${Math.round(30+l*178)},${Math.round(60+l*195)})`;ig.fillRect(x,y,w,h)}
- ig.globalAlpha=1;for(let i=IC.pt.length-1;i>=0;i--){const q=IC.pt[i];q.t+=dt;if(q.t>q.L){IC.pt.splice(i,1);continue}q.vy+=90*dt;q.vx*=.985;q.vy*=.985;q.x+=q.vx*dt;q.y+=q.vy*dt;ig.globalAlpha=Math.max(0,1-q.t/q.L);ig.fillStyle=q.c;ig.fillRect(q.x-1.6,q.y-1.6,3.2,3.2)}
- ig.globalAlpha=1;ig.textAlign='center';ig.textBaseline='middle';for(let i=IC.em.length-1;i>=0;i--){const e=IC.em[i];e.y-=e.v*dt;if(e.y<-40){IC.em.splice(i,1);continue}ig.font=e.s+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ig.fillText(e.e,e.x+Math.sin(now/400+e.ph)*14,e.y)}
- requestAnimationFrame(f)};requestAnimationFrame(f)}
-function iel(id,html,css){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;e.className='ie';$('ia').appendChild(e)}if(html!=null)e.innerHTML=html;if(css!=null)e.style.cssText=css;return e}
-const ion=e=>{void e.offsetWidth;e.classList.add('on')};const ioff=id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')};
-function ichip(name,desc){const c=iel('iChip',`<b>${name}</b><span>${desc}</span>`);c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}
-function icount(el,to,ms,fmt){if(!el)return;const t0=performance.now();const f=()=>{const k=Math.min(1,(performance.now()-t0)/ms),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=fmt?fmt(v):v.toLocaleString();if(k<1&&IC.run)requestAnimationFrame(f)};f()}
-const iscreen=inner=>`<div class="iscr"><div class="iscri">${inner}</div></div><div class="istand"></div>`;
-async function intro(t){mark(-1);introShow();$('intro').classList.add('anim');$('ia').innerHTML='';icInit();icMode('off');IC.dim=0;icRun();
- const np=narr('intro');const t0=performance.now(),k=narrOn?1:1.4;
- const at=async ms=>{const w=ms*k-(performance.now()-t0);if(w>0)await sl(w,t);if(t!==tok)throw 'x'};
- try{
- const T=iel('iTitle',`<h2>EVENT PAL</h2><p>For mas bands · from registration to the last road</p>`);ion(T);icMode('sparkle');
- await at(1700);T.classList.add('top');IC.dim=.4;icMode('on');
- const MO=iel('iMon',`<div><small>REGISTERED</small><b>612</b><span>3 sections</span></div><div><small>PAID</small><b>EC$336k</b><span>band house · card · online</span></div><div><small>ON THE ROAD</small><b>612</b><span>2 trucks</span></div><div><small>MEALS</small><b>1,180</b><span>breakfast · lunch</span></div>`);ion(MO);ichip('🎭 One band, one system','Registration, payments, costumes and the road');
- await at(3300);ioff('iMon');ioff('iChip');ioff('iTitle');IC.dim=0;icMode('all');const F=iel('iFin',`<b>ONE BAND.</b><b class="y">ONE SYSTEM.</b><b class="c">POWERED BY AVA</b>`);ion(F);
- const fw=setInterval(()=>{if(IC.run)icBurst(150+Math.random()*980,90+Math.random()*200,100)},380);
- await np;clearInterval(fw);if(!narrOn)await sl(2000,t);else await sl(900,t);if(t!==tok)throw 'x';
- }finally{if(t!==tok)IC.run=false}
- $('intro').classList.remove('anim');introHide();await sl(400,t)}
-// ---------- controls ----------
-const sb=$('stepBtns');{const b=document.createElement('button');b.textContent='Intro';b.onclick=async()=>{const t=++tok;playing=false;ppState(false);try{await intro(t)}catch(e){}introShow()};sb.appendChild(b)}
-S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' '+s.t.replace(/^The /,'');b.onclick=()=>run(i,false);sb.appendChild(b)});
-function mark(i){[...sb.children].forEach((b,k)=>b.classList.toggle('on',k===i+1));const a=sb.children[i+1];if(a&&sb.scrollWidth>sb.clientWidth)sb.scrollTo({left:a.offsetLeft-sb.offsetLeft-8,behavior:'smooth'})}
-let playing=false;
-async function run(i,all){const t=++tok;playing=all;ppState(all);
- try{if(all&&i===0)await intro(t);else introHide();
-  for(let k=i;k<STEPS.length;k++){base(k);mark(k);cap(k+1,S[k].t,capText(k));const np=narr(k+1);await STEPS[k](t,pace(t,k));await np;if(t!==tok)throw 'x';if(!all)break;await sl(700,t)}}
- catch(e){if(e!=='x')console.error(e)}if(t===tok){playing=false;ppState(false)}}
-$('pp').onclick=()=>{if(playing){tok++;playing=false;narrStop();ppState(false)}else run(0,true)};
-base(0);mark(0);cap(1,S[0].t,'Tap to watch a whole band.');introShow();
-
-// ---------- Event Pal player ----------
-(function(){
-const CH=[["Set-up", 3], ["Registration & payments", 9], ["Costumes in", 2], ["Packing line", 7], ["Band house", 7], ["On the road", 5], ["Stage & control", 3], ["After", 4]], GAP=700, INTRO=(TIMING.intro&&TIMING.intro.dur)||0;
-const starts=[];let acc=INTRO;S.forEach((s,k)=>{starts.push(acc);acc+=s.ms+GAP});const TOTAL=acc;
-const chOf=[];CH.forEach(([n,c],ci)=>{for(let j=0;j<c;j++)chOf.push(ci)});
-const first=ci=>chOf.indexOf(ci);
-const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const PLAY='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#1A1B1F"/></svg>',PAUSE='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="#1A1B1F"/><rect x="9.5" y="2" width="3.5" height="12" fill="#1A1B1F"/></svg>';
-window.ppState=on=>{const b=$('pp');b.innerHTML=on?PAUSE:PLAY;b.setAttribute('aria-label',on?'Pause':'Play')};ppState(false);
-const bar=$('pbar');
-CH.forEach(([name,count],ci)=>{const a=first(ci),b=a+count-1,len=starts[b]+S[b].ms+GAP-starts[a];
- const d=document.createElement('div');d.className='pseg';d.style.flex=String(len);d.dataset.ci=ci;
- d.innerHTML='<div class="trk"><i></i></div><button class="nm" type="button"></button>';d.querySelector('.nm').textContent=name;
- d.querySelector('.nm').setAttribute('aria-label','Chapter '+(ci+1)+': '+name+', '+fmt(starts[a]));
- d.querySelector('.nm').onclick=e=>{e.stopPropagation();run(a,true)};
- d.querySelector('.trk').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),f=(e.clientX-r.left)/r.width,t=starts[a]+f*len;let k=a;while(k<b&&starts[k+1]<=t)k++;run(k,true)};
- bar.appendChild(d)});
-let cur=0,t0=0,live=false,inIntro=false;
-const _mark=mark;mark=function(i){_mark(i);inIntro=i<0;cur=Math.max(0,i);t0=performance.now();live=true;draw()};
-function draw(){const el=live&&playing?Math.min(performance.now()-t0,(inIntro?INTRO:S[cur].ms+GAP)):0,t=inIntro?el:starts[cur]+el;
- [...bar.children].forEach((d,ci)=>{const a=first(ci),b=a+CH[ci][1]-1,s0=starts[a],len=starts[b]+S[b].ms+GAP-s0;
-  d.classList.toggle('on',!inIntro&&chOf[cur]===ci);d.querySelector('i').style.width=Math.max(0,Math.min(1,(t-s0)/len))*100+'%'});
- $('ptime').textContent=fmt(t)+' / '+fmt(TOTAL);
- $('pnow').innerHTML='';const em=document.createElement('em');if(inIntro){$('pnow').textContent='Intro';return}em.textContent=CH[chOf[cur]][0]+' › ';$('pnow').append(em,document.createTextNode(S[cur].t))}
-(function loop(){if(playing)draw();requestAnimationFrame(loop)})();
-$('pp').onclick=()=>{if(playing){tok++;playing=false;narrStop();ppState(false);draw()}else run(cur,true)};
-$('pprev').onclick=()=>run(Math.max(0,cur-1),playing);
-$('pnext').onclick=()=>run(Math.min(S.length-1,cur+1),playing);
-// Full screen: the real thing where the browser allows it (computers, iPad, Android). iPhone Safari doesn't allow it for
-// pages, and an embed box without permission blocks it, so then the video opens in its own tab sized to fill the screen.
-const FULLPAGE=/[?&]full\b/.test(location.search);if(FULLPAGE)document.documentElement.classList.add('full');
-const openFull=()=>{const u=new URL(location.href);u.search='?full=1&s='+(inIntro?0:cur);if(FULLPAGE){document.documentElement.classList.toggle('full');return}
- if(playing){tok++;playing=false;narrStop();ppState(false);draw()}window.open(u.href,'_blank')};
-$('fs').onclick=()=>{const d=document,el=d.documentElement,on=d.fullscreenElement||d.webkitFullscreenElement;
- if(on){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
- const req=el.requestFullscreen||el.webkitRequestFullscreen;
- const isOn=()=>d.fullscreenElement||d.webkitFullscreenElement;
- if(req&&(d.fullscreenEnabled||d.webkitFullscreenEnabled)){let done=false;const fb=()=>{if(!done&&!isOn()){done=true;openFull()}};try{const r=req.call(el);if(r&&r.then)r.then(()=>{done=true},fb);else setTimeout(fb,500)}catch(_){fb()}}else openFull()};
-if(FULLPAGE){const k=+(new URLSearchParams(location.search).get('s')||0);if(k>0)setTimeout(()=>run(k,false),300)}
-$('nb').addEventListener('click',()=>{$('nb').textContent=narrOn?'Voice on':'Voice off'});
-// a browser that won't play sound without a tap on this page: stop, and ask for one tap
-window.soundBlocked=()=>{if(document.querySelector('.sndblk'))return;tok++;playing=false;narrStop();ppState(false);draw();
- const o=document.createElement('div');o.className='sndblk';o.innerHTML='<button type="button"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#1A1B1F"/></svg>Tap to play with sound</button>';
- o.querySelector('button').onclick=()=>{o.remove();run(cur,true)};document.querySelector('.vp').appendChild(o)};
-draw();
-if(/[?&]autoplay/.test(location.search))setTimeout(()=>run(Math.min(S.length-1,Math.max(0,+(new URLSearchParams(location.search).get('s')||0))),true),300);
-})();
+};
+// ---------- running ----------
+function ppState(on){$('pp').setAttribute('aria-label',on?'Pause':'Play')}
+const CHS=[...new Set(S.map(s=>s.ch))];
+const CARD={"Set-up":"Your band, ready in a day","Registration & payments":"Tanisha signs up, and pays her way","Costumes in":"From the supplier to the rack","Packing line":"Tanisha's costume, piece by piece","Band house":"Collection day","On the road":"Mas day","Stage & control":"Your band, in full view","After":"After the last road"};
+async function card(ch,t){const i=CHS.indexOf(ch);$('cardN').textContent=`CHAPTER ${i+1} OF ${CHS.length}`;$('cardT').textContent=ch;$('cardS').textContent=CARD[ch]||'';$('card').classList.add('on');$('sub').innerHTML='';await sl(2200,t);$('card').classList.remove('on')}
+function stepBtns(k){const sb=$('stepBtns');if(!sb.children.length){sb.innerHTML='<button></button>'+S.map(()=> '<button></button>').join('')}[...sb.children].forEach((b,i)=>b.classList.toggle('on',i===k+1))}
+async function intro(t){$('chapT').textContent='';$('chap').style.opacity=0;$('sub').innerHTML='';
+ H(`<div class="fade" id="it" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+  <div style="display:flex;align-items:center;gap:22px;font:800 100px/1 'Bricolage Grotesque',Inter;letter-spacing:-3px"><i style="width:11px;height:84px;background:#F5B82E;border-radius:3px"></i>Event Pal</div>
+  <div style="font:600 22px Inter;letter-spacing:8px;color:#A3A7AE">FOR MAS BANDS</div>
+  <div id="itl" class="fade" style="font:500 26px Inter;color:#C7CACF;margin-top:10px">From registration to the last road. Powered by AVA.</div></div>`);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>showAll('#it')));
+ const np=narr('intro');setTimeout(()=>{const e=sc.querySelector('#itl');e&&e.classList.add('in')},1600/SPEED);await np;await sl(500,t)}
+async function run(i,all){const t=++tok;playing=all;ppState(all);$('start').hidden=true;
+ try{if(all&&i===0)await intro(t);
+  for(let k=i;k<S.length;k++){cur=k;stepBtns(k);const s=S[k];
+   if(all&&(k===i||S[k-1].ch!==s.ch))await card(s.ch,t);
+   $('chap').style.opacity=1;$('chapT').textContent=`${s.ch.toUpperCase()} · STEP ${k+1} OF ${S.length}`;
+   const np=narr(k+1);subs(s.d,s.ms,t);const t0=performance.now();
+   const at=async f=>{const w=f*s.ms-(performance.now()-t0)*SPEED;if(w>0)await sl(w,t)};
+   await (SC[s.id]||(async()=>{}))(at,t);await np;if(t!==tok)throw 'x';
+   if(!all)break;await sl(650,t)}
+  if(all){$('sub').innerHTML='';}
+ }catch(e){if(e!=='x')console.error(e)}
+ if(t===tok){playing=false;ppState(false)}}
+$('pp').onclick=()=>{if(playing){tok++;playing=false;narrStop();ppState(false)}else run(cur||0,true)};
+vp.addEventListener('click',()=>$('pp').click());
+stepBtns(0);
+const q=new URLSearchParams(location.search);
+if(/[?&]autoplay/.test(location.search))setTimeout(()=>run(Math.min(S.length-1,Math.max(0,+(q.get('s')||0))),true),300);
 </script>
-<style id="clean">
-.wrap>h1,.wrap>.lead,.ctl,.sec,.credit{display:none!important}
-html,body{margin:0!important;height:100%;overflow:hidden!important;background:#07070b!important}
-body::before{display:none!important}
-html .mcap,html .introhtml{display:none!important}html .cap{display:block!important}
-.wrap{padding:0!important;margin:0!important;max-width:none!important}
-#vp{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(100vw,calc(100vh*16/9))!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important;border:0!important;border-radius:0!important;cursor:pointer}
-</style>
-<script>
-(function(){const v=document.getElementById('vp');
-const st=document.getElementById('st');const refit=()=>{const k=v.clientWidth/1280;if(k>0)st.style.transform='scale('+k+')'};refit();addEventListener('resize',refit);try{new ResizeObserver(refit).observe(v)}catch(_){}setInterval(refit,700);document.addEventListener('fullscreenchange',refit);document.addEventListener('webkitfullscreenchange',refit);
-v.addEventListener('click',()=>{const b=document.getElementById('pp');if(b)b.click()});})();
-</script>
-
 </body>
 </html>
