@@ -50,7 +50,7 @@ await page.route('**/.netlify/functions/greenlane?**', async (route) => {
     return { final: { code, reason: 'canned suggestion', confidence: pick([0.95, 0.6, 0.3]), alternative: chance(0.6) ? pick(C.pool) : null, alt_reason: 'canned alternative', questions: chance(0.5) ? ['Is it for retail sale?', 'What is it made of?'] : [], source: 'suggested' } }; }) });
   if (a === 'classifyB') return json({ lines: (body.items || []).map(it => ({ code: pick(C.pool.filter(c => !(it.exclude || []).includes(c))), reason: 'canned B', confidence: 0.7, alternative: null, questions: [], source: 'suggested' })) });
   if (a === 'save') { SAVED = { ...body.entry, id: body.entry.id || 'test-' + Date.now(), at: new Date().toISOString() }; return json({ id: SAVED.id }); }
-  if (a === 'list' && SAVED) return json({ rows: [{ id: SAVED.id, at: SAVED.at, status: 'draft', importer: (SAVED.draft.invoice.buyer || {}).name, invoice: SAVED.draft.invoice.number, totalDue: SAVED.totalDue }] });
+  if (a === 'list' && SAVED) return json({ entries: [{ id: SAVED.id, updated: SAVED.at, status: 'draft', importer: (SAVED.draft.invoice.buyer || {}).name, supplier: (SAVED.draft.invoice.seller || {}).name, invoice: SAVED.draft.invoice.number, total: SAVED.totalDue }] });
   if (a === 'get' && SAVED) return json(SAVED);
   if (a === 'decide' || a === 'forget' || a === 'lane') return json({ ok: true });
   return route.continue();
