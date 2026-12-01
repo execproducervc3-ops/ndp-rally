@@ -1,0 +1,80 @@
+{
+  "scenario": "Restaurant: groceries by sea, one 20 ft container",
+  "invoice_number": "NBF-77302",
+  "invoice_date": "2026-11-12",
+  "currency": "USD",
+  "incoterm": "FOB",
+  "seller": "NORTHBAY FOODS DISTRIBUTORS (TEST)",
+  "buyer": "BLUE BAY RESTAURANT (TEST)",
+  "invoice_subtotal": 6488.0,
+  "charges_on_invoice": {},
+  "lines": [
+    {
+      "description": "Long grain parboiled rice, 25 lb bag",
+      "hs_code": "10063000",
+      "origin": "US",
+      "quantity": 120,
+      "unit": "BAG",
+      "unit_price": 11.4,
+      "amount": 1368.0,
+      "net_kg": 1361
+    },
+    {
+      "description": "Diced tomatoes, canned, 6 x 102 oz case",
+      "hs_code": "20021000",
+      "origin": "US",
+      "quantity": 60,
+      "unit": "CS",
+      "unit_price": 24.75,
+      "amount": 1485.0,
+      "net_kg": 1080
+    },
+    {
+      "description": "Extra virgin olive oil, 4 x 1 gal case",
+      "hs_code": "15091000",
+      "origin": "ES",
+      "quantity": 25,
+      "unit": "CS",
+      "unit_price": 68.0,
+      "amount": 1700.0,
+      "net_kg": 390
+    },
+    {
+      "description": "Granulated sugar, 50 lb bag",
+      "hs_code": "17019900",
+      "origin": "US",
+      "quantity": 40,
+      "unit": "BAG",
+      "unit_price": 31.2,
+      "amount": 1248.0,
+      "net_kg": 907
+    },
+    {
+      "description": "Paper napkins, 2-ply, case of 3000",
+      "hs_code": "48183000",
+      "origin": "US",
+      "quantity": 30,
+      "unit": "CS",
+      "unit_price": 22.9,
+      "amount": 687.0,
+      "net_kg": 330
+    }
+  ],
+  "transport": {
+    "kind": "bl",
+    "number": "TSTL-PEF-0045512",
+    "carrier": "TEST LINE SHIPPING",
+    "vessel": "MV SPECIMEN STAR  V.118S",
+    "from": "Port Everglades, FL (USPEF)",
+    "to": "Kingstown, St Vincent (VCKTN)",
+    "container": "TSTU 123456-7 / 20GP",
+    "seal": "TS-884120",
+    "pieces": 275,
+    "packaging": "Packages on 9 pallets",
+    "gross_kg": 4068,
+    "goods": "FOODSTUFFS AND PAPER NAPKINS",
+    "freight": 1850.0,
+    "insurance": 45.0
+  },
+  "permit": null
+}

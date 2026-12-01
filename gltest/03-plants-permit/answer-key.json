@@ -1,0 +1,89 @@
+{
+  "scenario": "Garden centre: live plants and seeds by air, needs a plant import permit",
+  "invoice_number": "GLN-2026-1190",
+  "invoice_date": "2026-11-20",
+  "currency": "USD",
+  "incoterm": "CPT",
+  "seller": "GREEN LEAF NURSERY (TEST)",
+  "buyer": "VALLEY GARDEN SUPPLY (TEST)",
+  "invoice_subtotal": 1968.0,
+  "charges_on_invoice": {
+    "Air freight": 612.0,
+    "Phytosanitary certificate fee": 45.0
+  },
+  "lines": [
+    {
+      "description": "Live ornamental plants: croton, 6 in pot",
+      "hs_code": "06029090",
+      "origin": "US",
+      "quantity": 120,
+      "unit": "EA",
+      "unit_price": 4.8,
+      "amount": 576.0,
+      "net_kg": 240
+    },
+    {
+      "description": "Live ornamental plants: bougainvillea, 1 gal",
+      "hs_code": "06029090",
+      "origin": "US",
+      "quantity": 60,
+      "unit": "EA",
+      "unit_price": 7.25,
+      "amount": 435.0,
+      "net_kg": 210
+    },
+    {
+      "description": "Vegetable seeds, tomato, 100 g pack",
+      "hs_code": "12099100",
+      "origin": "US",
+      "quantity": 50,
+      "unit": "PK",
+      "unit_price": 6.4,
+      "amount": 320.0,
+      "net_kg": 6
+    },
+    {
+      "description": "Potting mix, peat based, 40 qt bag",
+      "hs_code": "27030000",
+      "origin": "CA",
+      "quantity": 70,
+      "unit": "BAG",
+      "unit_price": 9.1,
+      "amount": 637.0,
+      "net_kg": 700
+    }
+  ],
+  "transport": {
+    "kind": "awb",
+    "number": "000-22446688",
+    "carrier": "TEST AIR CARGO",
+    "flight": "TA 2207 / 22 NOV",
+    "from": "Miami (MIA)",
+    "to": "Argyle, St Vincent (SVD)",
+    "pieces": 14,
+    "packaging": "Cartons",
+    "gross_kg": 1156,
+    "goods": "LIVE PLANTS, SEEDS, POTTING MIX - PERISHABLE",
+    "freight": 612.0
+  },
+  "permit": {
+    "number": "TEST-PIP-2026-0117",
+    "type": "PLANT IMPORT PERMIT",
+    "authority": "TEST PLANT PROTECTION AUTHORITY",
+    "importer": "VALLEY GARDEN SUPPLY (TEST), Mesopotamia",
+    "issued": "2026-11-10",
+    "expires": "2027-02-10",
+    "origin": "United States",
+    "port": "Argyle International Airport",
+    "goods": [
+      "Live ornamental plants (croton, bougainvillea), not more than 200 units",
+      "Vegetable seeds (tomato), not more than 10 kg",
+      "Peat-based potting mix, sterile, not more than 1,000 kg"
+    ],
+    "conditions": [
+      "Consignment must be accompanied by an original phytosanitary certificate from the exporting country.",
+      "Plants must be free of soil, pests and disease; growing media must be sterile.",
+      "Consignment is subject to inspection on arrival before release."
+    ]
+  }
+}

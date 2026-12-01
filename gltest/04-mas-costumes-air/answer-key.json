@@ -1,0 +1,77 @@
+{
+  "scenario": "Mas band: costume pieces from China by air",
+  "invoice_number": "SBF-26-0931",
+  "invoice_date": "2026-11-15",
+  "currency": "USD",
+  "incoterm": "EXW",
+  "seller": "SHENZHEN BRIGHT FEATHER CO., LTD (TEST)",
+  "buyer": "EMBER MAS BAND (TEST)",
+  "invoice_subtotal": 4480.0,
+  "charges_on_invoice": {},
+  "lines": [
+    {
+      "description": "Dyed rooster saddle feathers, 8-10 in, ember orange, 100 pcs/bundle",
+      "hs_code": "67010000",
+      "origin": "CN",
+      "quantity": 300,
+      "unit": "BDL",
+      "unit_price": 6.2,
+      "amount": 1860.0,
+      "net_kg": 45
+    },
+    {
+      "description": "Sequin stretch fabric, gold, 1 yd",
+      "hs_code": "58109200",
+      "origin": "CN",
+      "quantity": 400,
+      "unit": "YD",
+      "unit_price": 3.15,
+      "amount": 1260.0,
+      "net_kg": 80
+    },
+    {
+      "description": "Rhinestone trim, acrylic stones, 1 yd",
+      "hs_code": "71179000",
+      "origin": "CN",
+      "quantity": 600,
+      "unit": "YD",
+      "unit_price": 1.1,
+      "amount": 660.0,
+      "net_kg": 36
+    },
+    {
+      "description": "Headpiece wire frame, unadorned",
+      "hs_code": "73269090",
+      "origin": "CN",
+      "quantity": 150,
+      "unit": "EA",
+      "unit_price": 2.4,
+      "amount": 360.0,
+      "net_kg": 60
+    },
+    {
+      "description": "Braided elastic, 1 in, 50 yd roll",
+      "hs_code": "58062000",
+      "origin": "CN",
+      "quantity": 40,
+      "unit": "ROLL",
+      "unit_price": 8.5,
+      "amount": 340.0,
+      "net_kg": 22
+    }
+  ],
+  "transport": {
+    "kind": "awb",
+    "number": "000-31313131",
+    "carrier": "TEST AIR CARGO",
+    "flight": "TA 0880 / 24 NOV via MIA",
+    "from": "Shenzhen (SZX)",
+    "to": "Argyle, St Vincent (SVD)",
+    "pieces": 18,
+    "packaging": "Cartons",
+    "gross_kg": 268,
+    "goods": "CARNIVAL COSTUME MATERIALS",
+    "freight": 1240.0
+  },
+  "permit": null
+}

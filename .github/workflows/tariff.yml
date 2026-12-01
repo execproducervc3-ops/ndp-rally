@@ -2,6 +2,7 @@ name: fetch-svg-tariff
 on:
   push:
     branches: [tariff-fetch]
+    paths: [".github/workflows/tariff.yml"]
 permissions:
   contents: write
 jobs:

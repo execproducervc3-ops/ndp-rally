@@ -1,0 +1,82 @@
+{
+  "scenario": "Hardware store: paint and building supplies by air",
+  "invoice_number": "GBS-INV-24118",
+  "invoice_date": "2026-11-18",
+  "currency": "USD",
+  "incoterm": "CFR",
+  "seller": "GULFSTREAM BUILDING SUPPLY (TEST)",
+  "buyer": "HARBOURVIEW HARDWARE LTD (TEST)",
+  "invoice_subtotal": 2500.0,
+  "charges_on_invoice": {
+    "Air freight": 486.0,
+    "Inland freight to airport": 102.0,
+    "Insurance": 34.0,
+    "Handling": 39.0
+  },
+  "lines": [
+    {
+      "description": "Acrylic latex exterior paint, white, 1 gal",
+      "hs_code": "32091010",
+      "origin": "US",
+      "quantity": 34,
+      "unit": "GAL",
+      "unit_price": 19.25,
+      "amount": 654.5,
+      "net_kg": 850
+    },
+    {
+      "description": "Paint roller kit, 9 in, with tray",
+      "hs_code": "96034000",
+      "origin": "CN",
+      "quantity": 80,
+      "unit": "SET",
+      "unit_price": 5.15,
+      "amount": 412.0,
+      "net_kg": 96
+    },
+    {
+      "description": "Synthetic paint brush, 3 in",
+      "hs_code": "96034000",
+      "origin": "CN",
+      "quantity": 130,
+      "unit": "EA",
+      "unit_price": 2.45,
+      "amount": 318.5,
+      "net_kg": 39
+    },
+    {
+      "description": "Ceramic tile adhesive, 50 lb bag",
+      "hs_code": "32149000",
+      "origin": "US",
+      "quantity": 41,
+      "unit": "BAG",
+      "unit_price": 15.0,
+      "amount": 615.0,
+      "net_kg": 930
+    },
+    {
+      "description": "PVC pipe, 1/2 in x 10 ft, Sch 40",
+      "hs_code": "39172390",
+      "origin": "US",
+      "quantity": 200,
+      "unit": "EA",
+      "unit_price": 2.5,
+      "amount": 500.0,
+      "net_kg": 180
+    }
+  ],
+  "transport": {
+    "kind": "awb",
+    "number": "000-12345675",
+    "carrier": "TEST AIR CARGO",
+    "flight": "TA 2201 / 20 NOV",
+    "from": "Miami (MIA)",
+    "to": "Argyle, St Vincent (SVD)",
+    "pieces": 3,
+    "packaging": "Pallets",
+    "gross_kg": 2095,
+    "goods": "PAINT AND BUILDING SUPPLIES",
+    "freight": 486.0
+  },
+  "permit": null
+}
