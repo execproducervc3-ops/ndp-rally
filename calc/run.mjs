@@ -13,7 +13,7 @@ const out = {};
 for (const c of cases) {
   const body = new URLSearchParams({ category: code, tariff_selected: code, 'good-value': c['good-value'], qty: '34', currency: 'USD', shipping: c.shipping, insurance: c.insurance, insurance2: c.insurance2 });
   const r = await fetch(base + 'general-calculator.php', { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-  const t = strip(await r.text()); const i = t.search(/Import Duty|Duty \(|Results|Calculation Result/i);
-  out[c.name] = t.slice(Math.max(0, i - 200), i + 1500); console.log('=== ' + c.name, r.status, out[c.name].slice(0, 1200));
+  const h = await r.text(); fs.writeFileSync('data/calc/post-' + c.insurance2 + (c.shipping ? '' : '-nofreight') + '.html', h); const t = strip(h);
+  const hits = [...t.matchAll(/(Insurance|C\.?I\.?F|Import Duty|Duty|CSC|Customs Service|VAT|Excise|Total)[^0-9]{0,40}[\d,]+\.\d{2}/gi)].map(m => m[0]); out[c.name] = hits; console.log('=== ' + c.name, r.status, hits.slice(0, 30).join(' | '));
 }
 fs.writeFileSync('data/calc/results.json', JSON.stringify({ code, out }, null, 2));
