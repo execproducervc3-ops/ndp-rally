@@ -1,0 +1,2295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Vehicle Import Duty Calculator &mdash; Customs &amp; Excise, St. Vincent and the Grenadines</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Vehicle import duty calculator, customs, St. Vincent and the Grenadines" name="keywords">
+    <meta content="Estimate import duties, VAT, vehicle surcharge, and total cost when importing a vehicle into St. Vincent and the Grenadines." name="description">
+
+    <link href="img/customs-logo.png" rel="icon">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Template -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- jQuery (single load; Bootstrap 4 and the duplicate jQuery removed) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Form helpers (preserved — these power the category→type cascade and CIF subtotal hooks) -->
+    <script type="text/javascript" src="js/autofill-dropdown.js"></script>
+    <script type="text/javascript" src="js/form-handler.js"></script>
+
+   
+</head>
+
+<body>
+
+    <!-- Topbar -->
+     <!-- Topbar Start -->
+<style>
+ /* Hide Google Translate's default chrome */
+.goog-te-banner-frame.skiptranslate,
+.goog-logo-link, .goog-te-gadget-icon,
+#goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+.goog-te-gadget { font-size: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+body 
+{ 
+  top: 0 !important; position: static !important; 
+ 
+}
+#google_translate_element { display: none; }
+
+
+
+
+
+/* Custom language switcher */
+.ced-lang { position: relative; display: inline-block; }
+.ced-lang-btn {
+  background: #006A00; color: #fff; border: 0; cursor: pointer;
+  font: 600 13px/1 'Nunito', sans-serif; padding: 6px 12px;
+  border-radius: 4px; display: flex; align-items: center; gap: 6px;
+}
+.ced-lang-menu {
+  position: absolute; right: 0; top: calc(100% + 4px);
+  background: #fff; min-width: 150px; border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18); overflow: hidden;
+  display: none; z-index: 99999;
+}
+.ced-lang-menu.open { display: block; }
+.ced-lang-menu button {
+  width: 100%; text-align: left; background: none; border: 0;
+  cursor: pointer; padding: 9px 14px;
+  font: 500 13px 'Nunito', sans-serif; color: #2A637F;
+}
+.ced-lang-menu button:hover { background: #f0f5f0; color: #006A00; }
+.ced-lang-menu button.active { background: #006A00; color: #fff; }
+
+
+/* Fully remove Google Translate top toolbar */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+body > .skiptranslate {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    background-color: #18417F
+}
+
+
+
+/* Prevent Google Translate tooltip/highlight */
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+    display: none !important;
+}
+
+.goog-text-highlight {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* Hide default Google widget */
+#google_translate_element,
+.goog-te-gadget,
+.goog-logo-link,
+.goog-te-gadget-icon {
+    display: none !important;
+}
+
+/* Fix translated menu items being cut off */
+.navbar-brand,
+.navbar-brand h1,
+.navbar .navbar-nav .nav-link {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    line-height: 1.2 !important;
+}
+
+/* Make long translated department name smaller */
+.navbar-brand h1,
+.navbar-brand {
+    font-size: clamp(16px, 2vw, 20px) !important;
+    max-width: 280px;
+}
+.navbar .navbar-nav .nav-item .nav-link.active {
+    background: #14457f !important;
+    color: #ffffff !important;
+}
+
+/* Do not translate */
+.notranslate {
+    translate: no;
+}
+
+.notranslate * {
+    translate: no;
+}
+
+
+
+.ced-lang-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ced-lang-menu button .flag {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+
+/* Allow main menu to wrap instead of cutting off */
+@media (min-width: 992px) {
+    .navbar .navbar-nav {
+        flex-wrap: wrap !important;
+        row-gap: 4px;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding-left: .35rem !important;
+        padding-right: .35rem !important;
+        font-size: .82rem !important;
+    }
+}
+
+.col-lg-4 .d-inline-flex {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+.ced-lang-btn {
+    white-space: nowrap;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.col-lg-4 small {
+    white-space: nowrap;
+    margin-bottom: 0 !important;
+}
+
+
+html[lang="fr"] .navbar-nav > .nav-item > .nav-link,
+html[lang="es"] .navbar-nav > .nav-item > .nav-link,
+html.translated-ltr .navbar-nav > .nav-item > .nav-link {
+    font-size: .7rem !important;
+    letter-spacing: 0 !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    text-transform: none !important;   /* uppercase widens FR/ES text a lot */
+}
+
+
+
+</style>
+
+<!-- #24244a -->
+    <div class="container-fluid bg-gray">
+        <div class="row gx-0">
+            <div class="col-lg-5 text-center text-lg-start mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 38px;">
+                    <div class="me-5" style="font-family:Verdana, Geneva, sans-serif "> 
+                     <a href="https://www.gov.vc/" target="_blank" class="text-dark" ><small> Government of Saint Vincent and the Grenadines </small></a>
+                    
+                  <a href="https://www.google.com/maps/place/St+Vincent+and+the+Grenadines/@12.9715828,-61.2834,10z/data=!3m1!4b1!4m6!3m5!1s0x8c40ace29e3935bb:0x31fdd3e88dd2a1b1!8m2!3d12.984305!4d-61.287228!16zL20vMDZzNmw?entry=ttu&g_ep=EgoyMDI1MDQwMi4xIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D" target="_blank">
+                    <img class="img-fluid" src="img/svg-flag-topbar.png" width="30" height="30">
+                    </a>
+                    </div>
+                  
+                </div>
+            </div>
+            <div class="col-lg-7 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center" style="height: 40px;">
+                   
+                
+                   
+                <div>&nbsp;</div>   
+                   <div class="d-flex mb-2">
+                               
+                                <small class="me-3 text-dark"><i class="fa fa-phone-alt me-2"></i>784-457-2421 / 457-2711</small>
+                               
+                            </div>
+                  &nbsp;&nbsp;
+                  
+                   <div class="d-flex mb-2">
+                                                      
+                                 <small class="text-dark"><i class="fa fa-envelope-open me-2"></i>ced@customs.gov.vc</small>
+                            </div>&nbsp;&nbsp;
+                 
+                  
+                </div>
+
+
+
+      <div id="google_translate_element"></div>
+
+                <div class="ced-lang notranslate">
+                <button class="ced-lang-btn notranslate" id="cedLangBtn" type="button">
+                    <i class="fa fa-globe"></i> <span id="cedLangLabel">English</span>
+                    <i class="fa fa-caret-down"></i>
+                  </button>
+                  <div class="ced-lang-menu notranslate" id="cedLangMenu">
+                    <button type="button" data-lang="en">
+                  <img class="flag" src="img\BG-flag.png">
+                    <span>English</span>
+                  </button>
+
+                  <button type="button" data-lang="fr">
+                    <img class="flag" src="img\FR-flag.png">
+                    <span>French</span>
+                  </button>
+
+                  <button type="button" data-lang="es">
+                    <img class="flag" src="img\ES-flag.png">
+                    <span>Spanish</span>
+                  </button>
+                  </div>
+              </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Topbar End -->
+
+
+
+
+
+
+    <script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,fr,es',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+(function () {
+  var LABELS = { en: 'English', fr: 'Français', es: 'Español' };
+
+  function currentLang() {
+    var m = document.cookie.match(/googtrans=\/[a-z]{2}\/([a-z]{2})/);
+    return m ? m[1] : 'en';
+  }
+
+  function setLang(lang) {
+    var host = location.hostname;
+    var clear = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;';
+    document.cookie = clear;
+    document.cookie = clear + 'domain=' + host + ';';
+    document.cookie = clear + 'domain=.' + host + ';';
+    if (lang !== 'en') {
+      var val = 'googtrans=/en/' + lang + ';path=/;';
+      document.cookie = val;
+      document.cookie = val + 'domain=' + host + ';';
+      document.cookie = val + 'domain=.' + host + ';';
+    }
+    location.reload();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('cedLangBtn');
+    var menu = document.getElementById('cedLangMenu');
+    var label = document.getElementById('cedLangLabel');
+    var cur = currentLang();
+
+    label.textContent = LABELS[cur] || 'English';
+    menu.querySelectorAll('button').forEach(function (b) {
+      if (b.dataset.lang === cur) b.classList.add('active');
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function () { menu.classList.remove('open'); });
+  });
+})();
+</script>
+    <!-- Navbar -->
+    
+
+
+
+
+
+<style>
+  /* ===== SCOPED RESET — only affects elements INSIDE the component ===== */
+  .vswift-notify,
+  .vswift-notify *,
+  .vswift-notify *::before,
+  .vswift-notify *::after {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 none;
+    background: none;
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.4;
+    text-decoration: none;
+    color: inherit;
+    list-style: none;
+  }
+
+  /* ===== COMPONENT WRAPPER ===== */
+  .vswift-notify {
+    position: relative !important;
+    display: inline-block !important;
+    font-family: 'Manrope', sans-serif !important;
+    color: #1f2937 !important;
+  }
+
+  /* ===== BELL BUTTON ===== */
+  .vswift-notify .vswift-notify-bell {
+    background: #0a2540 !important;
+    border: 1px solid #0a2540 !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.18) !important;
+    outline: none !important;
+  }
+  .vswift-notify .vswift-notify-bell:hover {
+    background: #1e3a5f !important;
+    border-color: #d4a64a !important;
+  }
+
+  /* ===== BELL ICON (also has inline styles on the SVG itself) ===== */
+  .vswift-notify .vswift-notify-bell svg {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    fill: #f5f1e8 !important;
+    overflow: visible !important;
+  }
+  .vswift-notify .vswift-notify-bell svg path {
+    fill: #f5f1e8 !important;
+  }
+  .vswift-notify .vswift-notify-bell:hover svg path {
+    fill: #d4a64a !important;
+  }
+
+  /* ===== RED BADGE ===== */
+  .vswift-notify .vswift-notify-badge {
+    position: absolute !important;
+    top: -4px !important;
+    right: -4px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    padding: 0 6px !important;
+    background: #c0392b !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid #f5f1e8 !important;
+    line-height: 1 !important;
+    font-family: 'Manrope', sans-serif !important;
+  }
+  .vswift-notify.is-read .vswift-notify-badge { display: none !important; }
+
+  /* Pulse animation */
+  .vswift-notify .vswift-notify-badge::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: -2px !important;
+    border-radius: 50% !important;
+    background: #c0392b !important;
+    z-index: -1 !important;
+    animation: vswiftPulse 2s ease-out infinite !important;
+    opacity: 0 !important;
+  }
+  @keyframes vswiftPulse {
+    0%   { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  /* ===== DROPDOWN PANEL ===== */
+  .vswift-notify .vswift-notify-panel {
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    right: 0 !important;
+    width: 340px !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 40px rgba(10, 37, 64, 0.18) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(-6px) !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s !important;
+    overflow: hidden !important;
+    z-index: 9999 !important;
+  }
+  .vswift-notify.is-open .vswift-notify-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+
+  .vswift-notify .vswift-notify-panel-head {
+    padding: 14px 16px !important;
+    background: #179F58 !important;
+    color: #f5f1e8 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .vswift-notify .vswift-notify-panel-head h3 {
+    font-family: 'Fraunces', serif !important;
+    font-weight: 500 !important;
+    font-size: 15px !important;
+    color: #f5f1e8 !important;
+    margin: 0 !important;
+  }
+  .vswift-notify .vswift-mark-read {
+    background: transparent !important;
+    border: 0 !important;
+    color: #d4a64a !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    cursor: pointer !important;
+    padding: 4px 6px !important;
+  }
+  .vswift-notify .vswift-mark-read:hover { color: #f5f1e8 !important; }
+
+  .vswift-notify .vswift-notify-item {
+    display: flex !important;
+    gap: 12px !important;
+    padding: 14px 16px !important;
+    border-bottom: 1px solid #f0ece2 !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease !important;
+    color: inherit !important;
+  }
+  .vswift-notify .vswift-notify-item:last-child { border-bottom: 0 !important; }
+  .vswift-notify .vswift-notify-item:hover { background: #fffbf2 !important; }
+
+  .vswift-notify .vswift-item-dot {
+    flex-shrink: 0 !important;
+    width: 8px !important;
+    height: 8px !important;
+    background: #d4a64a !important;
+    border-radius: 50% !important;
+    margin-top: 6px !important;
+  }
+  .vswift-notify .vswift-notify-item.read .vswift-item-dot { background: transparent !important; }
+
+  .vswift-notify .vswift-item-body { flex: 1 !important; min-width: 0 !important; }
+  .vswift-notify .vswift-item-tag {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: #c0392b !important;
+    margin-bottom: 4px !important;
+  }
+  .vswift-notify .vswift-notify-item.read .vswift-item-tag { color: #9ca3af !important; }
+  .vswift-notify .vswift-item-title {
+    font-family: 'Fraunces', serif !important;
+    font-weight: 500 !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    color: #0a2540 !important;
+    margin-bottom: 4px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .vswift-notify .vswift-item-time {
+    font-size: 11px !important;
+    color: #6b7280 !important;
+  }
+
+  .vswift-notify .vswift-notify-foot {
+    text-align: center !important;
+    padding: 10px !important;
+    background: #faf7f0 !important;
+  }
+  .vswift-notify .vswift-notify-foot a {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #0a2540 !important;
+    text-decoration: none !important;
+    letter-spacing: 0.02em !important;
+  }
+  .vswift-notify .vswift-notify-foot a:hover { color: #d4a64a !important; }
+
+  
+</style>
+
+
+
+
+<style type="text/css">
+.disabled-link{
+	pointer-events:none;
+}
+
+html,
+body{
+	max-width:100%;
+	overflow-x:hidden;
+}
+
+/* Badges */
+.badge-new,
+.badge-old {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  border: 1px solid transparent;
+  color: #ffffff;
+}
+
+.badge-new {
+  background: #179f58 !important;
+  border-color: #12824a !important;
+}
+
+.badge-old {
+  background: #06121d !important;
+  border-color: #5c636a !important;
+}
+
+
+.navbar .navbar-nav .nav-link.active,
+.navbar .navbar-nav .nav-link.active:focus,
+.navbar .navbar-nav .nav-link.active:hover {
+    background-color: #14457f !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+.navbar .navbar-nav .nav-item .nav-link.active {
+    background: #14457f !important;
+    color: #ffffff !important;
+}
+
+.dropdown-item.active-submenu{
+	background-color:#14457f !important;
+	color:#fff !important;
+	font-weight:600;
+	border-radius:10px;
+}
+
+.navbar{
+	border-bottom:none !important;
+	box-shadow:none !important;
+}
+
+.navbar::after{
+	display:none !important;
+	content:none !important;
+}
+
+/* Main menu hover highlight */
+.navbar-nav > .nav-item.nav-link,
+.navbar-nav > .nav-item > .nav-link{
+	border-radius:10px;
+	padding:8px 11px !important;
+	margin:0 1px;
+	transition:all .18s ease;
+	font-size:14px;
+	white-space:nowrap;
+}
+
+
+
+/*Capitalize menu items*/ 
+.navbar-nav > .nav-item > .nav-link{
+	text-transform:uppercase;
+	letter-spacing:.4px;
+	font-weight:600;
+}
+
+
+/* Dropdown style */
+.dropdown-menu{
+    background-color:#EAEAEA;
+    border-radius:12px;
+    border:0;
+    box-shadow:0 8px 20px rgba(0,0,0,.20);
+    padding:8px;
+    min-width:200px;
+    width:max-content;
+    max-width:min(230px, calc(100vw - 30px));
+}
+
+
+
+
+
+.dropdown-item{
+	border-radius:10px;
+	transition:all .18s ease;
+	font-size:15px;
+	line-height:1.25;
+	white-space:normal;
+
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:10px;
+}
+
+.dropdown-item i.fa-arrow-circle-right{
+	flex-shrink:0;
+	margin-left:auto;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus{
+	background:#14457f !important;
+	color:#fff !important;
+	border-radius:10px;
+}
+
+/* Desktop */
+@media all and (min-width:900px){
+
+	.dropdown-menu li{
+		position:relative;
+	}
+
+	.dropdown-menu .submenu{
+		display:none;
+		position:absolute;
+		left:100%;
+		top:-7px;
+		background-color:#EAEAEA;
+		border-radius:12px;
+		box-shadow:0 8px 20px rgba(0,0,0,.20);
+		min-width:255px;
+	  max-width:265px;
+		z-index:3000;
+	}
+
+	/* Use this on right-side submenus */
+	.dropdown-menu .submenu-left{
+		left:auto;
+		right:100%;
+	}
+
+	.dropdown-menu > li:hover{
+		background-color:#f1f1f1;
+		color:#fff;
+		border-radius:10px;
+	}
+
+	.dropdown-menu > li:hover > .submenu{
+		display:block;
+	}
+}
+
+/* Small devices */
+/* @media (min-width: 992px) {
+    .navbar .navbar-nav {
+        flex-wrap: nowrap !important;
+        white-space: nowrap !important;
+        align-items: center;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding-left: .28rem !important;
+        padding-right: .28rem !important;
+        font-size: .78rem !important;
+        white-space: nowrap !important;
+    }
+
+    .navbar-brand {
+        max-width: 230px !important;
+        flex-shrink: 0;
+    }
+} */
+
+ @media (min-width: 1200px) {
+    .navbar .navbar-nav {
+        flex-wrap: wrap !important;       /* second row instead of overflow */
+        justify-content: center;
+        row-gap: 4px;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding-left: .3rem !important;
+        padding-right: .3rem !important;
+        font-size: .8rem !important;
+        white-space: nowrap;              /* label stays on one line; row wraps */
+    }
+
+    .navbar-brand {
+        max-width: 230px !important;
+        flex-shrink: 0;
+    }
+}
+/* keep menu from cutting off */
+@media (max-width: 1199.98px){
+  .navbar-collapse{
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #061429;
+    padding: 12px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .navbar-nav{
+    width: 100%;
+  }
+
+  .navbar-nav > .nav-item,
+  .navbar-nav > .nav-link{
+    width: 100%;
+  }
+
+  .navbar-nav > .nav-item > .nav-link,
+  .navbar-nav > .nav-link{
+    width: 100%;
+    display: block;
+    white-space: normal !important;
+    margin: 3px 0;
+  }
+
+  .dropdown-menu,
+  .dropdown-menu .submenu{
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 5px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .dropdown-item{
+    white-space: normal !important;
+    word-break: break-word;
+  }
+}
+
+
+.topbar-contact-row {
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.topbar-item {
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.ced-lang {
+    flex-shrink: 0;
+}
+</style>
+
+
+
+
+
+
+
+<!-- Navbar & Carousel Start -->
+<div class="container-fluid position-relative p-0" >
+    
+ 
+<!-- <nav class="navbar navbar-expand-lg navbar-dark px-5 py-3 py-lg-1"  id="navList" > -->
+  <nav class="navbar navbar-expand-xl navbar-dark px-3 px-xl-5 py-3 py-xl-1" id="navList">
+<a href="http://customs.gov.vc/">
+    <img src="graphics/customs-new-logo.png" width="68" height="68">
+</a>
+
+&nbsp;&nbsp;<a href="https://customs.gov.vc/" class="navbar-brand p-0">
+    <h1 style="font-family:Tahoma, Geneva, sans-serif; font-size:25px">
+        Customs &<br/> Excise Department	
+    </h1>
+  
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+    <span class="fa fa-bars"></span>
+</button>
+
+            
+
+
+
+<div class="collapse navbar-collapse" id="navbarCollapse">
+<div class="navbar-nav mx-auto py-0">
+
+<a href="https://customs.gov.vc/"
+   class="nav-item nav-link ">
+   HOME
+</a>
+
+<!-- About Us -->
+<div class="nav-item dropdown">
+    <a href="javascript:void(0)"
+       class="nav-link dropdown-toggle "
+       data-bs-toggle="dropdown">
+       About Us
+    </a>
+
+    <div class="dropdown-menu m-0" style="background-color:#EAEAEA">
+        <a href="who-we-are"
+           class="dropdown-item ">
+           Who we are
+        </a>
+
+        <a href="organizational-chart-management-profile"
+           class="dropdown-item ">
+           Organizational Chart & Management profile
+        </a>
+
+        <a href="customs-sports-club"
+           class="dropdown-item ">
+           Customs Sports Club
+        </a>
+
+        <a href="management_team"
+           class="dropdown-item ">
+           Management Team
+        </a>
+
+        <a href="faq"
+           class="dropdown-item ">
+           FAQ
+        </a>
+    </div>
+</div>
+
+
+
+
+
+<!-- Procedures -->
+<div class="nav-item dropdown">
+<a class="nav-link dropdown-toggle "
+   href="javascript:void(0)"
+   data-bs-toggle="dropdown">
+   Procedures
+</a>
+
+<ul class="dropdown-menu" style="background-color:#EAEAEA">
+
+<li>
+<a class="dropdown-item submenu-toggle" href="javascript:void(0)" style="color:#000">
+Import Procedure &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li>
+<a class="dropdown-item submenu-toggle" href="javascript:void(0)" style="color:#000">
+Importation of Goods &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="general-cargo" style="color:#000">General Cargo</a></li>
+<li><a class="dropdown-item " href="vehicle" style="color:#000">Vehicles</a></li>
+<li><a class="dropdown-item " href="computer-list" style="color:#000">Computer List</a></li>
+</ul>
+</li>
+
+<li><a class="dropdown-item " href="warehouse-bonded-goods" style="color:#000">Warehouse &amp; Bonded Goods</a></li>
+<li><a class="dropdown-item " href="exemptions-concessions" style="color:#000">Exemption &amp; Concessions</a></li>
+<li><a class="dropdown-item " href="customs-procedure-codes" style="color:#000">Customs Procedure Codes</a></li>
+<li><a class="dropdown-item " href="prepayment-act-facility" style="color:#000">Prepayment Account Facility</a></li>
+<li><a class="dropdown-item " href="customs-forms" style="color:#000">Customs Forms</a></li>
+</ul>
+</li>
+
+<li>
+<a class="dropdown-item submenu-toggle" href="javascript:void(0)" style="color:#000">
+Export Procedure &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="exportation-goods" style="color:#000">Exports of Goods</a></li>
+<li><a class="dropdown-item " href="restricted-exports" style="color:#000">Restricted Exports</a></li>
+</ul>
+</li>
+
+<li>
+<a class="dropdown-item submenu-toggle" href="javascript:void(0)" style="color:#000">
+Enforcement &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="preventive" style="color:#000">Preventive</a></li>
+</ul>
+</li>
+
+<li><a class="dropdown-item " href="returning-natl-application" style="color:#000">Returning Nationals</a></li>
+<li><a class="dropdown-item " href="bag-allowances" style="color:#000">Traveller's Tip</a></li>
+<li><a class="dropdown-item " href="registration-of-importers" style="color:#000">Registration of Importers</a></li>
+<li><a class="dropdown-item " href="aia-customs" style="color:#000">Customs AIA</a></li>
+<li><a class="dropdown-item " href="brokers-list" style="color:#000">Customs Brokers Directory</a></li>
+
+</ul>
+</div>
+
+
+
+
+
+<!-- ASYCUDA WORLD -->
+<div class="nav-item dropdown">
+<a href="javascript:void(0)"
+   class="nav-link dropdown-toggle "
+   data-bs-toggle="dropdown">
+   ASYCUDA WORLD
+</a>
+
+<div class="dropdown-menu m-0" style="background-color:#EAEAEA">
+<a href="https://customsportal.gov.vc/index.jsf#" class="dropdown-item" style="color:#000" target="_blank">Online services</a>
+<a href="https://customsportal.gov.vc/portal/services/payGate/paymentOrderList.jsf" class="dropdown-item" style="color:#000" target="_blank">Online payment</a>
+
+
+</div>
+</div>
+
+
+
+
+
+<!-- E-Services -->
+<div class="nav-item dropdown">
+<a class="nav-link dropdown-toggle active"
+   href="javascript:void(0)"
+   data-bs-toggle="dropdown">
+   E-Services
+</a>
+
+<ul class="dropdown-menu" style="background-color:#EAEAEA">
+
+<li>
+<a class="dropdown-item submenu-toggle" style="color:#000" href="javascript:void(0)">
+Duty Calculator &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="general-calculator" style="color:#000">General</a></li>
+<li><a class="dropdown-item active-submenu" href="vehicle-calculator" style="color:#000">Vehicle</a></li>
+</ul>
+</li>
+
+<li>
+<a class="dropdown-item submenu-toggle" style="color:#000" href="javascript:void(0)">
+Downloadable Forms &amp; Docs &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="customs-forms" style="color:#000">Customs Forms</a></li>
+<li><a class="dropdown-item " href="customs-legislations" style="color:#000">Customs Legislations</a></li>
+<li><a class="dropdown-item " href="xml-xsd-integration" style="color:#000">Other</a></li>
+</ul>
+</li>
+
+<li><a class="dropdown-item " href="integrated-tariff-search" style="color:#000">Integrated Tariff Search</a></li>
+
+<li>
+<a class="dropdown-item submenu-toggle" style="color:#000" href="javascript:void(0)">
+ASYCUDA Servers &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item" href="https://customs.gov.vc/vcworld/ASYCUDAWorld44Live.jnlp" style="color:#000">Live Server <b class="badge-new">NEW 4.4.0</b></a></li>
+<li><a class="dropdown-item" href="https://customs.gov.vc/AWuat/web/AWuatExternal.jnlp" style="color:#000" target="_blank">UAT Server</a></li>
+<!-- <li><a class="dropdown-item" href="https://customs.gov.vc/vcworld/ASYCUDAWorldLive_1.7.jnlp" style="color:#000">Live Server <b class="badge-old">OLD</b></a></li> -->
+<li><a class="dropdown-item" href="http://10.181.1.188:9080/index.jsf" style="color:#000" target="_blank">Test Payment Server</a></li>
+
+</ul>
+</li>
+
+<li><a class="dropdown-item " href="java-downloads" style="color:#000">Java-downloads</a></li>
+
+</ul>
+</div>
+
+
+
+
+
+
+
+<!-- Trade -->
+<div class="nav-item dropdown">
+<a class="nav-link dropdown-toggle "
+   href="javascript:void(0)"
+   data-bs-toggle="dropdown">
+   Trade
+</a>
+
+<ul class="dropdown-menu" style="background-color:#EAEAEA">
+<li><a class="dropdown-item " href="tariff-classification" style="color:#000">Tariff Classification</a></li>
+
+<li>
+<a class="dropdown-item submenu-toggle" href="javascript:void(0)" style="color:#000">
+Classification Ruling &nbsp; <i class="fa fa-arrow-circle-right" aria-hidden="true"></i>
+</a>
+
+<ul class="submenu dropdown-menu">
+<li><a class="dropdown-item " href="pork-picnic" style="color:#000">Pork Picnic Smoked</a></li>
+<li><a class="dropdown-item " href="nail-art-system" style="color:#000">Nail Art Airbush System</a></li>
+<li><a class="dropdown-item " href="ear-piercing-kit" style="color:#000">Ear Piercing Kit</a></li>
+<li><a class="dropdown-item " href="frontline" style="color:#000">Frontline</a></li>
+<li><a class="dropdown-item " href="bomectin" style="color:#000">Bomectin</a></li>
+<li><a class="dropdown-item " href="flee-tick-mist" style="color:#000">Flea &amp; Tick Mist</a></li>
+<li><a class="dropdown-item " href="mites-out" style="color:#000">Mites Out Solution</a></li>
+</ul>
+</li>
+
+<li><a class="dropdown-item " href="post-clearance" style="color:#000">Post-clearance Audit</a></li>
+<li><a class="dropdown-item " href="hotel-aid-act" style="color:#000">Hotel Aid Act</a></li>
+<li><a class="dropdown-item " href="fiscal-incentives-act" style="color:#000">Fiscal Incentives Act</a></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+<!-- News & Notices -->
+<div class="nav-item dropdown">
+<a href="javascript:void(0)"
+   class="nav-link dropdown-toggle "
+    data-bs-toggle="dropdown">
+   News & Notices
+</a>
+
+<div class="dropdown-menu m-0" style="background-color:#EAEAEA">
+<a href="news-and-notices" class="dropdown-item " style="color:#000">All</a>
+<a href="customs_news" class="dropdown-item " style="color:#000">News</a>
+<a href="notices" class="dropdown-item " style="color:#000">Public Notices</a>
+</div>
+</div>
+
+<!-- Contact Us -->
+<div class="nav-item dropdown">
+<a href="javascript:void(0)"
+   class="nav-link dropdown-toggle "
+   data-bs-toggle="dropdown">
+   Contact Us
+</a>
+
+<div class="dropdown-menu m-0" style="background-color:#EAEAEA">
+<a href="contact" class="dropdown-item " style="color:#000">Contact Info</a>
+<a href="contact_us" class="dropdown-item " style="color:#000">Contact Form</a>
+</div>
+</div>
+
+
+
+
+<!-- ====================================================== -->
+    <!-- NEWS NOTIFICATION PANEL -->
+    <!-- ====================================================== -->
+    <div class="vswift-notify" id="vswiftNotify">
+      <button class="vswift-notify-bell" id="vswiftBell" aria-label="Notifications" title="News Notificatons" type="button">
+        <!-- Inline-styled SVG: width/height/fill set as attributes AND inline style
+             so it survives even very aggressive host CSS -->
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="22" height="22" viewBox="0 0 24 24"
+             style="width:22px;height:22px;display:block;fill:#f5f1e8;">
+          <path style="fill:#f5f1e8;"
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+        </svg>
+        <span class="vswift-notify-badge" id="vswiftBadge">2</span>
+      </button>
+
+      <div class="vswift-notify-panel" role="dialog" aria-label="New notifications">
+        <div class="vswift-notify-panel-head">
+          <h3>Notifications</h3>
+          <button class="vswift-mark-read" id="vswiftMarkRead" type="button">Mark all read</button>
+        </div>
+
+        <div id="vswiftList">
+
+         <!-- <a class="vswift-notify-item" href="customs-news-press-release-for-asycudaw-4.4.0" data-id="post-1">
+            <span class="vswift-item-dot"></span>
+            <div class="vswift-item-body">
+              <div class="vswift-item-tag">New Post</div>
+              <div class="vswift-item-title">Customs & Excise Goes Live with ASYCUDA World 4.4.0: A New Era of Paperless Trade</div>
+              <div class="vswift-item-time"></div> 
+            </div>
+          </a>  -->
+
+           <a class="vswift-notify-item" href="public-notice-article-164" data-id="post-1">
+            <span class="vswift-item-dot"></span>
+            <div class="vswift-item-body">
+              <div class="vswift-item-tag">New Post</div>
+              <div class="vswift-item-title">Implemenation of article 64 for local pasta industry</div>
+              <time class="vswift-item-time" datetime=""></time>
+            </div>
+          </a> 
+         
+        </div>
+
+        <div class="vswift-notify-foot">
+          <a href="news-and-notices">View all posts &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <!-- ====================================================== -->
+    <!-- END NOTIFICATION COMPONENT                              -->
+    <!-- ====================================================== -->
+
+
+
+
+
+</div>
+</div></nav>
+        
+       
+           
+<div class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-inner">
+       
+        <div class="carousel-item active" align="right">
+           <img src="img/banner_customs.png" alt="Image" height="105" class="w-100">
+       </div>
+      
+    </div>
+   
+</div>
+      
+  
+  
+  
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+  
+<script>
+(function () {
+  const POST_ID = 'post-1';                 // ← unique ID for THIS post
+  const STORAGE_KEY = 'pasta';
+  const TIME_THRESHOLD_MS = 5000;           // 5s of visible page time
+  const SCROLL_THRESHOLD  = 0.30;           // 30% of page scrolled
+
+  let marked = false;
+  let visibleMs = 0;
+  let lastTick = document.hidden ? null : Date.now();
+  let timer;
+
+  function markRead() {
+    if (marked) return;
+    marked = true;
+    try {
+      const ids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      if (!ids.has(POST_ID)) {
+        ids.add(POST_ID);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...ids]));
+      }
+    } catch (e) { /* storage disabled */ }
+    cleanup();
+  }
+
+  function cleanup() {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('scroll', onScroll);
+  }
+
+  function tick() {
+    if (document.hidden || lastTick === null) return;
+    const now = Date.now();
+    visibleMs += now - lastTick;
+    lastTick = now;
+    if (visibleMs >= TIME_THRESHOLD_MS) markRead();
+  }
+
+  function onVisChange() {
+    lastTick = document.hidden ? null : Date.now();
+  }
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    const ratio = (window.scrollY || document.documentElement.scrollTop) / max;
+    if (ratio >= SCROLL_THRESHOLD) markRead();
+  }
+
+  timer = setInterval(tick, 500);
+  document.addEventListener('visibilitychange', onVisChange);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <script>
+(function () {
+  const POST_ID = 'post-2';                 // ← unique ID for THIS post
+  const STORAGE_KEY = 'vswift-notify-read-ids';
+  const TIME_THRESHOLD_MS = 5000;           // 5s of visible page time
+  const SCROLL_THRESHOLD  = 0.30;           // 30% of page scrolled
+
+  let marked = false;
+  let visibleMs = 0;
+  let lastTick = document.hidden ? null : Date.now();
+  let timer;
+
+  function markRead() {
+    if (marked) return;
+    marked = true;
+    try {
+      const ids = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      if (!ids.has(POST_ID)) {
+        ids.add(POST_ID);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...ids]));
+      }
+    } catch (e) { /* storage disabled */ }
+    cleanup();
+  }
+
+  function cleanup() {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('scroll', onScroll);
+  }
+
+  function tick() {
+    if (document.hidden || lastTick === null) return;
+    const now = Date.now();
+    visibleMs += now - lastTick;
+    lastTick = now;
+    if (visibleMs >= TIME_THRESHOLD_MS) markRead();
+  }
+
+  function onVisChange() {
+    lastTick = document.hidden ? null : Date.now();
+  }
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    const ratio = (window.scrollY || document.documentElement.scrollTop) / max;
+    if (ratio >= SCROLL_THRESHOLD) markRead();
+  }
+
+  timer = setInterval(tick, 500);
+  document.addEventListener('visibilitychange', onVisChange);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script> -->
+
+
+
+
+
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Prevent closing when clicking inside dropdown
+  document.querySelectorAll('.dropdown-menu').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+  });
+
+  // Mobile accordion behavior
+  function bindMobileAccordion() {
+    if (window.innerWidth >= 992) return;
+
+      document.querySelectorAll('.dropdown-menu a.submenu-toggle').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+
+        const nextEl = a.nextElementSibling;
+
+        // ONLY handle submenu toggles (anchors that have a submenu right after)
+        if (nextEl && nextEl.classList.contains('submenu')) {
+          e.preventDefault(); // stop navigation ONLY for toggles
+
+          // toggle submenu
+          nextEl.style.display = (nextEl.style.display === 'block') ? 'none' : 'block';
+        }
+        // else: it's a normal link → let it navigate normally
+      });
+    });
+
+    // close inner submenus when parent dropdown closes
+    document.querySelectorAll('.navbar .dropdown').forEach(function (dd) {
+      dd.addEventListener('hidden.bs.dropdown', function () {
+        this.querySelectorAll('.submenu').forEach(function (sm) {
+          sm.style.display = 'none';
+        });
+      });
+    });
+  }
+
+  bindMobileAccordion();
+});
+</script>
+
+  
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  (function () {
+    // ===== Persistent read-state via localStorage =====
+    // Each notification item must have a unique data-id (e.g. post slug or id).
+    // The IDs of items the user has marked read are stored in localStorage
+    // under STORAGE_KEY, so the state survives page refresh and revisits.
+    // Tip: when you publish a NEW post, just give it a new data-id and it
+    // will automatically appear as unread for everyone.
+
+    const STORAGE_KEY = 'pasta';
+
+    function loadReadIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveReadIds(set) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+      } catch (e) { /* storage disabled — fail silently */ }
+    }
+
+    // ===== Relative time formatter =====
+    // Reads <time datetime="..."> elements and renders human-friendly
+    // strings like "Just now", "5 minutes ago", "2 hours ago", "3 days ago".
+    // Uses the native Intl.RelativeTimeFormat API where available.
+
+    const rtf = (typeof Intl !== 'undefined' && Intl.RelativeTimeFormat)
+      ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+      : null;
+
+    function formatRelative(isoString) {
+      if (!isoString) return '';
+      const then = new Date(isoString);
+      if (isNaN(then.getTime())) return '';
+      const diffSec = Math.round((Date.now() - then.getTime()) / 1000);
+
+      if (diffSec < 5)   return 'Just now';
+      if (diffSec < 60)  return diffSec + ' seconds ago';
+
+      const units = [
+        ['year',   60 * 60 * 24 * 365],
+        ['month',  60 * 60 * 24 * 30],
+        ['week',   60 * 60 * 24 * 7],
+        ['day',    60 * 60 * 24],
+        ['hour',   60 * 60],
+        ['minute', 60]
+      ];
+      for (const [unit, sec] of units) {
+        if (diffSec >= sec) {
+          const value = Math.floor(diffSec / sec);
+          if (rtf) return rtf.format(-value, unit);
+          return value + ' ' + unit + (value === 1 ? '' : 's') + ' ago';
+        }
+      }
+      return 'Just now';
+    }
+
+    function refreshTimes() {
+      document.querySelectorAll('.vswift-notify .vswift-item-time').forEach(el => {
+        const iso = el.getAttribute('datetime');
+        if (iso) el.textContent = formatRelative(iso);
+      });
+    }
+
+    // ===== Component logic =====
+    const notify = document.getElementById('vswiftNotify');
+    const bell = document.getElementById('vswiftBell');
+    const badge = document.getElementById('vswiftBadge');
+    const markRead = document.getElementById('vswiftMarkRead');
+    const list = document.getElementById('vswiftList');
+
+    const readIds = loadReadIds();
+
+    function getItems() {
+      return list.querySelectorAll('.vswift-notify-item');
+    }
+
+    function refresh() {
+      const items = getItems();
+      let unread = 0;
+      items.forEach(item => {
+        const id = item.dataset.id;
+        if (id && readIds.has(id)) {
+          item.classList.add('read');
+        } else {
+          item.classList.remove('read');
+          unread++;
+        }
+      });
+      if (unread === 0) {
+        notify.classList.add('is-read');
+      } else {
+        notify.classList.remove('is-read');
+        badge.textContent = unread > 99 ? '99+' : unread;
+      }
+    }
+
+   
+    // Initial paint
+    refresh();
+    refreshTimes();
+
+    // Auto-update relative times every 60 seconds while the page is open
+    setInterval(refreshTimes, 60 * 1000);
+
+    // Toggle the dropdown
+    bell.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notify.classList.toggle('is-open');
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!notify.contains(e.target)) notify.classList.remove('is-open');
+    });
+
+    // "Mark all read" — add every item's ID to storage
+    markRead.addEventListener('click', (e) => {
+      e.stopPropagation();
+      getItems().forEach(item => {
+        if (item.dataset.id) readIds.add(item.dataset.id);
+      });
+      saveReadIds(readIds);
+      refresh();
+    });
+
+    // Clicking an individual item marks just that one read
+    getItems().forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.dataset.id) {
+          readIds.add(item.dataset.id);
+          saveReadIds(readIds);
+        }
+        refresh();
+      });
+    });
+
+    // Keep multiple tabs in sync — if another tab marks something read,
+    // this tab updates too.
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        const updated = loadReadIds();
+        readIds.clear();
+        updated.forEach(id => readIds.add(id));
+        refresh();
+      }
+    });
+  })();
+</script>
+
+
+
+
+
+    <!-- Header banner -->
+    <!-- <div class="position-relative">
+        <img src="img/header_banner1.png" alt="Customs &amp; Excise banner" height="85" class="w-100">
+        <div class="carousel-caption d-flex flex-column align-items-right justify-content-left active breadcrumb-bar">
+            <h4 class="text-white mb-md-4 animated zoomIn">
+                <a href="index" class="crumb-link">Home</a>
+                <span class="sep">/</span>
+                <a href="#" class="crumb-link">E-Services</a>
+                <span class="sep">/</span>
+                <a href="#" class="crumb-link">Import Duty Calculator</a>
+                <span class="sep">/</span>
+                <span style="color:#fff;">Vehicle</span>
+            </h4>
+        </div>
+    </div> -->
+
+
+    <!-- =================== CALCULATOR =================== -->
+    <section class="calc-section">
+      <div class="calc-container">
+
+        <!-- Hero -->
+        <header class="calc-hero wow fadeInUp" data-wow-delay="0.1s">
+          <!-- <span class="calc-eyebrow">E-Services</span> -->
+          <h1>Vehicle Import Duty Calculator</h1>
+          <!-- <p class="lede">
+            Estimate the duties, taxes, surcharge, and total landed cost for a vehicle
+            being imported into St.&nbsp;Vincent and the&nbsp;Grenadines.
+            Select your vehicle classification, type, year, and invoice details &mdash;
+            we'll work out the rest.
+          </p> -->
+          <div class="calc-rule" aria-hidden="true"></div>
+        </header>
+
+        <!-- Two-column grid -->
+        <div class="calc-grid">
+
+          <!-- ===== LEFT: results / prohibition / intro ===== -->
+          <div>
+
+          
+
+            <!-- Empty-state intro -->
+            <div class="intro-card wow fadeInUp" data-wow-delay="0.2s">
+              <span class="ic-eyebrow">Get Started</span>
+              <h2>Estimate the duties on a vehicle import</h2>
+              <p>
+                Select a vehicle classification, type, and year of manufacture,
+                then enter the invoice value &mdash; we'll calculate import duty,
+                excise, CSC, vehicle surcharge, and VAT in both EC$ and US$.
+                Use the form on the right to begin.
+              </p>
+              <div class="intro-actions">
+                <a class="intro-pill primary" href="general-calculator">
+                  <i class="fa fa-truck"></i> General Calculator
+                </a>
+                <a class="intro-pill" href="tariff-classification" target="_blank" rel="noopener">
+                  <i class="fa fa-file-pdf"></i> View External Tariff
+                </a>
+                <a class="intro-pill" href="#myModal" data-bs-toggle="modal">
+                  <i class="fa fa-info-circle"></i> How to use this form
+                </a>
+              </div>
+                           
+            <!-- <div class="intro-illustration1 intro-mascot"> -->
+              <img src="graphics/header-car1.png" alt="Vehicle illustration" class="intro-mascot" >
+            <!-- </div> -->
+             </div>
+          
+          
+          </div>
+         
+
+          <!-- ===== RIGHT: form ===== -->
+          <div>
+            <form id="veh" method="post" enctype="multipart/form-data" class="form-card ">
+              <h2>Calculate Your Vehicle Duties</h2>
+              <p class="form-sub">Fill in the vehicle and invoice details and we'll compute the rest.</p>
+              <p class="form-required-note">Fields marked with <span class="req">*</span> are required.</p>
+
+              <!-- Vehicle Classification -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <select required id="category" name="category" class="form-select"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          title="Choose the vehicle classification first."
+                          style="height:60px;">
+                    <option value="" selected="selected">- Select a vehicle classification -</option>
+                    <option value="6"> Road tractors for semi-trailers (8701) </option><option value="1"> Coaches buses, mini-buses (8702) </option><option value="2"> Cars/SUV for Hybrid and Combustion engine (8703) </option><option value="3"> Cars/SUV for Electric Vehicle (8703)</option><option value="4"> Vehicles for the transport of goods (8704) </option><option value="5"> Special purpose motor vehicles (8705) </option>                  </select>
+                  <label for="category">Vehicle Classification <span class="req">*</span></label>
+                </div>
+              </div>
+
+              <!-- Type of Vehicle (cascades from category via autofill-dropdown.js) -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <select required id="type" name="type" class="form-select" style="height:60px;">
+                    <option value="">- Select a type of vehicle -</option>
+                                      </select>
+                  <label for="type">Type of Vehicle <span class="req">*</span></label>
+                </div>
+              </div>
+
+              <!-- Year of Manufacture -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <select required id="age" name="age" class="form-select" style="height:60px;">
+                    <option value="" selected="selected">- Select a year -</option>
+                    <option value="1">1995</option><option value="2">1996</option><option value="3">1997</option><option value="4">1998</option><option value="5">1999</option><option value="6">2000</option><option value="7">2001</option><option value="8">2002</option><option value="9">2003</option><option value="10">2004</option><option value="11">2005</option><option value="12">2006</option><option value="13">2007</option><option value="14">2008</option><option value="15">2009</option><option value="16">2010</option><option value="17">2011</option><option value="18">2012</option><option value="19">2013</option><option value="20">2014</option><option value="21">2015</option><option value="22">2016</option><option value="23">2017</option><option value="24">2018</option><option value="25">2019</option><option value="26">2020</option><option value="27">2021</option><option value="28">2022</option><option value="29">2023</option><option value="30">2024</option><option value="20128">2025</option><option value="20129">2026</option>                  </select>
+                  <label for="age">Year of Manufacture <span class="req">*</span></label>
+                </div>
+              </div>
+
+              <!-- Invoice value + Quantity -->
+              <div class="form-row two-col">
+                <div class="form-floating">
+                  <input required id="good-value" type="number" step="0.01" min="0" inputmode="decimal"
+                         class="form-control" name="good-value" placeholder="Invoice Value"
+                         onChange="onChange_subTotal1InputFields()"
+                         value="" style="height:55px;">
+                  <label for="good-value">Invoice Value <span class="req">*</span></label>
+                </div>
+                <div class="form-floating">
+                  <input id="qty" type="number" inputmode="numeric" class="form-control"
+                         name="qty" placeholder="Quantity" min="1"
+                         oninput="this.value = Math.abs(this.value)"
+                         onChange="onChange_subTotal1InputFields()"
+                         value="1" style="height:55px;">
+                  <label for="qty">Quantity</label>
+                </div>
+              </div>
+
+              <!-- Currency -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <select required id="currency" name="currency"
+                          onchange="onChange_subTotal1InputFields()"
+                          class="form-select" style="height:60px;">
+                    <option value="" selected="selected">- Select Currency -</option>
+                    <option value="XCD">$XCD - EC Dollars</option><option value="USD">$USD - US Dollars</option>                  </select>
+                  <label for="currency">Currency <span class="req">*</span></label>
+                </div>
+              </div>
+
+              <!-- Shipping -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <input id="shipping" type="number" step="0.01" min="0" inputmode="decimal"
+                         class="form-control" name="shipping" placeholder="Shipping cost"
+                         onchange="onChange_subTotal1InputFields()"
+                         value="" style="height:60px;">
+                  <label for="shipping">Shipping</label>
+                </div>
+                <div class="subtotal-hint">
+                  Invoice Value + Shipping = <span class="amt">$<label id="sub.1">0.00</label></span>
+                  <label id="cur.1"></label>
+                </div>
+              </div>
+
+              <!-- Insurance -->
+              <div class="form-row">
+                <div class="form-floating">
+                  <input id="insurance" type="number" step="0.01" min="0" inputmode="decimal"
+                         class="form-control" name="insurance" placeholder="Insurance"
+                         data-bs-toggle="tooltip"
+                         title="Insurance is auto-calculated when method is set to Auto."
+                         value="" style="height:60px;">
+                  <label for="insurance">Insurance</label>
+                </div>
+              </div>
+
+              <!-- Calculation method -->
+              <div class="form-row split" style="align-items:center;">
+                <div class="form-floating">
+                  <select name="insurance2" id="calc-method" class="form-select"
+                          onchange="onChange_CalcMethod()" style="height:55px;">
+                    <option value="Auto" selected="selected">Auto-Calculation</option>
+                    <option value="Manual">Manual Calculation</option>
+                  </select>
+                  <label for="calc-method">Insurance Method</label>
+                </div>
+                <div class="method-help">
+                  <i class="bi bi-info-circle-fill"
+                     data-bs-toggle="tooltip" data-bs-placement="top"
+                     title="Auto: the system computes 1% of (Invoice + Shipping). Manual: enter the insurance yourself."></i>
+                  How is insurance calculated?
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="form-actions">
+                <button type="submit" id="submit_cif" name="submit_cif" class="button-blue">
+                  <i class="bi bi-calculator"></i> &nbsp; Calculate Duties
+                </button>
+
+                                  <button type="button" id="clr" class="button"
+                          onclick="clearVehForm(event)">
+                    <i class="bi bi-x-circle"></i>&nbsp; Clear
+                  </button>
+                              </div>
+
+              <!-- Help links (only when there are results) -->
+                          </form>
+          </div>
+
+        </div><!-- /.calc-grid -->
+      </div>
+    </section>
+
+
+    <!-- ============== Help / Tutorial Modal ============== -->
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="myModalTitle">Vehicle Import Duty Calculator &mdash; How to use</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              This tool calculates the applicable tax rates associated with importing a
+              vehicle into Saint Vincent &amp; the Grenadines. To begin, select a vehicle
+              classification from the dropdown labelled <em>Select a vehicle classification</em>.
+            </p>
+
+            <p>
+              Insurance is automatically calculated as 1% of (Invoice Value + Shipping)
+              by default. To enter an insurance amount yourself, switch the dropdown to
+              <em>Manual calculation</em>:
+            </p>
+            <img class="help-img" src="graphics/auto-download.png" alt="Auto / Manual calculation toggle">
+
+            <p>
+              Press <strong>Calculate Duties</strong> to compute the total import duty
+              based on your inputs. Results appear on the left side of the screen in a
+              tabulated format like this:
+            </p>
+            <img class="help-img" src="graphics/img-results.png" alt="Sample results table">
+
+            <hr>
+            <p class="mb-0 text-muted">
+              Use digits and a period for amounts (e.g., <code>2500.00</code>).
+              If a browser validation message appears, fix that field and try again.
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-calc" data-bs-dismiss="modal">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <html>
+<head>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+/* Cookie Banner */
+#cookie-banner{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:2147483647;
+  background:#061429;
+  padding:16px;
+  box-shadow:0 -8px 24px rgba(0,0,0,.25);
+}
+
+#cookie-banner[hidden]{
+  display:none !important;
+}
+
+.cookie-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:16px 18px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+}
+
+.cookie-text{
+  color:#fff;
+  font-size:.95rem;
+  line-height:1.6;
+  margin:0;
+}
+
+.cookie-text a{
+  color:#93c5fd;
+  text-decoration:underline;
+}
+
+.cookie-actions{
+  display:flex;
+  gap:10px;
+  flex-shrink:0;
+}
+
+.cookie-actions .btn{
+  min-width:90px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+@media (max-width:700px){
+  .cookie-inner{
+    flex-direction:column;
+    align-items:stretch;
+    text-align:left;
+  }
+
+  .cookie-actions{
+    justify-content:flex-end;
+  }
+}
+</style>
+
+
+
+
+
+<style>
+.footer-section {
+    padding: 40px 0 20px;
+    background: #091E3E url('graphics/grenadines.png') no-repeat left bottom;
+}
+
+.footer-heading {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 3px;
+   
+}
+
+.footer-link {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    transition: all .2s ease;
+}
+
+.footer-link:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #fff;
+    transition: all .3s ease;
+}
+
+.footer-social a:hover {
+    background: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.footer-contact i {
+    width: 20px;
+    color: #e2e4e8;
+}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+
+
+
+
+
+
+
+<!-- Cookie Banner -->
+<div id="cookie-banner" hidden>
+  <div class="cookie-inner">
+    <p class="cookie-text">
+      We use essential cookies for secure sign-in and to operate this site.
+      With your consent, we may also use optional cookies, such as analytics,
+      to improve services. See our
+      <a href="/privacy-policy.php" target="_blank" rel="noopener">Privacy policy</a>.
+    </p>
+
+    <div class="cookie-actions">
+      <button id="cookie-reject" type="button" class="btn btn-outline-light btn-sm">
+        Reject
+      </button>
+      <button id="cookie-accept" type="button" class="btn btn-light btn-sm">
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid footer-section text-light">
+    <div class="container">
+        <div class="row gx-lg-5 gx-xl-6">
+
+            <!-- Logo / Opening Hours -->
+            <div class="col-lg-3 text-center">
+                <a href="index" class="text-decoration-none">
+                    <h2 class="text-white mb-0">S.V.G</h2>
+                    <h2 class="text-white">CUSTOMS</h2>
+                </a>
+
+                <a href="https://customs.gov.vc/" target="_blank">
+                    <img src="graphics/customs_logo_opaque.png"
+                         class="img-fluid my-4"
+                         style="max-width:180px;"
+                         alt="SVG Customs">
+                </a>
+
+                <h4 class="footer-heading">Opening Hours</h4>
+
+                <p class="mb-1">Monday - Friday: 8:30am - 4:00pm</p>
+                <p>Saturday: 8:30am - 12:00pm</p>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-3">
+                <h4 class="footer-heading">Contact Us</h4>
+               <img src="graphics/svg_section_title.png" class="img-fluid" /> 
+                <div class="footer-contact d-flex mb-3">
+                    <i class="fa-solid fa-location-dot me-2 mt-1"></i>
+                    <div>
+                        Head Office (Customs House)<br>
+                        Upper Bay Street, Kingstown
+                    </div>
+                </div>
+
+                <div class="footer-contact d-flex mb-3">
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    <span>ced@customs.gov.vc</span>
+                </div>
+
+                <div class="footer-contact d-flex">
+                    <i class="fa-solid fa-phone me-2"></i>
+                    <span>784-457-2421 / 457-2711</span>
+                </div>
+            </div>
+
+            <!-- E-Services -->
+            <div class="col-lg-3">
+                <h4 class="footer-heading">E-Services</h4>
+                 <img src="graphics/svg_section_title.png" class="img-fluid" /> 
+                <a class="footer-link" href="https://customs.gov.vc/vcworld/ASYCUDAWorld44Live.jnlp">
+                    Live Server
+                </a>
+
+                <a class="footer-link"
+                   ="https://customs.gov.vc/AWuat/web/AWuatExternal.jnlp">
+                    UAT Server
+                </a>
+
+                <a class="footer-link" href="vehicle-calculator">
+                    Vehicle Duty Calculator
+                </a>
+
+                <a class="footer-link" href="general-calculator">
+                    General Duty Calculator
+                </a>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-3">
+                <h4 class="footer-heading">Quick Links</h4>
+                 <img src="graphics/svg_section_title.png" class="img-fluid" /> 
+                <a class="footer-link" href="returning-natl-application">
+                    Returning Nationals
+                </a>
+
+                <a class="footer-link" href="customs-legislations">
+                    Customs Legislations
+                </a>
+
+                <a class="footer-link" href="customs-duties-order-2022">
+                    HS Code 2022
+                </a>
+
+                <a class="footer-link" href="aia-customs">
+                    Customs AIA
+                </a>
+
+                <a class="footer-link" href="brokers-list">
+                    Customs Brokers Directory
+                </a>
+
+                <div class="footer-social mt-4">
+                    <a href="https://www.facebook.com/profile?id=61555646855334&mibextid=ZbWKwL"
+                       target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/@svgcustoms"
+                       target="_blank">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+    
+   <div class="container-fluid text-dark py-3" style="background:#E7E9EF;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+
+                <p class="mb-2 small">
+                    Copyright &copy; 2023 - 2026                    <strong>St. Vincent &amp; the Grenadines Customs &amp; Excise Department</strong>
+                </p>
+
+                <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 small">
+
+                    <a href="sitemap" class="text-decoration-none text-dark">
+                        <i class="fa-solid fa-sitemap me-1"></i>Sitemap
+                    </a>
+
+                    <span class="text-secondary">|</span>
+
+                     <a href="privacy-policy" class="text-decoration-none text-dark">
+                        <i class="fa-solid fa-shield-halved me-1"></i>Privacy Policy
+                    </a>
+
+                    <span class="text-secondary">|</span>
+
+                    <a href="#" class="text-decoration-none text-dark"
+                       onclick="openCookieSettings(); return false;">
+                        <i class="fa-solid fa-cookie-bite me-1"></i>Cookie Settings
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  </body>
+   
+    <script>
+	(function(){
+  const prefName = 'cc_pref';       // cookie name the server can read
+  const days     = 365;
+
+  function setCookie(name, value, days){
+    const d = new Date(); d.setTime(d.getTime() + (days*24*60*60*1000));
+    document.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax';
+  }
+  function getCookie(name){
+    return document.cookie.split('; ').reduce((acc,cur)=>{
+      const [k,v] = cur.split('='); return k===name ? decodeURIComponent(v||'') : acc;
+    }, '');
+  }
+
+  function initOptionalScripts(){
+    // Example: load analytics only when accepted
+    // if (!window.gaLoaded){
+    //   const s = document.createElement('script');
+    //   s.src = 'https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID';
+    //   s.async = true; document.head.appendChild(s);
+    //   window.dataLayer = window.dataLayer || [];
+    //   function gtag(){ dataLayer.push(arguments); }
+    //   window.gtag = gtag; gtag('js', new Date()); gtag('config','GA_MEASUREMENT_ID',{ anonymize_ip:true });
+    //   window.gaLoaded = true;
+    // }
+  }
+
+  const banner = document.getElementById('cookie-banner');
+  const btnAccept = document.getElementById('cookie-accept');
+  const btnReject = document.getElementById('cookie-reject');
+
+  // Show if not set yet
+  const current = getCookie(prefName);
+  if (!current) banner.hidden = false;
+  if (current === 'accepted') { initOptionalScripts(); }
+
+  btnAccept?.addEventListener('click', function(){
+    setCookie(prefName, 'accepted', days);
+    banner.hidden = true;
+    initOptionalScripts();
+  });
+  btnReject?.addEventListener('click', function(){
+    setCookie(prefName, 'rejected', days);
+    banner.hidden = true;
+    // Optional: clean any non-essential third-party cookies if already placed.
+  });
+
+  // Optional: expose a small helper so you can open settings later from a footer link
+  window.openCookieSettings = function(){
+    banner.hidden = false;
+  };
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+</html>
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- Bootstrap 5 bundle (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template JS libraries -->
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+
+
+    <!-- ================== Vehicle Calculator JS ================== -->
+    <script>
+      // ---- Clear form (called by the inline onclick on the Clear button) ----
+      function clearVehForm(e) {
+        if (e) e.preventDefault();
+        var form = document.getElementById('veh');
+        if (!form) return;
+
+        // Native reset first
+        form.reset();
+
+        // Belt-and-braces: explicitly reset selects to their placeholder
+        ['category', 'type', 'age', 'currency'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.selectedIndex = 0;
+        });
+
+        // Calc method back to Auto
+        var calcMethod = document.getElementById('calc-method');
+        if (calcMethod) calcMethod.value = 'Auto';
+
+        // Clear numeric inputs
+        ['good-value', 'qty', 'shipping', 'insurance'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+
+        // Reset the subtotal hint labels
+        var sub1 = document.getElementById('sub.1'); if (sub1) sub1.textContent = '0.00';
+        var cur1 = document.getElementById('cur.1'); if (cur1) cur1.textContent = '';
+
+        // Remove validation classes
+        form.classList.remove('was-validated');
+        form.querySelectorAll('.is-valid, .is-invalid, .error').forEach(function (el) {
+          el.classList.remove('is-valid', 'is-invalid', 'error');
+        });
+
+        // Trigger any custom hooks the page relies on
+        if (typeof window.onChange_CalcMethod === 'function') {
+          try { window.onChange_CalcMethod(); } catch (_) {}
+        }
+        if (typeof window.onChange_subTotal1InputFields === 'function') {
+          try { window.onChange_subTotal1InputFields(); } catch (_) {}
+        }
+
+        // Restore Auto-mode insurance lock if applicable
+        var insurance = document.getElementById('insurance');
+        if (insurance) {
+          if (calcMethod && calcMethod.value === 'Auto') {
+            insurance.readOnly = true;
+            insurance.value = '';
+          } else {
+            insurance.readOnly = false;
+          }
+        }
+      }
+      window.clearVehForm = clearVehForm;
+
+      // ---- Visual "Calculating..." state on submit ----
+      // NOTE: we deliberately do NOT set disabled = true on the submit button.
+      // Disabling it during the submit event removes its name/value from POST,
+      // which would prevent the calculator from running. The setTimeout(0) defers
+      // the visual change until after the form has actually started submitting.
+      document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('veh');
+        var submitBtn = document.getElementById('submit_cif');
+        if (form && submitBtn) {
+          form.addEventListener('submit', function () {
+            setTimeout(function () {
+              submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Calculating…';
+              submitBtn.style.opacity = '0.7';
+              submitBtn.style.pointerEvents = 'none';
+            }, 0);
+          });
+        }
+      });
+
+      // ---- Bootstrap 5 tooltips ----
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof bootstrap === 'undefined') return;
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+          new bootstrap.Tooltip(el, { container: 'body', html: true });
+        });
+      });
+
+      // ---- Vehicle surcharge popover (preserved from original) ----
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof bootstrap === 'undefined') return;
+        var el = document.getElementById('help-pop');
+        if (el) {
+          new bootstrap.Popover(el, { container: 'body', html: true });
+        }
+      });
+    </script>
+
+</body>
+</html>
