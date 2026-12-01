@@ -1,4 +1,4 @@
-// Live: Green Lane reads an ASYCUDA waybill printout (fictional test) as the manifest, and matches it to the invoice and air waybill.
+// Live: Green Lane reads an ASYCUDA waybill printout (fictional test) as the manifest, and matches it to the invoice and air waybill. (rerun)
 import fs from 'fs';
 const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
 const call = async (a, b) => (await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) })).json();
