@@ -2,7 +2,7 @@
 import fs from 'fs';
 const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
 const call = async (a, b) => { const r = await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) }); return r.json(); };
-const items = JSON.parse(fs.readFileSync('gltest/cls-items.json', 'utf8'));
+const items = JSON.parse(fs.readFileSync('gltest/cls-items.json', 'utf8')).slice(0, process.env.ONLY ? +process.env.ONLY : 999);
 const rows = [];
 const chunks = []; for (let i = 0; i < items.length; i += 6) chunks.push(items.slice(i, i + 6));
 await Promise.all(chunks.map(async (ch, ci) => {
