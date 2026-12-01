@@ -52,7 +52,7 @@ await page.route('**/.netlify/functions/greenlane?**', async (route) => {
   if (a === 'save') { SAVED = { ...body.entry, id: body.entry.id || 'test-' + Date.now(), at: new Date().toISOString() }; return json({ id: SAVED.id }); }
   if (a === 'list' && SAVED) return json({ entries: [{ id: SAVED.id, updated: SAVED.at, status: 'draft', importer: (SAVED.draft.invoice.buyer || {}).name, supplier: (SAVED.draft.invoice.seller || {}).name, invoice: SAVED.draft.invoice.number, total: SAVED.totalDue }] });
   if (a === 'get' && SAVED) return json(SAVED);
-  if (a === 'decide' || a === 'forget' || a === 'lane') return json({ ok: true });
+  if (a === 'decide' || a === 'forget' || a === 'lane' || a === 'procRemember') return json({ ok: true });
   return route.continue();
 });
 
@@ -60,7 +60,7 @@ await page.goto(PAGE, { waitUntil: 'networkidle' });
 step = 'login'; await page.fill('#pw', process.env.GL_PASS); await page.click('#go'); await page.waitForSelector('#nav:not(.hide)', { timeout: 20000 });
 
 const variants = [];
-for (const s of SCN) for (let r = 0; r < 6; r++) variants.push({ s, quote: r % 2 === 0, discount: r % 3 === 1, expired: chance(0.3), mfOff: chance(0.4), xml: s === '01-paint-air' && chance(0.5), order: 'shuffled' });
+for (const s of SCN) for (let r = 0; r < 6; r++) variants.push({ s, proc: r % 2 === 1, quote: r % 2 === 0, discount: r % 3 === 1, expired: chance(0.3), mfOff: chance(0.4), xml: s === '01-paint-air' && chance(0.5), order: 'shuffled' });
 let n = 0;
 for (const v of variants) {
   n++; step = `${v.s} #${n}`;
@@ -79,6 +79,18 @@ for (const v of variants) {
   for (const sel of ['[data-alt]', '[data-another]', '[data-ok]']) { const el = page.locator('#clsOut ' + sel).first(); if (await el.count()) { await el.click(); await page.waitForTimeout(1200); } }
   const ans = page.locator('#clsOut [data-ans]'); if (await ans.count()) { await ans.first().fill('Yes, retail packs'); const re = page.locator('#clsOut [data-re]').first(); if (await re.count()) { await re.click(); await page.waitForTimeout(1500); } }
   const chg = page.locator('#clsOut [data-chg]').first(); if (await chg.count()) { await chg.click(); await page.waitForTimeout(300); }
+  // procedure: answer the question, search, use a code, give the reference, sometimes go back to normal
+  step = `${v.s} #${n} procedure`;
+  if (await page.locator('#proc [data-pask="yes"]').count()) {
+    if (v.proc) {
+      await page.click('#proc [data-pask="yes"]'); await page.waitForTimeout(400);
+      await page.fill('#pq', pick(['fertiliser', 'returning national', 'hotel equipment', '75% duty', 'diplomatic'])); await page.waitForTimeout(2500);
+      const use = page.locator('#pres [data-pres]').first(); if (await use.count()) { await use.click(); await page.waitForTimeout(1500); } else errors.push(`[${step}] code search found nothing`);
+      if (await page.locator('#pref').count()) { await page.fill('#pref', 'TEST-REF-' + n); await page.dispatchEvent('#pref', 'change'); await page.waitForTimeout(1200); }
+      if (await page.locator('#ppct').count() && chance(0.5)) { await page.fill('#ppct', '50'); await page.dispatchEvent('#ppct', 'change'); await page.fill('#ptax', 'ICD VAT'); await page.dispatchEvent('#ptax', 'change'); await page.waitForTimeout(1200); }
+      if (chance(0.3)) { const back = page.locator('#proc [data-pnormal]'); if (await back.count()) { await back.click(); await page.waitForTimeout(1000); } }
+    } else { await page.click('#proc [data-pask="no"]'); await page.waitForTimeout(800); }
+  } else errors.push(`[${step}] procedure section missing`);
   // checks: fill every box, note everything, undo one, follow a link
   step = `${v.s} #${n} checks`;
   for (let round = 0; round < 3; round++) {
