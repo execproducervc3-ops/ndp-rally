@@ -5,7 +5,7 @@ const call = async (a, b) => (await fetch(`${BASE}?action=${a}`, { method: 'POST
 let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(c ? 'PASS' : 'FAIL', n, x); };
 const dir = 'gltest/01-paint-air/';
 const img = f => ({ name: f, mediaType: 'image/jpeg', data: fs.readFileSync(dir + f).toString('base64') });
-const reads = await Promise.all(['invoice-photo.jpg', 'awb-photo.jpg', 'asycuda-waybill-photo.jpg'].map(f => call('read', { images: [img(f)] })));
+const reads = await Promise.all(['invoice-photo.jpg', 'awb-photo.jpg', 'asycuda-waybill-photo.jpg'].map(f => call('read', { image: img(f) })));
 const m = reads[2].manifest || {};
 console.log('manifest read:', JSON.stringify(m));
 ok('ASYCUDA waybill goes to manifest, not transport', !!m.bol_reference && !(reads[2].transport && reads[2].transport.number));
