@@ -3,7 +3,7 @@
 // and saving are answered with canned data from the test shipments, so it costs no AI credit and writes nothing.
 // Every scenario is run with variations; any script error on the page, or any "Problem:" message, fails the test.
 import fs from 'fs'; import { chromium } from 'playwright';
-const URL = 'https://askvincy.com/greenlane/';
+const PAGE = 'https://askvincy.com/greenlane/';
 const C = JSON.parse(fs.readFileSync('gltest/page-codes.json', 'utf8'));
 const SCN = ['01-paint-air', '02-groceries-sea', '03-plants-permit', '04-mas-costumes-air'];
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; const pick = a => a[Math.floor(rnd() * a.length)]; const chance = p => rnd() < p;
@@ -54,7 +54,7 @@ await page.route('**/.netlify/functions/greenlane?**', async (route) => {
   return route.continue();
 });
 
-await page.goto(URL, { waitUntil: 'networkidle' });
+await page.goto(PAGE, { waitUntil: 'networkidle' });
 step = 'login'; await page.fill('#pw', process.env.GL_PASS); await page.click('#go'); await page.waitForSelector('#nav:not(.hide)', { timeout: 20000 });
 
 const variants = [];
