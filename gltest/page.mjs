@@ -39,7 +39,7 @@ const page = await ctx.newPage();
 page.on('pageerror', e => errors.push(`[${step}] page error: ${e.message}`));
 page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(`[${step}] console: ${m.text()}`); });
 page.on('dialog', d => d.accept());
-let READS = {}, CODES = [];
+let READS = {}, CODES = [], SAVED = null;
 await page.route('**/.netlify/functions/greenlane?**', async (route) => {
   const u = new URL(route.request().url()), a = u.searchParams.get('action'); let body = {}; try { body = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
   const json = (o) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
@@ -49,7 +49,9 @@ await page.route('**/.netlify/functions/greenlane?**', async (route) => {
     if (it.fresh || (it.exclude || []).length || (it.answers || []).length) return { stageA: { hs6: code.slice(0, 6), alt_hs6: null, reason: 'canned', facts_needed: [], candidates: [{ code }] } };
     return { final: { code, reason: 'canned suggestion', confidence: pick([0.95, 0.6, 0.3]), alternative: chance(0.6) ? pick(C.pool) : null, alt_reason: 'canned alternative', questions: chance(0.5) ? ['Is it for retail sale?', 'What is it made of?'] : [], source: 'suggested' } }; }) });
   if (a === 'classifyB') return json({ lines: (body.items || []).map(it => ({ code: pick(C.pool.filter(c => !(it.exclude || []).includes(c))), reason: 'canned B', confidence: 0.7, alternative: null, questions: [], source: 'suggested' })) });
-  if (a === 'save') return json({ id: 'test-' + Date.now() });
+  if (a === 'save') { SAVED = { ...body.entry, id: body.entry.id || 'test-' + Date.now(), at: new Date().toISOString() }; return json({ id: SAVED.id }); }
+  if (a === 'list' && SAVED) return json({ rows: [{ id: SAVED.id, at: SAVED.at, status: 'draft', importer: (SAVED.draft.invoice.buyer || {}).name, invoice: SAVED.draft.invoice.number, totalDue: SAVED.totalDue }] });
+  if (a === 'get' && SAVED) return json(SAVED);
   if (a === 'decide' || a === 'forget' || a === 'lane') return json({ ok: true });
   return route.continue();
 });
@@ -58,7 +60,7 @@ await page.goto(PAGE, { waitUntil: 'networkidle' });
 step = 'login'; await page.fill('#pw', process.env.GL_PASS); await page.click('#go'); await page.waitForSelector('#nav:not(.hide)', { timeout: 20000 });
 
 const variants = [];
-for (const s of SCN) for (let r = 0; r < 3; r++) variants.push({ s, quote: chance(0.5), discount: chance(0.3), expired: chance(0.3), mfOff: chance(0.4), xml: s === '01-paint-air' && chance(0.5), order: 'shuffled' });
+for (const s of SCN) for (let r = 0; r < 6; r++) variants.push({ s, quote: r % 2 === 0, discount: r % 3 === 1, expired: chance(0.3), mfOff: chance(0.4), xml: s === '01-paint-air' && chance(0.5), order: 'shuffled' });
 let n = 0;
 for (const v of variants) {
   n++; step = `${v.s} #${n}`;
@@ -99,7 +101,12 @@ for (const v of variants) {
   const shown = await page.evaluate(() => [...document.querySelectorAll('#readState,#clsState,#saveState,[id^=cm]')].map(e => e.textContent).filter(t => /Problem|error|undefined|NaN/i.test(t)));
   for (const t of shown) errors.push(`[${step}] page says: ${t.slice(0, 200)}`);
   // entries page and back, then a new entry
-  step = `${v.s} #${n} entries`; await page.click('#tList'); await page.waitForTimeout(2500); await page.click('#tNew'); await page.waitForTimeout(300);
+  step = `${v.s} #${n} entries`; await page.click('#tList'); await page.waitForTimeout(2500);
+  const open = page.locator('#rows [data-open]').first();
+  if (await open.count()) { step = `${v.s} #${n} open saved`; await open.click(); await page.waitForTimeout(1200); await page.click('#aOpen'); await page.waitForTimeout(2000);
+    if (!(await page.locator('#review:not(.hide)').count())) errors.push(`[${step}] saved entry did not reopen`);
+    const x = page.locator('#dlXml:not([disabled])'); if (await x.count()) { await Promise.all([page.waitForEvent('download', { timeout: 15000 }), x.click()]); } else errors.push(`[${step}] reopened entry has no XML`); }
+  else { await page.click('#tNew'); await page.waitForTimeout(300); }
   step = `${v.s} #${n} reset`; await page.click('#reset'); await page.waitForTimeout(500);
   console.log(`done ${v.s} ${JSON.stringify(v)} — errors so far ${errors.length}`);
 }
