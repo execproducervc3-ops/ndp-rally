@@ -13,6 +13,7 @@ for (const [f, buyer, goods, want, ref] of cases) {
   const r = await call('read', { image: img(f) });
   const a = (r.approvals || [])[0] || {};
   console.log(f, 'read:', JSON.stringify({ kind: a.kind, reference: a.reference, percent: a.percent, taxes: a.taxes, issued_by: a.issued_by, beneficiary: a.beneficiary }));
+  if (f === 'returning-national.jpg') ok(`${f}: percent recorded as the share relieved (75)`, Number(a.percent) === 75, a.percent);
   ok(`${f}: filed as an approval, not a permit`, !!a.reference && !(r.permits || []).length);
   ok(`${f}: reference ${ref}`, String(a.reference || '').replace(/\s/g, '') === ref.replace(/\s/g, ''), a.reference);
   const draft = { invoice: { buyer: { name: buyer }, lines: [{ description: goods, quantity: 1, unit_price: 1000, amount: 1000 }] }, approvals: r.approvals || [] };
@@ -21,7 +22,7 @@ for (const [f, buyer, goods, want, ref] of cases) {
   ok(`${f}: suggests ${want}`, (s.suggestions || [])[0] && s.suggestions[0].code === want);
   // the full entry with that code: relief applied, reference picked up
   const sg = s.suggestions && s.suggestions[0];
-  if (sg && sg.code) { const d = { ...draft, invoice: { ...draft.invoice, number: 'T', date: '2026-11-20', currency: 'USD', incoterm: 'CIF', seller: { name: 'S' }, charges: {} }, transport: {}, exchangeRate: 2.717, items: [{ code: '84181000000', source: 'broker', confidence: 1 }], procedure: { cpc: sg.cpc, add: sg.add, ref: sg.ref } };
+  if (sg && sg.code) { const d = { ...draft, invoice: { ...draft.invoice, number: 'T', date: '2026-11-20', currency: 'USD', incoterm: 'CIF', seller: { name: 'S' }, charges: {} }, transport: {}, exchangeRate: 2.717, items: [{ code: '84181010000', source: 'broker', confidence: 1 }], procedure: { cpc: sg.cpc, add: sg.add, ref: sg.ref } };
     const p = await call('prepare', { draft: d }); console.log('   relieved', p.assessment && p.assessment.totalRelieved, 'due', p.assessment && p.assessment.totalDue, '|', (p.checks || []).filter(c => c.level !== 'ok').map(c => c.level + ': ' + c.msg.slice(0, 80)).join(' || '));
     ok(`${f}: relief applied and no reference stop`, p.assessment && p.assessment.totalRelieved > 0 && !(p.checks || []).some(c => c.level === 'stop' && /reference/.test(c.msg))); }
 }
