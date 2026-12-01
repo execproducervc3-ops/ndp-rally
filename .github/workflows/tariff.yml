@@ -1,0 +1,20 @@
+name: fetch-svg-tariff
+on:
+  push:
+    branches: [tariff-fetch]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download SVG tariff and convert to text
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils
+          mkdir -p data
+          curl -sSfL -o data/tariff-classification.pdf https://customs.gov.vc/downloads/tariff-classification.pdf
+          pdftotext -layout data/tariff-classification.pdf data/tariff-classification.txt
+          ls -la data
+          git config user.name "tariff-bot"; git config user.email "tariff-bot@users.noreply.github.com"
+          git add data && git commit -m "SVG tariff (HS 2022 with rates) from customs.gov.vc [skip ci]" && git push
