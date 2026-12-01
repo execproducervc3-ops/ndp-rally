@@ -1,4 +1,4 @@
-// Classification scenarios on the live classifier: 60 everyday goods with clear-cut HS 2022 subheadings.
+// Classification scenarios on the live classifier: 60 everyday goods with clear-cut HS 2022 subheadings. (rerun)
 import fs from 'fs';
 const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
 const call = async (a, b) => { const r = await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) }); return r.json(); };
