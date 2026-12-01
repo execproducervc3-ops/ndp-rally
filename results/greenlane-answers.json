@@ -1,0 +1,62 @@
+{
+  "noAnswers": {
+    "A": {
+      "lines": [
+        {
+          "final": {
+            "code": "27030000000",
+            "confidence": 1,
+            "source": "broker",
+            "reason": "Broker confirmed this line for \"Potting mix, peat based, 40 qt bag\" on 2026-12-01.",
+            "alternative": null,
+            "questions": []
+          }
+        }
+      ],
+      "ms": 1420,
+      "status": 200
+    }
+  },
+  "withFertilizer": {
+    "A": {
+      "lines": [
+        {
+          "final": {
+            "code": "27030000000",
+            "confidence": 1,
+            "source": "broker",
+            "reason": "Broker confirmed this line for \"Potting mix, peat based, 40 qt bag\" on 2026-12-01.",
+            "alternative": null,
+            "questions": []
+          }
+        }
+      ],
+      "ms": 326,
+      "status": 200
+    }
+  },
+  "purePeat": {
+    "A": {
+      "lines": [
+        {
+          "final": {
+            "code": "27030000000",
+            "confidence": 1,
+            "source": "broker",
+            "reason": "Broker confirmed this line for \"Potting mix, peat based, 40 qt bag\" on 2026-12-01.",
+            "alternative": null,
+            "questions": []
+          }
+        }
+      ],
+      "ms": 318,
+      "status": 200
+    }
+  },
+  "fiveLines": {
+    "status": 500,
+    "ms": 24279,
+    "err": "This operation was aborted",
+    "hs6": []
+  }
+}
