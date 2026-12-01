@@ -13,28 +13,51 @@
           }
         }
       ],
-      "ms": 324,
+      "ms": 351,
       "status": 200
     }
   },
   "withFertilizer": {
-    "A": {
-      "error": "This operation was aborted",
-      "ms": 24183,
-      "status": 500
-    }
+    "hs6": "310100",
+    "msA": 23802,
+    "msB": 22859,
+    "code": "31010000000",
+    "reason": "A peat, perlite and bark growing medium with added NPK fertilizer is a mixed, fertilizer-bearing product of mainly vegetable origin. It fits heading 3101 (vegetable fertilizers, including mixed ones) under GRI 1 and GRI 3(b), with the peat giving the character of an organic growing medium; heading 2703 (peat) is the alternative if the fertilizer is treated as incidental. The mix is about 60% peat with perlite and bark, and it has slow-release NPK fertilizer added on purpose, with no soil. As a mixed, fertilizer-bearing product of mainly vegetable origin it fits heading 3101 (GRI 1, GRI 3(b)). Heading 2703 covers peat itself, not a compounded mix with added fertilizer.",
+    "confidence": 0.55,
+    "alternative": "27030000000",
+    "alt_reason": "An officer could treat the fertilizer as minor and classify on the peat, which gives the product its character as a growing medium, under 2703. The mix is not plain peat, though, so this is the weaker reading.",
+    "questions": [
+      "What is the declared N-P-K content (% by weight), and is the NPK fertilizer mineral/chemical or organic?",
+      "Is the bag labelled and sold as a fertilizer, or only as a potting or growing medium?"
+    ],
+    "answers": [
+      {
+        "q": "What is the peat percentage?",
+        "a": "About 60% peat, rest perlite and bark"
+      },
+      {
+        "q": "Is any fertilizer included?",
+        "a": "Yes, slow-release NPK fertilizer added"
+      },
+      {
+        "q": "Does it contain added soil?",
+        "a": "No"
+      }
+    ],
+    "source": "suggested"
   },
   "purePeat": {
     "hs6": "270300",
-    "msA": 6720,
-    "msB": 2801,
+    "msA": 7172,
+    "msB": 2491,
     "code": "27030000000",
-    "reason": "Under GRI 1 heading 2703 covers peat, and a mix that is 95% sphagnum peat with only a little lime (a pH adjuster) and no fertilizer or soil keeps the character of peat; a mix with significant other non-peat components would instead go to 3824.99 as a prepared product not elsewhere specified. Heading 2703 covers peat whether or not agglomerated. The mix is 95% sphagnum peat with only a little lime as a pH adjuster, with no fertilizer and no soil, so it keeps the essential character of peat under GRI 1 and does not go to the 3824.99 residual heading.",
-    "confidence": 0.8,
+    "reason": "Under GRI 1, heading 2703 covers peat, and a mix that is 95% sphagnum peat with only a little lime to adjust pH, no fertilizer and no soil, keeps the character of peat, so it is not a fertilizer of heading 3101/3105 or a prepared growing medium. Heading 2703 covers peat, whether or not agglomerated. A mix that is 95% sphagnum peat with only a little lime as a pH adjuster, no fertilizer and no soil, keeps the essential character of peat (GRI 1). It is not a fertilizer of 3101/3105, and it is not a prepared growing medium of 3824.99.",
+    "confidence": 0.82,
     "alternative": "38249900000",
-    "alt_reason": "An officer could treat it as a prepared growing medium of 3824.99 if the remaining ~5% includes other additives such as perlite or wetting agents, or if SVG practice puts bagged potting mixes there. That would raise duty from 0% to 5%.",
+    "alt_reason": "An officer could treat it as a prepared potting medium under 3824.99 if the lime were considered a significant added component, or if other additives such as perlite, vermiculite or wetting agents were present.",
     "questions": [
-      "Is the remaining ~5% only lime, or are there also perlite, vermiculite, sand or wetting agents? Does the label say 'potting mix' with any added nutrients?"
+      "Are there any other additives such as perlite, vermiculite, sand, bark or wetting agents in the mix?",
+      "Has the peat been chemically treated beyond screening and blending?"
     ],
     "answers": [
       {
@@ -52,10 +75,49 @@
     ],
     "source": "suggested"
   },
+  "another1": {
+    "hs6": "380499",
+    "msA": 13509,
+    "msB": 4060,
+    "code": "31010000000",
+    "reason": "Since the broker rejected the peat line (2703), this takes the next option: a bagged peat-based potting mix is a prepared growing medium, not pure peat. It falls to residual heading 3824 (GRI 1, 3824.99) unless it qualifies as a fertiliser of heading 31 under Chapter 31 notes. Only one candidate is offered, so it is selected. It is heading 3101 (animal or vegetable fertilisers), whose candidate description is 'vegetable products'. It fits only if the peat-based mix is sold or used as an organic fertiliser. If it is purely a growing medium, the correct heading is residual 3824.99, which is not among the candidates, and the candidate would be wrong.",
+    "confidence": 0.3,
+    "alternative": null,
+    "alt_reason": "No other candidate was supplied. If the mix is a plain growing medium with no fertiliser claim, it belongs under 3824.99, and a national line for that heading would need to be added to the candidate list. If N, P and K are declared, it belongs under 3105.20.",
+    "questions": [
+      "What is the composition: peat only, or blended with perlite, vermiculite, sand or bark, and in what proportions by volume or weight?",
+      "Is fertiliser added? If so, what is the NPK content, and is the nutrient source organic or mineral? A declared N, P and K moves it to 3105.20, and mainly organic nutrients point to 3101.",
+      "Is it labelled and used as a fertiliser or soil amendment, or purely as a growing medium?",
+      "Are lime, wetting agents or other additives included, and in what proportion?",
+      "Is the 40 qt bag retail packed?"
+    ],
+    "source": "suggested"
+  },
+  "another2": {
+    "hs6": "382499",
+    "msA": 22348,
+    "msB": 3924,
+    "code": "38249900000",
+    "reason": "With 2703 (peat) and 3101 (organic fertilizers) excluded, a manufactured peat-based growing medium of mixed constituents that is not a fertilizer under Chapter 31 falls to residual heading 3824 (chemical or allied industry products and preparations, not elsewhere specified) under GRI 1 and GRI 6, subheading 3824.99. A peat-based potting mix is a prepared growing medium of mixed constituents. It is not unmixed peat (2703) and not a fertilizer of Chapter 31, so it falls to residual heading 3824 (GRI 1, GRI 6), subheading 3824.99. Candidate 31052000000 covers NPK fertilizers and applies only if nutrients were added to the point that the product is a fertilizer. Nothing given indicates that.",
+    "confidence": 0.72,
+    "alternative": "31052000000",
+    "alt_reason": "If the mix has declared N, P and K nutrients added and is marketed as a fertilizer, an officer could treat it as a Chapter 31 compound fertilizer. Note 2 to Chapter 31 and the 10 kg package rule would then apply. A 40 qt bag is well over 10 kg, so it would not fall under the 10 kg or less package limit.",
+    "questions": [
+      "What is the composition by weight (peat versus perlite, vermiculite, sand, bark, lime or other additives)? Is it essentially unmixed peat?",
+      "Are fertilizer nutrients (N, P, K) added, and what are the declared percentages? Is the product marketed as a fertilizer or only as a potting or seed-starting medium?",
+      "What is the net weight per bag?"
+    ],
+    "source": "suggested"
+  },
   "fiveLines": {
-    "status": 500,
-    "ms": 24292,
-    "err": "This operation was aborted",
-    "hs6": []
+    "status": 200,
+    "ms": 21307,
+    "hs6": [
+      "670290",
+      "581092",
+      "711719",
+      "732620",
+      "580810"
+    ]
   }
 }
