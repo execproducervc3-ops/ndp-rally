@@ -3,7 +3,8 @@ const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content
 const call = async (a, b) => (await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) })).json();
 const desc = 'ZZ test item memory check ' + Date.now();
 const ok = (name, cond, extra = '') => console.log(cond ? 'PASS' : 'FAIL', name, extra);
-await call('decide', { description: desc, code: '27030000000', source: 'broker', answers: [{ q: 'Fertilizer added?', a: 'No' }] });
+console.log('decide', JSON.stringify(await call('decide', { description: desc, code: '27030000000', source: 'broker', answers: [{ q: 'Fertilizer added?', a: 'No' }] })));
+await new Promise(r => setTimeout(r, 70000)); // the store can take up to a minute to show a new write everywhere
 const A = (await call('classifyA', { items: [{ description: desc }] })).lines[0];
 ok('remembered line comes back', A && A.final && A.final.code === '27030000000');
 ok('with the facts it was confirmed on', A && A.final && (A.final.confirmedOn || [])[0]?.a === 'No', JSON.stringify(A && A.final && A.final.confirmedOn));
@@ -11,7 +12,7 @@ const F = (await call('classifyA', { items: [{ description: desc, fresh: true }]
 ok('Suggest again skips memory', F && F.stageA && !F.final, F && F.stageA && F.stageA.hs6);
 const L = await call('memList', {}); const row = (L.rows || []).find(r => r.description === desc);
 ok('listed on Entries page', !!row, `${(L.rows || []).length} remembered`);
-if (row) { await call('forget', { key: row.key }); const L2 = await call('memList', {}); ok('forgotten', !(L2.rows || []).some(r => r.description === desc)); }
+if (row) { await call('forget', { key: row.key }); await new Promise(r => setTimeout(r, 70000)); const L2 = await call('memList', {}); ok('forgotten', !(L2.rows || []).some(r => r.description === desc)); }
 const draft = { invoice: { number: 'T1', date: '2026-11-20', currency: 'USD', incoterm: 'CIF', seller: { name: 'S', country: 'US' }, buyer: { name: 'B' }, lines: [{ description: 'x', quantity: 1, unit_price: 10, amount: 10 }], charges: {} }, transport: {}, items: [{ code: '27030000000', source: 'broker', confidence: 1 }], exchangeRate: 2.717 };
 const P1 = await call('prepare', { draft: { ...draft, invoice: { ...draft.invoice, incoterm: 'FOB' } } });
 const ins = (P1.checks || []).find(c => c.id === 'insurance');
