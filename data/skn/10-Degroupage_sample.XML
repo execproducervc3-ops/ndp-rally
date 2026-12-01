@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Awbolds>
+	<Master_bol>
+		<Customs_office_code>BBBBP</Customs_office_code>
+		<Voyage_number>CELESTINE4</Voyage_number>
+		<Date_of_departure>2018-05-21</Date_of_departure>
+		<Port_voyage_id>2017100030</Port_voyage_id>
+		<Reference_number>BB123BB7HYT</Reference_number>
+	</Master_bol>
+	<Bol_segment>
+		<Bol_id>
+			<Bol_reference>NA1004</Bol_reference>
+			<Line_number>1</Line_number>
+			<Bol_nature>23</Bol_nature>
+			<Bol_type_code>710</Bol_type_code>
+			<FAS_Liner_Cargo>L</FAS_Liner_Cargo>
+		</Bol_id>
+		<Transport_information>
+			<Shipping_Agent>
+				<Shipping_Agent_code>20007687</Shipping_Agent_code>
+			</Shipping_Agent>
+		</Transport_information>
+		<Load_unload_place>
+			<Place_of_loading_code>USPEF</Place_of_loading_code>
+			<Place_of_unloading_code>BBBGI</Place_of_unloading_code>
+		</Load_unload_place>
+		<Traders_segment>
+			<Exporter>
+				<Exporter_name>QUIRCH FOODS</Exporter_name>
+				<Exporter_address>76 N W 82ND PLACEMIAMI FL 33166
+				</Exporter_address>
+			</Exporter>
+			<Notify>
+				<Notify_name>SAME</Notify_name>
+				<Notify_address>NO ADDRESS</Notify_address>
+			</Notify>
+			<Consignee>
+				<Consignee_name>JAS DO BRASIL TRANSPORTES INT L LTD
+				</Consignee_name>
+				<Consignee_address>CGC 36 181 89 1 87AV CONSTANTINO NERY 2789 SALA
+					3
+					3MANAUS BRASIL
+				</Consignee_address>
+			</Consignee>
+		</Traders_segment>
+		<Goods_segment>
+			<Number_of_packages>100</Number_of_packages>
+			<Package_type_code>CT</Package_type_code>
+			<Gross_mass>50</Gross_mass>
+			<Shipping_marks>.</Shipping_marks>
+			<Goods_description>GDSM</Goods_description>
+			<Seals_segment>
+				<Number_of_seals>12033</Number_of_seals>
+				<Marks_of_seals></Marks_of_seals>
+				<Sealing_party_code></Sealing_party_code>
+			</Seals_segment>
+			<Volume_in_cubic_meters>1.3</Volume_in_cubic_meters>
+			<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+			<Num_of_vehicles_for_this_bol>0</Num_of_vehicles_for_this_bol>
+		</Goods_segment>
+		<Value_segment>
+			<Freight_segment>
+				<PC_indicator>PP</PC_indicator>
+				<Freight_value>1029</Freight_value>
+				<Freight_currency>USD</Freight_currency>
+			</Freight_segment>
+			<Customs_segment>
+				<Customs_value>0</Customs_value>
+				<Customs_currency></Customs_currency>
+			</Customs_segment>
+			<Insurance_segment>
+				<Insurance_value>0</Insurance_value>
+				<Insurance_currency></Insurance_currency>
+			</Insurance_segment>
+			<Transport_segment>
+				<Transport_value>0</Transport_value>
+				<Transport_currency></Transport_currency>
+			</Transport_segment>
+		</Value_segment>
+	</Bol_segment>
+	<Bol_segment>
+		<Bol_id>
+			<Bol_reference>NA200</Bol_reference>
+			<Line_number>2</Line_number>
+			<Bol_nature>23</Bol_nature>
+			<Bol_type_code>710</Bol_type_code>
+			<FAS_Liner_Cargo>F</FAS_Liner_Cargo>
+		</Bol_id>
+		<Transport_information>
+			<Shipping_Agent>
+				<Shipping_Agent_code>20007687</Shipping_Agent_code>
+			</Shipping_Agent>
+		</Transport_information>
+		<Load_unload_place>
+			<Place_of_loading_code>USPEF</Place_of_loading_code>
+			<Place_of_unloading_code>BBBGI</Place_of_unloading_code>
+		</Load_unload_place>
+		<Traders_segment>
+			<Exporter>
+				<Exporter_name>AMERICAN CONTAINER LINES FOR</Exporter_name>
+				<Exporter_address>ACCOUNT OFUSG INTERIORS INTERNATIONAL INC125 N E
+					9TH STREETMIAMI FLA
+				</Exporter_address>
+			</Exporter>
+			<Notify>
+				<Notify_name>SAME AS CONSIGNEE</Notify_name>
+				<Notify_address>NO ADDRESS</Notify_address>
+			</Notify>
+			<Consignee>
+				<Consignee_name>KMS INTERNATIONAL</Consignee_name>
+				<Consignee_address>JOKELAAN 1 PARAMARIBO SURINAME
+				</Consignee_address>
+			</Consignee>
+		</Traders_segment>
+		<Goods_segment>
+			<Number_of_packages>100</Number_of_packages>
+			<Package_type_code>1A</Package_type_code>
+			<Gross_mass>50</Gross_mass>
+			<Shipping_marks>.</Shipping_marks>
+			<Goods_description>BUILDING MATERIAL</Goods_description>
+			<Seals_segment>
+				<Number_of_seals>1</Number_of_seals>
+				<Marks_of_seals></Marks_of_seals>
+				<Sealing_party_code></Sealing_party_code>
+			</Seals_segment>
+			<Volume_in_cubic_meters>1</Volume_in_cubic_meters>
+			<Num_of_ctn_for_this_bol>0</Num_of_ctn_for_this_bol>
+			<Num_of_vehicles_for_this_bol>0</Num_of_vehicles_for_this_bol>
+		</Goods_segment>
+		<Value_segment>
+			<Freight_segment>
+				<PC_indicator>PP</PC_indicator>
+				<Freight_value>1429</Freight_value>
+				<Freight_currency>USD</Freight_currency>
+			</Freight_segment>
+			<Customs_segment>
+				<Customs_value>0</Customs_value>
+				<Customs_currency></Customs_currency>
+			</Customs_segment>
+			<Insurance_segment>
+				<Insurance_value>0</Insurance_value>
+				<Insurance_currency></Insurance_currency>
+			</Insurance_segment>
+			<Transport_segment>
+				<Transport_value>0</Transport_value>
+				<Transport_currency></Transport_currency>
+			</Transport_segment>
+		</Value_segment>
+	</Bol_segment>
+	<Bol_segment>
+		<Bol_id>
+			<Bol_reference>NA300</Bol_reference>
+			<Line_number>3</Line_number>
+			<Bol_nature>23</Bol_nature>
+			<Bol_type_code>710</Bol_type_code>
+			<FAS_Liner_Cargo>F</FAS_Liner_Cargo>
+		</Bol_id>
+		<Transport_information>
+			<Shipping_Agent>
+				<Shipping_Agent_code>20007687</Shipping_Agent_code>
+			</Shipping_Agent>
+		</Transport_information>
+		<Load_unload_place>
+			<Place_of_loading_code>USPEF</Place_of_loading_code>
+			<Place_of_unloading_code>BBBGI</Place_of_unloading_code>
+		</Load_unload_place>
+		<Traders_segment>
+			<Exporter>
+				<Exporter_name>QUIRCH FOODS</Exporter_name>
+				<Exporter_address>76 N W 82ND PLACEMIAMI FL 33166
+				</Exporter_address>
+			</Exporter>
+			<Notify>
+				<Notify_name>SAME AS CONSIGNEE</Notify_name>
+				<Notify_address>NO ADDRESS</Notify_address>
+			</Notify>
+			<Consignee>
+				<Consignee_name>TRINIDAD SEAFOODS</Consignee_name>
+				<Consignee_address>BLDG 23A FERNANDEZ INDUSTRIALCENTRELAVENTILLE
+					TRINIDAT W I
+				</Consignee_address>
+			</Consignee>
+		</Traders_segment>
+		<ctn_segment>
+			<Ctn_reference>TRLU1036230</Ctn_reference>
+			<Number_of_packages>100</Number_of_packages>
+			<Type_of_container>22R0</Type_of_container>
+			<Empty_Full>FCL</Empty_Full>
+			<Disposition>P. UNSTUFF</Disposition>
+			<Marks1>1260525</Marks1>
+			<Marks2>D-277937</Marks2>
+			<Marks3></Marks3>
+			<Temp_min>0</Temp_min>
+			<Temp_max>-12.78e-2</Temp_max>
+			<Humidity>-12.78e-2</Humidity>
+			<Dangerous_goods_code>string</Dangerous_goods_code>
+			<Ctn_goods_description>Goods</Ctn_goods_description>
+			<Ctn_hs_code>string</Ctn_hs_code>
+			<Ctn_volume>1.3</Ctn_volume>
+			<Ctn_line_number>58789</Ctn_line_number>
+
+		</ctn_segment>
+		<Goods_segment>
+			<Number_of_packages>100</Number_of_packages>
+			<Package_type_code>CT</Package_type_code>
+			<Gross_mass>50</Gross_mass>
+			<Shipping_marks>.</Shipping_marks>
+			<Goods_description>GDSM</Goods_description>
+			<Seals_segment>
+				<Number_of_seals>12033</Number_of_seals>
+				<Marks_of_seals></Marks_of_seals>
+				<Sealing_party_code></Sealing_party_code>
+			</Seals_segment>
+			<Volume_in_cubic_meters>1.3</Volume_in_cubic_meters>
+			<Num_of_ctn_for_this_bol>1</Num_of_ctn_for_this_bol>
+			<Num_of_vehicles_for_this_bol>0</Num_of_vehicles_for_this_bol>
+		</Goods_segment>
+
+		<Value_segment>
+			<Freight_segment>
+				<PC_indicator>CC</PC_indicator>
+				<Freight_value>1229</Freight_value>
+				<Freight_currency>USD</Freight_currency>
+			</Freight_segment>
+			<Customs_segment>
+				<Customs_value>0</Customs_value>
+				<Customs_currency></Customs_currency>
+			</Customs_segment>
+			<Insurance_segment>
+				<Insurance_value>0</Insurance_value>
+				<Insurance_currency></Insurance_currency>
+			</Insurance_segment>
+			<Transport_segment>
+				<Transport_value>0</Transport_value>
+				<Transport_currency></Transport_currency>
+			</Transport_segment>
+		</Value_segment>
+	</Bol_segment>
+</Awbolds>
