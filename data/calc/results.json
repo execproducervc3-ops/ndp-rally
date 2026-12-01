@@ -1,8 +1,35 @@
 {
   "code": "32091010000",
   "out": {
-    "auto, freight 127.23": [],
-    "manual 8.90": [],
-    "auto, no freight": []
+    "auto, freight 127.23": [
+      "Total Cost of Item $85,378.65",
+      "Total Customs Duties EC $24,550.31",
+      "CIF) $60,828.33",
+      "VAT $12,773.95",
+      "VAT Base $73,602.28",
+      "Total Customs Duties $24,550.31",
+      "Total Cost of Item $85,378.65",
+      "Insurance $7.82"
+    ],
+    "manual 8.90": [
+      "Total Cost of Item $85,382.77",
+      "Total Customs Duties EC $24,551.50",
+      "CIF) $60,831.27",
+      "VAT $12,774.57",
+      "VAT Base $73,605.83",
+      "Total Customs Duties $24,551.50",
+      "Total Cost of Item $85,382.77",
+      "Insurance $8.90"
+    ],
+    "auto, no freight": [
+      "Total Cost of Item $84,888.56",
+      "Total Customs Duties EC $24,409.39",
+      "CIF) $60,479.17",
+      "VAT $12,700.63",
+      "VAT Base $73,179.80",
+      "Total Customs Duties $24,409.39",
+      "Total Cost of Item $84,888.56",
+      "Insurance $6.54"
+    ]
   }
 }
