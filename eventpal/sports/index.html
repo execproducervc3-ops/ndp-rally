@@ -94,7 +94,7 @@ addEventListener('resize',fit);fit();try{new ResizeObserver(fit).observe(documen
 // ---------- voice ----------
 const NA=(()=>{try{if(/[?&]autoplay/.test(location.search)&&parent!==window&&parent.EP_AUDIO)return parent.EP_AUDIO}catch(_){}return new Audio()})();NA.preload='auto';let narrEnd=null;
 function narrStop(){try{NA.pause()}catch(_){}if(narrEnd){narrEnd();narrEnd=null}$('avad').classList.remove('talk')}
-function narr(n){narrStop();return new Promise(res=>{narrEnd=res;const u=new URL('audio/step'+n+'.mp3?a=6',location.href).href;if(!(NA.src===u&&!NA.paused&&NA.currentTime<3))NA.src=u;NA.muted=false;
+function narr(n){narrStop();return new Promise(res=>{narrEnd=res;const u=new URL('audio/step'+n+'.mp3?a=7',location.href).href;if(!(NA.src===u&&!NA.paused&&NA.currentTime<3))NA.src=u;NA.muted=false;
  const done=()=>{narrEnd=null;$('avad').classList.remove('talk');res()};NA.onended=done;NA.onerror=done;$('avad').classList.add('talk');
  const p=NA.play();if(p&&p.catch)p.catch(()=>{done();soundBlocked()})})}
 function soundBlocked(){tok++;playing=false;narrStop();ppState(false);$('start').hidden=false}

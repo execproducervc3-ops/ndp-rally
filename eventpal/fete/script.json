@@ -5,12 +5,12 @@
   {
    "id": "brief",
    "title": "The brief",
-   "text": "It starts with the brief. Fill it in, or send the PDF to me on Telegram, and I'll set up a draft of your fete for you to check."
+   "text": "It starts with the brief. Fill it in, or send the PDF to me, and I'll set up a draft of your fete for you to check."
   },
   {
    "id": "knows",
    "title": "AVA knows you",
-   "text": "Your Telegram's linked to your account, so I know who you are. I only show you your own fetes, and I check with you before anything goes public."
+   "text": "Your phone's linked to your account, so I know who you are. I only show you your own fetes, and I check with you before anything goes public."
   },
   {
    "id": "secure",
@@ -130,7 +130,7 @@
   {
    "id": "watch",
    "title": "AVA watching",
-   "text": "I watch every part of it. If a gate goes offline or a bar runs dry, I look into it, and message you on Telegram. Need something done? Just tell me, or have me contact admin."
+   "text": "I watch every part of it. If a gate goes offline or a bar runs dry, I look into it, and message you. Need something done? Just tell me, or have me contact admin."
   },
   {
    "id": "cash",
