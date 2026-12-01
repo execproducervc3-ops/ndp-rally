@@ -1,0 +1,184 @@
+{
+  "at": "2026-12-01T19:12:18.922Z",
+  "out": [
+    {
+      "run": 0,
+      "d": "Dyed rooster saddle feathers, 8-10 in, ember orange, 100 pcs/bundle",
+      "code": "67010090000",
+      "conf": 0.8,
+      "alt": "67010020000",
+      "q": [
+        "Are the feathers loose in bundles, or are they strung, mounted or assembled into trimmings, boas or other articles?",
+        "Are the feathers really dyed (as described), or only natural or cleaned?"
+      ],
+      "reason": "GRI 1: heading 6701 covers feathers and parts of feathers that have been worked beyond cleaning, disinfecting or preservation, and dyeing is such working, so dyed rooster saddle feathers fall here rather than in heading 0505, which is limited to feathers not further worked than cleaned, disinfected "
+    },
+    {
+      "run": 0,
+      "d": "Sequin stretch fabric, gold, 1 yd",
+      "code": "58109200000",
+      "conf": 0.55,
+      "alt": "60063200000",
+      "q": [
+        "How are the sequins attached: sewn or embroidered onto the base, or glued or laminated?",
+        "What is the base fabric: knitted or woven, and what is the fibre content by weight (polyester, nylon, elastane)?"
+      ],
+      "reason": "Sequin fabric sold by the yard is normally a base fabric with sequins sewn or strung on, which is embroidery in the piece of man-made fibres (heading 5810, GRI 1). This is a classification judgment, and heading 5810 takes precedence over the knitted-fabric headings in Chapter 60 (Chapter 60 Note 1)."
+    },
+    {
+      "run": 0,
+      "d": "Rhinestone trim, acrylic stones, 1 yd",
+      "code": "58089000000",
+      "conf": 0.55,
+      "alt": "39269090900",
+      "q": [
+        "What is the backing or carrier: textile tape or mesh (and which fibre), hot-fix adhesive film, or none (stones joined only by plastic or metal links)?",
+        "Are the stones glued or sewn to a textile base, set in metal cups on chain, or moulded in plastic?"
+      ],
+      "reason": "Rhinestone trim sold by the yard is most likely an ornamental trimming in the piece (heading 5808) when the acrylic stones are mounted on a textile tape or mesh backing, and with no braiding or embroidery it falls in the residual subheading 5808.90 under GRI 1 and GRI 3(b), because the textile carri"
+    },
+    {
+      "run": 0,
+      "d": "Headpiece wire frame, unadorned",
+      "code": "65070000000",
+      "conf": 0.72,
+      "alt": "73269090900",
+      "q": [
+        "Is it designed and sold as a foundation for making hats, fascinators or headpieces (millinery trade), or as a general wire article?",
+        "What is the wire made of: iron or steel, aluminium, copper or other?"
+      ],
+      "reason": "Under GRI 1 an unadorned wire frame that serves as the foundation or shape for a hat or headpiece is a 'hat frame' or 'foundation for headgear', named in heading 6507 (a single-subheading heading). Heading 7326 (articles of iron or steel wire) is the alternative if the frame is a general wire articl"
+    },
+    {
+      "run": 0,
+      "d": "Braided elastic, 1 in, 50 yd roll",
+      "code": "58081000000",
+      "conf": 0.55,
+      "alt": "58062000000",
+      "q": [
+        "Is the band truly braided (diagonally interlaced yarns) or woven on a narrow loom with selvedges? Woven would move it to 5806.20 and knitted to 6002.40.",
+        "What is the fibre content by weight? Is the elastomeric yarn or rubber thread 5% or more?"
+      ],
+      "reason": "Under GRI 1, a braided elastic band sold by the roll is a braid in the piece, which falls in heading 5808 (subheading 5808.10). Elastic narrow woven fabric with 5% or more elastomeric yarn or rubber thread (5806.20) is the main alternative if the product turns out to be woven rather than braided. Th"
+    },
+    {
+      "run": 1,
+      "d": "Dyed rooster saddle feathers, 8-10 in, ember orange, 100 pcs/bundle",
+      "code": "67010090000",
+      "conf": 0.72,
+      "alt": "67010020000",
+      "q": [
+        "Are the feathers loose and sold for fly tying or craft use, or are they mounted or made up into articles such as boas, trimmings, lures or flies?"
+      ],
+      "reason": "GRI 1: heading 67.01 covers feathers and parts of feathers that are worked beyond cleaning or preservation (dyed, bleached, curled), so dyed rooster saddle feathers fall here rather than in 05.05, which is limited to feathers not further worked than cleaned, disinfected or preserved. Dyed rooster sa"
+    },
+    {
+      "run": 1,
+      "d": "Sequin stretch fabric, gold, 1 yd",
+      "code": "58109200000",
+      "conf": 0.55,
+      "alt": "60063200000",
+      "q": [
+        "Are the sequins sewn or embroidered onto the ground, or glued or laminated on?",
+        "What is the ground fibre content (polyester/nylon/elastane, cotton or other)?"
+      ],
+      "reason": "Under GRI 1, sequin fabric made by sewing or embroidering sequins onto a stretch (man-made fibre) ground is embroidery in the piece of heading 5810, and the polyester/elastane ground puts it in 5810.92 (other embroidery of man-made fibres); if the sequins are only a minor decoration on an otherwise "
+    },
+    {
+      "run": 1,
+      "d": "Rhinestone trim, acrylic stones, 1 yd",
+      "code": "58089000000",
+      "conf": 0.55,
+      "alt": "39269090900",
+      "q": [
+        "What is the carrier or base: textile tape or mesh, plastic strip, or metal cup chain?",
+        "Are the stones sewn or glued onto a textile base, or only set in a plastic or metal strip?"
+      ],
+      "reason": "Rhinestone trim sold by the yard is most likely an ornamental trimming in the piece (heading 5808), where acrylic stones are attached to a textile tape or mesh base (GRI 1, with Section XI textile classification by essential character under GRI 3(b)); if the stones are loose or on a plastic or metal"
+    },
+    {
+      "run": 1,
+      "d": "Headpiece wire frame, unadorned",
+      "code": "65070000000",
+      "conf": 0.7,
+      "alt": "73262000000",
+      "q": [
+        "Is it designed and sold as a foundation for a hat, fascinator or headdress (millinery trade), or as a general craft wire article?",
+        "What is the wire made of (iron or steel, copper, aluminium or another metal), and is it coated or covered?"
+      ],
+      "reason": "If the wire frame is a foundation or frame for a hat, fascinator or headdress, heading 6507 ('hat frames', foundations for headgear) fits under GRI 1. If it is a general wire article not specific to millinery, it falls to 7326 (articles of iron or steel wire). A 'headpiece wire frame, unadorned' is "
+    },
+    {
+      "run": 1,
+      "d": "Braided elastic, 1 in, 50 yd roll",
+      "code": "58081000000",
+      "conf": 0.6,
+      "alt": "58062000000",
+      "q": [
+        "Is the elastic braided (plaited), woven on a narrow loom, or knitted?",
+        "What is the fibre content by weight, and does it contain 5% or more elastomeric yarn or rubber thread?"
+      ],
+      "reason": "A braided (plaited) elastic band sold in lengths is a braid in the piece, so heading 5808 applies by GRI 1; if the construction is actually woven rather than braided, it moves to 5806.20 as narrow woven fabric with 5% or more elastomeric yarn or rubber thread. Braided elastic sold in the piece is a "
+    },
+    {
+      "run": 2,
+      "d": "Dyed rooster saddle feathers, 8-10 in, ember orange, 100 pcs/bundle",
+      "code": "67010090000",
+      "conf": 0.72,
+      "alt": "67010020000",
+      "q": [
+        "Are the feathers only dyed and loose, with nothing made up into boas, trims, fly-tying kits or ornaments?",
+        "What is the end use (fly tying, millinery, craft or decoration)?"
+      ],
+      "reason": "GRI 1: heading 67.01 covers feathers and parts of feathers; dyeing goes beyond the 'cleaned, disinfected or treated for preservation' limit of heading 05.05, so the feathers are classified in 6701, which has a single subheading (6701.00). Dyed loose rooster feathers fall in heading 67.01 (GRI 1). Dy"
+    },
+    {
+      "run": 2,
+      "d": "Sequin stretch fabric, gold, 1 yd",
+      "code": "58109200000",
+      "conf": 0.6,
+      "alt": "60063200000",
+      "q": [
+        "Are the sequins sewn or embroidered onto the ground, or glued/laminated/printed foil?",
+        "What is the fibre content of the base fabric (polyester/nylon with elastane, cotton, or other)?"
+      ],
+      "reason": "Sequin fabric with sequins sewn or strung onto a stretch ground is embroidery in the piece under heading 5810 (GRI 1). I assumed a man-made fibre ground such as polyester/elastane, which gives 5810.92. If the sequins are not embroidered, it would be a plain knitted fabric in heading 6006. Sequins se"
+    },
+    {
+      "run": 2,
+      "d": "Rhinestone trim, acrylic stones, 1 yd",
+      "code": "58089000000",
+      "conf": 0.6,
+      "alt": "39269090900",
+      "q": [
+        "Is the backing a woven textile tape or mesh, or a plastic strip with no textile?",
+        "Is the backing knitted or crocheted? If so it is excluded from 5808 and goes to Chapter 60."
+      ],
+      "reason": "Rhinestone trim sold by the yard is an ornamental trimming in the piece, and 5808 covers these (GRI 1). It is classed there when a textile tape or mesh backing gives the trim its essential character (GRI 3(b)), with the acrylic stones as the decoration. 5808.90 is chosen over 5808.10 because the tri"
+    },
+    {
+      "run": 2,
+      "d": "Headpiece wire frame, unadorned",
+      "code": "65070000000",
+      "conf": 0.6,
+      "alt": "73262000000",
+      "q": [
+        "What is the wire made of (iron/steel, brass or copper, aluminium, plastic-coated)?",
+        "Is it sold as a base for hats or fascinators (milliners), or as a hair accessory or costume item?"
+      ],
+      "reason": "An unadorned wire headpiece frame is most likely a hat foundation or frame for millinery, which falls under heading 6507 (headbands, linings, covers, hat foundations, hat frames, peaks and chinstraps) under GRI 1; if it is not a hat frame, a plain article of iron or steel wire (7326.20) is the fallb"
+    },
+    {
+      "run": 2,
+      "d": "Braided elastic, 1 in, 50 yd roll",
+      "code": "58081000000",
+      "conf": 0.6,
+      "alt": "58062000000",
+      "q": [
+        "Is the band braided on a braiding machine, woven on a narrow loom, or knitted/crocheted (warp-knit)?",
+        "What is the fibre content by weight, and what share is elastomeric yarn or rubber thread (5% or more)?"
+      ],
+      "reason": "GRI 1: a braided elastic band sold by the roll is a braid in the piece, so it falls in heading 5808 and subheading 5808.90 (other than tassels and pompons). If the band is actually woven on a loom with 5% or more elastomeric yarn or rubber thread, it moves to 5806.20. Heading 5808: a braided elastic"
+    }
+  ]
+}
