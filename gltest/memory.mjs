@@ -2,7 +2,8 @@
 const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
 const call = async (a, b) => (await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) })).json();
 const desc = 'ZZ test item memory check ' + Date.now();
-const ok = (name, cond, extra = '') => console.log(cond ? 'PASS' : 'FAIL', name, extra);
+let fails = 0; const ok = (name, cond, extra = "") => { if (!cond) fails++; console.log(cond ? "PASS" : "FAIL", name, extra); };
+process.on("beforeExit", () => { if (fails) process.exitCode = 1; });
 console.log('decide', JSON.stringify(await call('decide', { description: desc, code: '27030000000', source: 'broker', answers: [{ q: 'Fertilizer added?', a: 'No' }] })));
 await new Promise(r => setTimeout(r, 70000)); // the store can take up to a minute to show a new write everywhere
 const A = (await call('classifyA', { items: [{ description: desc }] })).lines[0];
