@@ -1,0 +1,21 @@
+name: greenlane-benchmark
+on:
+  push:
+    branches: [tariff-fetch]
+    paths: ['bench/**', '.github/workflows/bench.yml']
+permissions:
+  contents: write
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sleep 60 && node bench/bench.mjs
+        env:
+          GL_PASS: gl-test-46JQm-iVWjGe4hZHu7O_MrvjBkpaFzL7
+      - run: |
+          git config user.name "gl-test"; git config user.email "gl-test@users.noreply.github.com"
+          git add results data && git commit -m "Green Lane benchmark results and SVG manifest schemas [skip ci]" && git pull --rebase && git push

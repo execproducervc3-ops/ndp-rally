@@ -1,4 +1,4 @@
-// Green Lane live test: send each test shipment's photos to askvincy.com, classify, prepare, score against the answer key.
+// Green Lane live test (rerun after JSON retry fix): send each test shipment's photos to askvincy.com, classify, prepare, score against the answer key.
 import fs from 'fs'; import path from 'path';
 const BASE = 'https://askvincy.com/.netlify/functions', PASS = process.env.GL_PASS;
 const H = { 'Content-Type': 'application/json', 'x-gl-pass': PASS };
