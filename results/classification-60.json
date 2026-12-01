@@ -1,33 +1,195 @@
 {
-  "at": "2026-12-01T05:24:35.937Z",
+  "at": "2026-12-01T05:28:45.829Z",
   "summary": {
     "items": 60,
-    "answered": 53,
-    "chapter": 52,
-    "heading": 51,
-    "subheading": 49,
-    "sixWithAlternative": 50,
-    "highConfidence": 29,
-    "highConfidenceRight": 29
+    "answered": 60,
+    "chapter": 59,
+    "heading": 59,
+    "subheading": 58,
+    "sixWithAlternative": 59,
+    "highConfidence": 36,
+    "highConfidenceRight": 36
   },
   "rows": [
+    {
+      "d": "Cola soft drink, sweetened, 355 ml cans",
+      "truth": "220210",
+      "hs6A": "220210",
+      "altA": "220299",
+      "code": "22021010300",
+      "conf": 0.8,
+      "alt": "22021010400"
+    },
+    {
+      "d": "Lager beer made from malt, 330 ml bottles",
+      "truth": "220300",
+      "hs6A": "220300",
+      "altA": "",
+      "code": "22030010200",
+      "conf": 0.82,
+      "alt": "22030090200"
+    },
+    {
+      "d": "Dark rum, 40% vol, 750 ml",
+      "truth": "220840",
+      "hs6A": "220840",
+      "altA": "",
+      "code": "22084010000",
+      "conf": 0.88,
+      "alt": "22084090000"
+    },
+    {
+      "d": "Cigarettes containing tobacco, cartons of 200",
+      "truth": "240220",
+      "hs6A": "240220",
+      "altA": "",
+      "code": "24022000000",
+      "conf": 0.95,
+      "alt": null
+    },
+    {
+      "d": "Grey Portland cement, 42.5 kg bags",
+      "truth": "252329",
+      "hs6A": "252329",
+      "altA": "252390",
+      "code": "25232910000",
+      "conf": 0.7,
+      "alt": "25232990000"
+    },
+    {
+      "d": "Motor engine oil 5W-30, 1 qt bottles",
+      "truth": "271019",
+      "hs6A": "271019",
+      "altA": "340319",
+      "code": "27101983000",
+      "conf": 0.6,
+      "alt": "34031900000"
+    },
+    {
+      "d": "Frozen chicken leg quarters, 10 kg case",
+      "truth": "020714",
+      "hs6A": "020714",
+      "altA": "020713",
+      "code": "02071490000",
+      "conf": 0.85,
+      "alt": "02071410000"
+    },
+    {
+      "d": "Canned tuna chunks in vegetable oil, 170 g",
+      "truth": "160414",
+      "hs6A": "160414",
+      "altA": "",
+      "code": "16041410000",
+      "conf": 0.8,
+      "alt": "16041420000"
+    },
+    {
+      "d": "Long grain white rice, milled, 5 kg bag",
+      "truth": "100630",
+      "hs6A": "100630",
+      "altA": "100640",
+      "code": "10063041000",
+      "conf": 0.7,
+      "alt": "10063042000"
+    },
+    {
+      "d": "All purpose wheat flour, 2 kg",
+      "truth": "110100",
+      "hs6A": "110100",
+      "altA": "",
+      "code": "11010090100",
+      "conf": 0.8,
+      "alt": "11010090200"
+    },
+    {
+      "d": "White granulated cane sugar, 1 kg",
+      "truth": "170199",
+      "hs6A": "170199",
+      "altA": "170114",
+      "code": "17019990000",
+      "conf": 0.8,
+      "alt": "17019910000"
+    },
+    {
+      "d": "Bottled drinking water, still, unsweetened, 500 ml",
+      "truth": "220110",
+      "hs6A": "220190",
+      "altA": "220110",
+      "code": "22019010300",
+      "conf": 0.5,
+      "alt": "22019090300"
+    },
+    {
+      "d": "Hair shampoo, 400 ml bottle",
+      "truth": "330510",
+      "hs6A": "330510",
+      "altA": "330590",
+      "code": "33051000000",
+      "conf": 0.93,
+      "alt": "33059000000"
+    },
+    {
+      "d": "Toothpaste, fluoride, 100 ml tube",
+      "truth": "330610",
+      "hs6A": "330610",
+      "altA": "300490",
+      "code": "33061010000",
+      "conf": 0.9,
+      "alt": "33061090000"
+    },
+    {
+      "d": "Toilet soap bars, 90 g",
+      "truth": "340111",
+      "hs6A": "340111",
+      "altA": "340119",
+      "code": "34011120000",
+      "conf": 0.8,
+      "alt": "34011110000"
+    },
+    {
+      "d": "Laundry detergent powder, retail 2 kg box",
+      "truth": "340250",
+      "hs6A": "340220",
+      "altA": "340250",
+      "code": "34025030000",
+      "conf": 0.8,
+      "alt": "34029020000"
+    },
+    {
+      "d": "Polyethylene garbage bags, black, 30 gal",
+      "truth": "392321",
+      "hs6A": "392321",
+      "altA": "392690",
+      "code": "39232100000",
+      "conf": 0.8,
+      "alt": "39249090000"
+    },
+    {
+      "d": "New radial car tyres 205/55R16, passenger car",
+      "truth": "401110",
+      "hs6A": "401110",
+      "altA": "",
+      "code": "40111000000",
+      "conf": 0.96,
+      "alt": null
+    },
     {
       "d": "Toilet paper, 2-ply, rolls",
       "truth": "481810",
       "hs6A": "481890",
       "altA": "481820",
-      "code": "48189000000",
-      "conf": 0.45,
-      "alt": "48182000200"
+      "code": "48181000000",
+      "conf": 0.9,
+      "alt": "48030020000"
     },
     {
       "d": "A4 copy paper, uncoated, 80 g/m2, reams of 500 sheets",
       "truth": "480256",
-      "hs6A": null,
-      "altA": null,
-      "code": null,
-      "conf": null,
-      "alt": null
+      "hs6A": "480256",
+      "altA": "480257",
+      "code": "48025610000",
+      "conf": 0.7,
+      "alt": "48025690000"
     },
     {
       "d": "Men's T-shirts, 100% cotton, knitted",
@@ -35,16 +197,16 @@
       "hs6A": "610910",
       "altA": "610990",
       "code": "61091010000",
-      "conf": 0.95,
-      "alt": null
+      "conf": 0.88,
+      "alt": "61091020000"
     },
     {
       "d": "Women's jeans, cotton denim, woven",
       "truth": "620462",
       "hs6A": "620462",
-      "altA": "620342",
+      "altA": "620463",
       "code": "62046210000",
-      "conf": 0.7,
+      "conf": 0.85,
       "alt": "62046290000"
     },
     {
@@ -53,7 +215,7 @@
       "hs6A": "640220",
       "altA": "640299",
       "code": "64022000000",
-      "conf": 0.6,
+      "conf": 0.7,
       "alt": "64029910000"
     },
     {
@@ -62,7 +224,7 @@
       "hs6A": "701090",
       "altA": "",
       "code": "70109010000",
-      "conf": 0.82,
+      "conf": 0.8,
       "alt": "70109090000"
     },
     {
@@ -71,7 +233,7 @@
       "hs6A": "711319",
       "altA": "711320",
       "code": "71131910000",
-      "conf": 0.8,
+      "conf": 0.82,
       "alt": "71132000000"
     },
     {
@@ -86,11 +248,11 @@
     {
       "d": "Stainless steel kitchen sink, single bowl",
       "truth": "732410",
-      "hs6A": "732410",
-      "altA": "732490",
+      "hs6A": "732310",
+      "altA": "732399",
       "code": "73241000000",
       "conf": 0.93,
-      "alt": "73249070000"
+      "alt": "73239390000"
     },
     {
       "d": "Brass padlock, 40 mm, with keys",
@@ -105,7 +267,7 @@
       "d": "Laptop computer, 15.6 inch, Intel i5",
       "truth": "847130",
       "hs6A": "847130",
-      "altA": "847141",
+      "altA": "",
       "code": "84713000000",
       "conf": 0.93,
       "alt": "84714100000"
@@ -116,17 +278,17 @@
       "hs6A": "841510",
       "altA": "841581",
       "code": "84151000000",
-      "conf": 0.85,
-      "alt": "84158100000"
+      "conf": 0.93,
+      "alt": "84159000000"
     },
     {
       "d": "Household refrigerator-freezer, two doors, 18 cu ft",
       "truth": "841810",
       "hs6A": "841810",
       "altA": "841821",
-      "code": "84181020000",
-      "conf": 0.5,
-      "alt": "84181010000"
+      "code": "84181010000",
+      "conf": 0.8,
+      "alt": "84181020000"
     },
     {
       "d": "Household washing machine, fully automatic, 8 kg",
@@ -134,7 +296,7 @@
       "hs6A": "845011",
       "altA": "845012",
       "code": "84501110000",
-      "conf": 0.9,
+      "conf": 0.88,
       "alt": "84501190000"
     },
     {
@@ -152,7 +314,7 @@
       "hs6A": "850760",
       "altA": "850440",
       "code": "85076000000",
-      "conf": 0.7,
+      "conf": 0.8,
       "alt": "85044000000"
     },
     {
@@ -161,8 +323,8 @@
       "hs6A": "851713",
       "altA": "851762",
       "code": "85171300000",
-      "conf": 0.97,
-      "alt": null
+      "conf": 0.95,
+      "alt": "85171410000"
     },
     {
       "d": "LED television, 55 inch, smart TV",
@@ -170,62 +332,8 @@
       "hs6A": "852872",
       "altA": "852873",
       "code": "85287200000",
-      "conf": 0.93,
-      "alt": null
-    },
-    {
-      "d": "LED light bulbs, E27, 9 W",
-      "truth": "853952",
-      "hs6A": "853950",
-      "altA": "940542",
-      "code": "94054200000",
-      "conf": 0.25,
-      "alt": null
-    },
-    {
-      "d": "Ballpoint pens, box of 50",
-      "truth": "960810",
-      "hs6A": "960810",
-      "altA": "960830",
-      "code": "96081000000",
-      "conf": 0.93,
-      "alt": null
-    },
-    {
-      "d": "Disposable baby diapers, size 3",
-      "truth": "961900",
-      "hs6A": "961900",
-      "altA": "",
-      "code": "96190012000",
-      "conf": 0.55,
-      "alt": "96190021000"
-    },
-    {
-      "d": "Sunglasses, plastic frames",
-      "truth": "900410",
-      "hs6A": "900410",
-      "altA": "900490",
-      "code": "90041000000",
-      "conf": 0.85,
-      "alt": "90049000000"
-    },
-    {
-      "d": "Plastic dolls, toy",
-      "truth": "950300",
-      "hs6A": "950300",
-      "altA": "392640",
-      "code": "95030030000",
-      "conf": 0.85,
-      "alt": "39264000000"
-    },
-    {
-      "d": "Fresh apples, Gala, 40 lb carton",
-      "truth": "080810",
-      "hs6A": "080810",
-      "altA": "",
-      "code": "08081000000",
-      "conf": 0.97,
-      "alt": null
+      "conf": 0.88,
+      "alt": "85285900000"
     },
     {
       "d": "Solar photovoltaic panels, 450 W modules",
@@ -234,14 +342,14 @@
       "altA": "854142",
       "code": "85414300000",
       "conf": 0.9,
-      "alt": "85414200000"
+      "alt": null
     },
     {
       "d": "Passenger car, petrol, 1.5 litre engine, new",
       "truth": "870322",
       "hs6A": "870322",
       "altA": "870323",
-      "code": "87032210000",
+      "code": "87032290000",
       "conf": 0.6,
       "alt": "87032320000"
     },
@@ -251,17 +359,17 @@
       "hs6A": "871200",
       "altA": "",
       "code": "87120090000",
-      "conf": 0.9,
+      "conf": 0.85,
       "alt": "87120010000"
     },
     {
       "d": "Quartz analogue wristwatch, stainless steel case",
       "truth": "910211",
-      "hs6A": "910111",
-      "altA": "910121",
-      "code": "91011100000",
-      "conf": 0.15,
-      "alt": null
+      "hs6A": "910211",
+      "altA": "910129",
+      "code": "91021100000",
+      "conf": 0.88,
+      "alt": "91021900000"
     },
     {
       "d": "Wooden dining chair, not upholstered",
@@ -282,56 +390,56 @@
       "alt": "94042900000"
     },
     {
-      "d": "Hair shampoo, 400 ml bottle",
-      "truth": "330510",
-      "hs6A": "330510",
-      "altA": "300490",
-      "code": "33051000000",
-      "conf": 0.9,
-      "alt": "30049090900"
+      "d": "LED light bulbs, E27, 9 W",
+      "truth": "853952",
+      "hs6A": "853952",
+      "altA": "940540",
+      "code": "85395200000",
+      "conf": 0.93,
+      "alt": "85395100000"
     },
     {
-      "d": "Toothpaste, fluoride, 100 ml tube",
-      "truth": "330610",
-      "hs6A": "330610",
-      "altA": "300490",
-      "code": "33061010000",
-      "conf": 0.92,
-      "alt": "33061090000"
+      "d": "Ballpoint pens, box of 50",
+      "truth": "960810",
+      "hs6A": "960810",
+      "altA": "960820",
+      "code": "96081000000",
+      "conf": 0.93,
+      "alt": "96082000000"
     },
     {
-      "d": "Toilet soap bars, 90 g",
-      "truth": "340111",
-      "hs6A": "340111",
-      "altA": "340119",
-      "code": "34011120000",
-      "conf": 0.7,
-      "alt": "34011110000"
-    },
-    {
-      "d": "Laundry detergent powder, retail 2 kg box",
-      "truth": "340250",
-      "hs6A": "340220",
-      "altA": "340250",
-      "code": "34025030000",
-      "conf": 0.85,
-      "alt": "34025090000"
-    },
-    {
-      "d": "Polyethylene garbage bags, black, 30 gal",
-      "truth": "392321",
-      "hs6A": "392321",
-      "altA": "392690",
-      "code": "39232100000",
-      "conf": 0.8,
-      "alt": "39269090900"
-    },
-    {
-      "d": "New radial car tyres 205/55R16, passenger car",
-      "truth": "401110",
-      "hs6A": "401110",
+      "d": "Disposable baby diapers, size 3",
+      "truth": "961900",
+      "hs6A": "961900",
       "altA": "",
-      "code": "40111000000",
+      "code": "96190012000",
+      "conf": 0.6,
+      "alt": "96190021000"
+    },
+    {
+      "d": "Sunglasses, plastic frames",
+      "truth": "900410",
+      "hs6A": "900410",
+      "altA": "900490",
+      "code": "90041000000",
+      "conf": 0.9,
+      "alt": "90049000000"
+    },
+    {
+      "d": "Plastic dolls, toy",
+      "truth": "950300",
+      "hs6A": "950300",
+      "altA": "",
+      "code": "95030030000",
+      "conf": 0.88,
+      "alt": "95030090000"
+    },
+    {
+      "d": "Fresh apples, Gala, 40 lb carton",
+      "truth": "080810",
+      "hs6A": "080810",
+      "altA": "",
+      "code": "08081000000",
       "conf": 0.97,
       "alt": null
     },
@@ -341,8 +449,8 @@
       "hs6A": "070310",
       "altA": "",
       "code": "07031010000",
-      "conf": 0.93,
-      "alt": null
+      "conf": 0.95,
+      "alt": "07031020000"
     },
     {
       "d": "Full cream milk powder, 26% fat, unsweetened, 400 g tins",
@@ -350,7 +458,7 @@
       "hs6A": "040221",
       "altA": "040229",
       "code": "04022100100",
-      "conf": 0.78,
+      "conf": 0.8,
       "alt": "04022100900"
     },
     {
@@ -360,7 +468,7 @@
       "altA": "040610",
       "code": "04069000000",
       "conf": 0.93,
-      "alt": "04061000000"
+      "alt": "04063000000"
     },
     {
       "d": "Fresh hen eggs in shell, 30 dozen case",
@@ -368,7 +476,7 @@
       "hs6A": "040721",
       "altA": "040711",
       "code": "04072100000",
-      "conf": 0.88,
+      "conf": 0.9,
       "alt": "04071120000"
     },
     {
@@ -377,7 +485,7 @@
       "hs6A": "160250",
       "altA": "160210",
       "code": "16025010000",
-      "conf": 0.92,
+      "conf": 0.88,
       "alt": "16025090000"
     },
     {
@@ -387,163 +495,61 @@
       "altA": "320990",
       "code": "32091010000",
       "conf": 0.85,
-      "alt": "32091020000"
-    },
-    {
-      "d": "Cola soft drink, sweetened, 355 ml cans",
-      "truth": "220210",
-      "hs6A": "220210",
-      "altA": "220299",
-      "code": "22021010300",
-      "conf": 0.8,
-      "alt": "22021010400"
-    },
-    {
-      "d": "Lager beer made from malt, 330 ml bottles",
-      "truth": "220300",
-      "hs6A": "220300",
-      "altA": "220290",
-      "code": "22030010200",
-      "conf": 0.8,
-      "alt": "22030090200"
-    },
-    {
-      "d": "Dark rum, 40% vol, 750 ml",
-      "truth": "220840",
-      "hs6A": "220840",
-      "altA": "",
-      "code": "22084010000",
-      "conf": 0.9,
-      "alt": "22084090000"
-    },
-    {
-      "d": "Cigarettes containing tobacco, cartons of 200",
-      "truth": "240220",
-      "hs6A": "240220",
-      "altA": "240390",
-      "code": "24022000000",
-      "conf": 0.95,
-      "alt": null
-    },
-    {
-      "d": "Grey Portland cement, 42.5 kg bags",
-      "truth": "252329",
-      "hs6A": "252329",
-      "altA": "252390",
-      "code": "25232910000",
-      "conf": 0.8,
-      "alt": "25232990000"
-    },
-    {
-      "d": "Motor engine oil 5W-30, 1 qt bottles",
-      "truth": "271019",
-      "hs6A": "271019",
-      "altA": "340319",
-      "code": "27101983000",
-      "conf": 0.7,
-      "alt": "34031900000"
-    },
-    {
-      "d": "Frozen chicken leg quarters, 10 kg case",
-      "truth": "020714",
-      "hs6A": "020714",
-      "altA": "160232",
-      "code": "02071490000",
-      "conf": 0.85,
-      "alt": "02071410000"
-    },
-    {
-      "d": "Canned tuna chunks in vegetable oil, 170 g",
-      "truth": "160414",
-      "hs6A": "160414",
-      "altA": "160420",
-      "code": "16041410000",
-      "conf": 0.8,
-      "alt": "16041420000"
-    },
-    {
-      "d": "Long grain white rice, milled, 5 kg bag",
-      "truth": "100630",
-      "hs6A": "100630",
-      "altA": "100620",
-      "code": "10063041000",
-      "conf": 0.6,
-      "alt": "10063042000"
-    },
-    {
-      "d": "All purpose wheat flour, 2 kg",
-      "truth": "110100",
-      "hs6A": "110100",
-      "altA": "",
-      "code": "11010090100",
-      "conf": 0.75,
-      "alt": null
-    },
-    {
-      "d": "White granulated cane sugar, 1 kg",
-      "truth": "170199",
-      "hs6A": "170199",
-      "altA": "170114",
-      "code": "17019990000",
-      "conf": 0.7,
-      "alt": "17011410000"
-    },
-    {
-      "d": "Bottled drinking water, still, unsweetened, 500 ml",
-      "truth": "220110",
-      "hs6A": "220190",
-      "altA": "220110",
-      "code": "22019090300",
-      "conf": 0.5,
-      "alt": "22019010300"
+      "alt": "32100010000"
     },
     {
       "d": "Insecticide aerosol spray, retail 400 ml",
       "truth": "380891",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "380891",
+      "altA": "960920",
+      "code": "38089110000",
+      "conf": 0.7,
+      "alt": "38089130000"
     },
     {
       "d": "Amoxicillin 500 mg capsules, retail packs",
       "truth": "300410",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "300420",
+      "altA": "300410",
+      "code": "30041020000",
+      "conf": 0.93,
+      "alt": "30041090000"
     },
     {
       "d": "NPK fertilizer 15-15-15, 50 kg bags",
       "truth": "310520",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "313120",
+      "altA": "310520",
+      "code": "31052000000",
+      "conf": 0.93,
+      "alt": null
     },
     {
       "d": "Rigid PVC pipes, 4 inch, 20 ft lengths",
       "truth": "391723",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "391723",
+      "altA": "391732",
+      "code": "39172300000",
+      "conf": 0.93,
+      "alt": null
     },
     {
       "d": "Extension cord, 3 m, fitted with plugs, 125 V",
       "truth": "854442",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "854442",
+      "altA": "853669",
+      "code": "85444200000",
+      "conf": 0.85,
+      "alt": "85366900000"
     },
     {
       "d": "Potting soil mix with peat, perlite and added fertilizer, 40 qt",
       "truth": "382499",
-      "code": null,
-      "conf": null,
-      "alt": null,
-      "err": "This operation was aborted"
+      "hs6A": "310100",
+      "altA": "310520",
+      "code": "31010000000",
+      "conf": 0.5,
+      "alt": "27030000000"
     }
   ]
 }
