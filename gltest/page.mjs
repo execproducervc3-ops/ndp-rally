@@ -1,4 +1,4 @@
-// Robot-browser test of the real Green Lane page on askvincy.com.
+// Robot-browser test of the real Green Lane page on askvincy.com. (rerun)
 // Duty, checks, XML, tariff search and lists go to the live server; the AI steps (reading, classifying)
 // and saving are answered with canned data from the test shipments, so it costs no AI credit and writes nothing.
 // Every scenario is run with variations; any script error on the page, or any "Problem:" message, fails the test.
