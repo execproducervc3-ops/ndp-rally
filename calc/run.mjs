@@ -11,7 +11,7 @@ const cases = [
 ];
 const out = {};
 for (const c of cases) {
-  const body = new URLSearchParams({ category: code, tariff_selected: code, 'good-value': c['good-value'], qty: '34', currency: 'USD', shipping: c.shipping, insurance: c.insurance, insurance2: c.insurance2 });
+  const body = new URLSearchParams({ submit_cif: '', category: code, tariff_selected: code, 'good-value': c['good-value'], qty: '34', currency: 'USD', shipping: c.shipping, insurance: c.insurance || (c.insurance2 === 'Auto' ? (((+c['good-value']) + (+c.shipping || 0)) * 0.01).toFixed(2) : ''), insurance2: c.insurance2 });
   const r = await fetch(base + 'general-calculator.php', { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   const h = await r.text(); fs.writeFileSync('data/calc/post-' + c.insurance2 + (c.shipping ? '' : '-nofreight') + '.html', h); const t = strip(h);
   const hits = [...t.matchAll(/(Insurance|C\.?I\.?F|Import Duty|Duty|CSC|Customs Service|VAT|Excise|Total)[^0-9]{0,40}[\d,]+\.\d{2}/gi)].map(m => m[0]); out[c.name] = hits; console.log('=== ' + c.name, r.status, hits.slice(0, 30).join(' | '));
