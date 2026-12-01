@@ -1,10 +1,9 @@
-// Save SVG Customs' general calculator page and its scripts, to read how it works out insurance.
+// Save SVG Customs pages that carry code lists (procedure codes, forms, exemptions, news on 4.4.0), plus any linked PDFs/XLS.
 import fs from 'fs';
-fs.mkdirSync('data/calc', { recursive: true });
+fs.mkdirSync('data/codes', { recursive: true });
 const base = 'https://customs.gov.vc/';
-const r = await fetch(base + 'general-calculator.php'); const html = await r.text();
-fs.writeFileSync('data/calc/general-calculator.html', html); console.log('page', r.status, html.length);
-const srcs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(m => m[1]).filter(s => !/googletag|gtag|analytics|jquery\.min|bootstrap/i.test(s));
-for (const s of srcs) { try { const u = new URL(s, base).href; const t = await (await fetch(u)).text(); fs.writeFileSync('data/calc/' + u.split('/').pop().split('?')[0], t); console.log('script', u, t.length); } catch (e) { console.log('fail', s, e.message); } }
-const links = [...html.matchAll(/href=["']([^"']*(insurance|calculat)[^"']*)["']/gi)].map(m => m[1]);
-for (const l of [...new Set(links)]) { try { const u = new URL(l, base).href; const t = await (await fetch(u)).text(); fs.writeFileSync('data/calc/link-' + u.split('/').pop().split('?')[0].replace(/[^\w.-]/g, '_') + '.html', t); console.log('link', u, t.length); } catch (e) {} }
+const pages = ['customs-procedure-codes', 'customs-forms', 'exemptions-concessions', 'customs-news-press-release-for-asycudaw-4.4.0', 'warehouse-bonded-goods', 'registration-of-importers', 'brokers-list', 'downloads'];
+const files = new Set();
+for (const p of pages) { try { const r = await fetch(base + p); const h = await r.text(); fs.writeFileSync(`data/codes/${p}.html`, h); console.log(p, r.status, h.length);
+  for (const m of h.matchAll(/href=["']([^"']+\.(pdf|xlsx?|csv|docx?|xml|xsd))["']/gi)) files.add(new URL(m[1], base).href); } catch (e) { console.log(p, e.message); } }
+for (const f of files) { try { const r = await fetch(f); if (!r.ok) { console.log('file', r.status, f); continue; } const b = Buffer.from(await r.arrayBuffer()); if (b.length > 15e6) continue; fs.writeFileSync('data/codes/' + decodeURIComponent(f.split('/').pop()).replace(/[^\w.-]/g, '_'), b); console.log('file', b.length, f); } catch (e) {} }
