@@ -13,49 +13,48 @@
           }
         }
       ],
-      "ms": 1420,
+      "ms": 324,
       "status": 200
     }
   },
   "withFertilizer": {
     "A": {
-      "lines": [
-        {
-          "final": {
-            "code": "27030000000",
-            "confidence": 1,
-            "source": "broker",
-            "reason": "Broker confirmed this line for \"Potting mix, peat based, 40 qt bag\" on 2026-12-01.",
-            "alternative": null,
-            "questions": []
-          }
-        }
-      ],
-      "ms": 326,
-      "status": 200
+      "error": "This operation was aborted",
+      "ms": 24183,
+      "status": 500
     }
   },
   "purePeat": {
-    "A": {
-      "lines": [
-        {
-          "final": {
-            "code": "27030000000",
-            "confidence": 1,
-            "source": "broker",
-            "reason": "Broker confirmed this line for \"Potting mix, peat based, 40 qt bag\" on 2026-12-01.",
-            "alternative": null,
-            "questions": []
-          }
-        }
-      ],
-      "ms": 318,
-      "status": 200
-    }
+    "hs6": "270300",
+    "msA": 6720,
+    "msB": 2801,
+    "code": "27030000000",
+    "reason": "Under GRI 1 heading 2703 covers peat, and a mix that is 95% sphagnum peat with only a little lime (a pH adjuster) and no fertilizer or soil keeps the character of peat; a mix with significant other non-peat components would instead go to 3824.99 as a prepared product not elsewhere specified. Heading 2703 covers peat whether or not agglomerated. The mix is 95% sphagnum peat with only a little lime as a pH adjuster, with no fertilizer and no soil, so it keeps the essential character of peat under GRI 1 and does not go to the 3824.99 residual heading.",
+    "confidence": 0.8,
+    "alternative": "38249900000",
+    "alt_reason": "An officer could treat it as a prepared growing medium of 3824.99 if the remaining ~5% includes other additives such as perlite or wetting agents, or if SVG practice puts bagged potting mixes there. That would raise duty from 0% to 5%.",
+    "questions": [
+      "Is the remaining ~5% only lime, or are there also perlite, vermiculite, sand or wetting agents? Does the label say 'potting mix' with any added nutrients?"
+    ],
+    "answers": [
+      {
+        "q": "What is the peat percentage?",
+        "a": "95% sphagnum peat, small amount of lime only"
+      },
+      {
+        "q": "Is any fertilizer included?",
+        "a": "No"
+      },
+      {
+        "q": "Does it contain added soil?",
+        "a": "No"
+      }
+    ],
+    "source": "suggested"
   },
   "fiveLines": {
     "status": 500,
-    "ms": 24279,
+    "ms": 24292,
     "err": "This operation was aborted",
     "hs6": []
   }

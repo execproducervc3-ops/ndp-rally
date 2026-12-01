@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01T03:52:58.868Z",
+  "at": "2026-12-01T04:02:31.098Z",
   "login": true,
   "shipments": {
     "01-paint-air": {
@@ -10,69 +10,31 @@
       "readCalls": [
         {
           "status": 200,
-          "secs": 3.028
+          "secs": 2.152
         },
         {
           "status": 200,
-          "secs": 8.746
+          "secs": 8.033
         }
       ],
       "read": {
         "ok": true,
-        "secs": 8.748,
+        "secs": 8.035,
         "uncertain": []
       },
       "clsA": {
         "status": 200
       },
       "clsB": {
-        "status": 200
+        "status": 500,
+        "err": "reader gave no JSON"
       },
-      "classifySecs": 31.756,
+      "classifySecs": 33.557,
       "prepare": {
         "status": 200,
-        "checks": [
-          {
-            "level": "check",
-            "msg": "Consignee differs: invoice \"HARBOURVIEW HARDWARE LTD (TEST)\" / transport \"HARBOURVIEW HARDWARE LTD (TEST), Bay Street, Kingstown, St Vincent and the Grenadines\""
-          },
-          {
-            "level": "check",
-            "msg": "Line 1: Is the binder confirmed as an acrylic/vinyl polymer dispersion in water?"
-          },
-          {
-            "level": "check",
-            "msg": "Line 2: tariff line 96034030000 is low confidence — broker to confirm"
-          },
-          {
-            "level": "check",
-            "msg": "Line 2: Is the kit put up as a set for retail sale?"
-          },
-          {
-            "level": "check",
-            "msg": "Line 3: tariff line 96034020000 is low confidence — broker to confirm"
-          },
-          {
-            "level": "check",
-            "msg": "Line 3: Is it a general paint brush rather than an artists' brush (9603.30) or a cosmetic brush?"
-          },
-          {
-            "level": "check",
-            "msg": "Line 4: Is it a cement-and-sand dry powder, or a polymer/resin-based or ready-mixed paste adhesive?"
-          },
-          {
-            "level": "check",
-            "msg": "Line 5: Is the pipe rigid PVC (or CPVC) rather than flexible hose?"
-          }
-        ],
-        "ready": true,
-        "totalDue": 3221.21,
-        "totals": {
-          "ICD": 1076.99,
-          "CSC": 515.31,
-          "VAT": 1628.91
-        },
-        "xmlBytes": 12473
+        "checks": [],
+        "ready": false,
+        "xmlBytes": 0
       },
       "score": {
         "right": 36,
@@ -83,47 +45,27 @@
         {
           "desc": "Acrylic latex exterior paint, white, 1 gal",
           "key": "32091010",
-          "got": "32091010000",
-          "conf": 0.85,
-          "alt": "32091020000",
-          "reason": "Heading 3209 covers paints and varnishes based on synthetic polymers dispersed in an aqueous medium, and 3209.10 specifically covers acrylic or vinyl polymers (GRI 1, 6). Acrylic latex paint is a water-dispersed acrylic paint under heading 3209, subheading 3209.10 (GRI 1, 6). A ready-mixed white exterior paint is a 'Paints' line, not an enamel or varnish.",
-          "same6": true
+          "same6": false
         },
         {
           "desc": "Paint roller kit, 9 in, with tray",
           "key": "96034000",
-          "got": "96034030000",
-          "conf": 0.6,
-          "alt": "96034020000",
-          "reason": "Heading 9603 covers paint rollers (9603.40), and in a roller and tray kit the roller gives the set its essential character under GRI 3(b), so the kit follows the roller. Heading 9603, subheading 9603.40: the roller gives the kit its essential character (GRI 3(b)), so the set follows the paint pads and rollers line. The candidate descriptions look misaligned in the tariff data; the text 'Paint pads and rollers' is attached to 96034030000.",
-          "same6": true
+          "same6": false
         },
         {
           "desc": "Synthetic paint brush, 3 in",
           "key": "96034000",
-          "got": "96034020000",
-          "conf": 0.6,
-          "alt": "96034030000",
-          "reason": "A synthetic-bristle paint brush falls in heading 9603, subheading 9603.40 for paint, distemper and varnish brushes (GRI 1). A general-purpose synthetic paint brush falls in 9603.40 (paint, distemper, varnish or similar brushes). The parent text ending '(other than brushes of subheading 9603.30)' is attached to 96034020000, so this is the brush line rather than the pads and rollers line.",
-          "same6": true
+          "same6": false
         },
         {
           "desc": "Ceramic tile adhesive, 50 lb bag",
           "key": "32149000",
-          "got": "38245000000",
-          "conf": 0.7,
-          "alt": "32149000000",
-          "reason": "A cement-based tile adhesive sold in dry bags is a non-refractory mortar under heading 3824 (3824.50); GRI 1 and 6 apply, and heading 3214 is the competing mastic and surfacing-preparation heading. A 50 lb bag of dry cement-based tile adhesive is a non-refractory mortar under 3824.50 (GRI 1, 6). The bag is far above the 1 kg retail limit for heading 3506, and a dry powder is not a mastic or surfacing preparation of 3214.",
           "same6": false
         },
         {
           "desc": "PVC pipe, 1/2 in x 10 ft, Sch 40",
           "key": "39172390",
-          "got": "39172300000",
-          "conf": 0.95,
-          "alt": null,
-          "reason": "Rigid PVC Schedule 40 pipe is a rigid tube or pipe of polymers of vinyl chloride, which falls in 3917.23 (GRI 1). Rigid PVC Schedule 40 pipe is a rigid tube or pipe of polymers of vinyl chloride under 3917.23 (GRI 1). This is the only candidate line.",
-          "same6": true
+          "same6": false
         }
       ]
     },
@@ -135,16 +77,16 @@
       "readCalls": [
         {
           "status": 200,
-          "secs": 3.044
+          "secs": 10.192
         },
         {
           "status": 200,
-          "secs": 7.229
+          "secs": 8.081
         }
       ],
       "read": {
         "ok": true,
-        "secs": 7.23,
+        "secs": 10.192,
         "uncertain": []
       },
       "clsA": {
@@ -153,14 +95,10 @@
       "clsB": {
         "status": 200
       },
-      "classifySecs": 27.638,
+      "classifySecs": 30.198,
       "prepare": {
         "status": 200,
         "checks": [
-          {
-            "level": "check",
-            "msg": "Consignee differs: invoice \"BLUE BAY RESTAURANT (TEST)\" / transport \"BLUE BAY RESTAURANT (TEST), Villa, St Vincent, St Vincent and the Grenadines\""
-          },
           {
             "level": "ok",
             "msg": "FOB: freight 1850.00 taken from the bill of lading"
@@ -175,15 +113,15 @@
           },
           {
             "level": "check",
-            "msg": "Line 1: Is the rice wholly milled or semi-milled (check the supplier spec)?"
+            "msg": "Line 1: Is the rice wholly milled (white) rather than semi-milled or husked brown parboiled rice?"
           },
           {
             "level": "check",
-            "msg": "Line 2: Confirm the product is plain diced tomatoes and not a sauce or paste with added ingredients (2103 or 2002.90)."
+            "msg": "Line 2: Is the product plain diced tomatoes in juice, with no significant added ingredients such as chili, onion or herbs, and not preserved in vinegar?"
           },
           {
             "level": "check",
-            "msg": "Line 3: Does the oil meet extra virgin grade, and is it free of any blend with other oils?"
+            "msg": "Line 3: Does the label or certificate confirm extra virgin grade (free acidity 0.8% or less)?"
           },
           {
             "level": "check",
@@ -191,11 +129,11 @@
           },
           {
             "level": "check",
-            "msg": "Line 4: Is the sugar refined, or raw cane sugar (1701.13/1701.14)?"
+            "msg": "Line 4: Is the sugar refined white sugar and not raw sugar?"
           },
           {
             "level": "check",
-            "msg": "Line 5: Confirm the napkins are paper-based and not nonwoven or plastic."
+            "msg": "Line 5: Are the napkins intended for table or dining use (serviettes), or sold as facial or hand tissues?"
           }
         ],
         "ready": true,
@@ -205,7 +143,7 @@
           "CSC": 1366.6,
           "VAT": 3744.46
         },
-        "xmlBytes": 12391
+        "xmlBytes": 12386
       },
       "score": {
         "right": 36,
@@ -218,26 +156,26 @@
           "key": "10063000",
           "got": "10063060900",
           "conf": 0.55,
-          "alt": "10063030900",
-          "reason": "Heading 1006 (rice); under Subheading Note 1 to Chapter 10, parboiled rice is classified by degree of milling, and a retail-style long grain parboiled rice is presumed semi-milled or wholly milled (GRI 1, GRI 6). Heading 1006, parboiled rice classified by degree of milling (Subheading Note 1 to Ch. 10). Long grain US parboiled rice is normally wholly milled (1006.30). A 25 lb bag (about 11.3 kg) is over 10 kg and not a retail pack, so the 'not for retail sale' parboiled line applies, not the 'not more than 10 kg' line.",
+          "alt": "10063060100",
+          "reason": "Heading 1006 (rice) under GRI 1: parboiled long grain rice sold as ordinary consumer rice is normally milled, so it falls in 1006.30 (semi-milled or wholly milled), and parboiling does not change the heading. Heading 1006. Ordinary parboiled long grain rice is wholly milled, so it falls in 1006.30 (Note: parboiling doesn't change the heading). The 25 lb bag (about 11.3 kg) exceeds the 10 kg limit of 10063050000, so the 'other wholly milled parboiled rice' lines apply. A bag this size reads as bulk/wholesale rather than a retail pack.",
           "same6": true
         },
         {
           "desc": "Diced tomatoes, canned, 6 x 102 oz case",
           "key": "20021000",
           "got": "20021090000",
-          "conf": 0.9,
+          "conf": 0.88,
           "alt": null,
-          "reason": "Heading 2002 (tomatoes prepared or preserved otherwise than by vinegar or acetic acid); diced canned tomatoes are tomatoes in pieces, so 2002.10 applies (GRI 1, GRI 6). Heading 2002, tomatoes prepared or preserved otherwise than by vinegar. Diced tomatoes are tomatoes in pieces, so 2002.10 applies (GRI 1, 6). A 6 x 102 oz case has can sizes of about 2.9 kg, well under the 50 kg threshold, so the 'Other' line applies.",
+          "reason": "Heading 2002 (tomatoes prepared or preserved otherwise than by vinegar or acetic acid) under GRI 1: diced canned tomatoes are tomatoes in pieces, so 1 of the subheadings 2002.10 (whole or in pieces) applies. Heading 2002, subheading 2002.10: tomatoes whole or in pieces, which covers diced canned tomatoes. Each can is about 2.9 kg (6 x 102 oz, about 17 kg per case), well under the 50 kg threshold for the lower-duty line, so the 'Other' line applies.",
           "same6": true
         },
         {
           "desc": "Extra virgin olive oil, 4 x 1 gal case",
           "key": "15091000",
           "got": "15092000000",
-          "conf": 0.93,
+          "conf": 0.9,
           "alt": "15093000000",
-          "reason": "Heading 1509 (olive oil, virgin, from the fruit by mechanical means); the subheading for extra virgin olive oil is 1509.20 (GRI 1, GRI 6). Heading 1509, virgin olive oil obtained by mechanical means. Extra virgin grade is classified at 1509.20 (GRI 1, 6). Packing size does not change the code.",
+          "reason": "Heading 1509 covers olive oil from the fruit by mechanical means only, and under GRI 1 and GRI 6 extra virgin oil falls in subheading 1509.20 (HS 2022). The 1-gallon packaging does not affect the six-digit subheading. Heading 1509 covers olive oil obtained mechanically from the fruit. Under GRI 1 and GRI 6, extra virgin grade goes to subheading 1509.20. The 1-gallon packaging does not change the classification.",
           "same6": false
         },
         {
@@ -246,17 +184,17 @@
           "got": "17019990000",
           "conf": 0.6,
           "alt": "17019910000",
-          "reason": "Heading 1701 (cane or beet sugar, solid); refined white granulated sugar without added flavouring or colouring falls in 1701.99 (GRI 1, GRI 6). Heading 1701, refined white granulated cane or beet sugar with no added flavouring or colouring falls in 1701.99. Granulated sugar is not icing sugar, so the 'Other' line is the fit. The candidate's printed description mentions lactose, which looks like a data error, but it is the residual line.",
+          "reason": "Heading 1701 covers cane or beet sugar in solid form, and refined white granulated sugar with no added flavoring or coloring goes to 1701.99 under GRI 1 and GRI 6. Heading 1701 covers cane or beet sugar in solid form. Plain refined white granulated sugar with no added flavoring or coloring goes to 1701.99 (GRI 1 and GRI 6). The only national line that fits is the residual 'Other' line, because granulated sugar is not icing sugar and is not flavored or colored.",
           "same6": true
         },
         {
           "desc": "Paper napkins, 2-ply, case of 3000",
           "key": "48183000",
-          "got": "48183020000",
-          "conf": 0.88,
-          "alt": null,
-          "reason": "Heading 4818 expressly covers paper table napkins (tablecloths and serviettes) of paper pulp, paper, cellulose wadding or webs of cellulose fibres (GRI 1). Heading 4818 expressly covers paper table napkins. The 'Serviettes' line is the national subheading for table napkins.",
-          "same6": true
+          "got": "48189000000",
+          "conf": 0.72,
+          "alt": "48182000200",
+          "reason": "Paper napkins are household or sanitary articles of paper pulp, paper, cellulose wadding or webs of cellulose fibres, so they fall in heading 4818. Under GRI 1 and GRI 6, napkins are not named in 4818.10 (toilet paper), 4818.20 (handkerchiefs, cleansing or facial tissues, towels) or 4818.30 (tablecloths and serviettes). Wait: 4818.30 is tablecloths and serviettes in HS 2002 but was deleted in HS 2007, so for HS 2022 the residual 4818.90 applies, while 4818.20 is the alternative if the napkins are classed as tissue-type hand or facial wipes. Paper napkins are household paper articles of heading 4818. The candidate list has no separate line for tablecloths and serviettes, so table napkins fall in the residual 'Other' line (4818.90) under GRI 1 and 6. They are not handkerchiefs, cleansing or facial tissues, or towels (4818.20).",
+          "same6": false
         }
       ]
     },
@@ -269,52 +207,73 @@
       "readCalls": [
         {
           "status": 200,
-          "secs": 3.146
+          "secs": 2.767
         },
         {
           "status": 200,
-          "secs": 7.18
+          "secs": 6.921
         },
         {
           "status": 200,
-          "secs": 3.619
+          "secs": 6.913
         }
       ],
       "read": {
         "ok": true,
-        "secs": 7.182,
-        "uncertain": []
+        "secs": 6.923,
+        "uncertain": [
+          {
+            "field": "transport.flight_or_vessel",
+            "reason": "Flight date is printed as '22 NOV' without a year; the year is not stated on the flight line (the AWB was executed on 2026-11-20)."
+          }
+        ]
       },
       "clsA": {
         "status": 200
       },
-      "classifySecs": 0.408,
+      "classifySecs": 0.246,
       "prepare": {
         "status": 200,
         "checks": [
-          {
-            "level": "check",
-            "msg": "Consignee differs: invoice \"VALLEY GARDEN SUPPLY (TEST)\" / transport \"VALLEY GARDEN SUPPLY (TEST), Mesopotamia, St Vincent and the Grenadines\""
-          },
           {
             "level": "check",
             "msg": "No insurance on any document: enter the amount, or the figure Customs applies when none is declared"
           },
           {
             "level": "ok",
-            "msg": "Permit TEST-PIP-2026-0117 names the importer"
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 names the importer"
+          },
+          {
+            "level": "ok",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 quotes this invoice"
+          },
+          {
+            "level": "ok",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 valid 2026-11-10 to 2027-02-10"
+          },
+          {
+            "level": "ok",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117: Live ornamental plants (croton, bougainvillea) — 180 of 200 units allowed"
+          },
+          {
+            "level": "check",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117: allows 10 kg of Vegetable seeds (tomato) — weight not on the invoice, confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117: allows 1000 kg of Peat-based potting mix, sterile — weight not on the invoice, confirm"
           },
           {
             "level": "stop",
-            "msg": "Permit TEST-PIP-2026-0117 requires: Consignment must be accompanied by an original phytosanitary certificate from the exporting country."
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 requires a document that wasn't uploaded: Original phytosanitary certificate from the exporting country"
           },
           {
-            "level": "stop",
-            "msg": "Permit TEST-PIP-2026-0117 requires: Plants must be free of soil, pests and disease; growing media must be sterile."
+            "level": "check",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 condition: Plants must be free of soil, pests and disease; growing media must be sterile"
           },
           {
-            "level": "stop",
-            "msg": "Permit TEST-PIP-2026-0117 requires: Consignment is subject to inspection on arrival before release."
+            "level": "check",
+            "msg": "Plant Import Permit TEST-PIP-2026-0117 condition: Consignment is subject to inspection on arrival before release"
           }
         ],
         "ready": true,
@@ -378,23 +337,23 @@
       "readCalls": [
         {
           "status": 200,
-          "secs": 2.549
+          "secs": 2.582
         },
         {
           "status": 200,
-          "secs": 5.86
+          "secs": 6.259
         }
       ],
       "read": {
         "ok": true,
-        "secs": 5.862,
+        "secs": 6.261,
         "uncertain": []
       },
       "clsA": {
         "status": 500,
-        "err": "The AI reply was cut short; please try again"
+        "err": "This operation was aborted"
       },
-      "classifySecs": 21.713,
+      "classifySecs": 24.282,
       "prepare": {
         "status": 200,
         "checks": [
