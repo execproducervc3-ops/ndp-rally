@@ -9,6 +9,8 @@ const out = {};
 out.noAnswers = await run(base);
 out.withFertilizer = await run({ ...base, answers: [{ q: 'What is the peat percentage?', a: 'About 60% peat, rest perlite and bark' }, { q: 'Is any fertilizer included?', a: 'Yes, slow-release NPK fertilizer added' }, { q: 'Does it contain added soil?', a: 'No' }] });
 out.purePeat = await run({ ...base, answers: [{ q: 'What is the peat percentage?', a: '95% sphagnum peat, small amount of lime only' }, { q: 'Is any fertilizer included?', a: 'No' }, { q: 'Does it contain added soil?', a: 'No' }] });
+out.another1 = await run({ ...base, exclude: ['27030000000'] });
+out.another2 = await run({ ...base, exclude: ['27030000000', out.another1.code].filter(Boolean) });
 // five-line shipment in one classify call (was timing out)
 const five = ['Feathered headpiece, ostrich and pheasant plumes', 'Sequin fabric, polyester, 1.2 m wide', 'Rhinestone costume jewellery, glass stones on base metal', 'Wire frame for carnival backpiece, steel', 'Woven trimming braid, polyester'].map(d => ({ description: d, origin: 'CN', unit: 'pc', quantity: 10, unit_price: 20 }));
 const F = await call('classifyA', { items: five }); out.fiveLines = { status: F.status, ms: F.ms, err: F.err || F.error, hs6: (F.lines || []).map(l => l && l.stageA && l.stageA.hs6) };
