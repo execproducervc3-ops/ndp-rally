@@ -1,4 +1,4 @@
-// Live: a freight bill broken into parts (pickup, ocean freight, fuel, security, handling, documentation) plus packing.
+// Live: a freight bill broken into parts (pickup, ocean freight, fuel, security, handling, documentation) plus packing. (rerun)
 // Expect: external freight 475.50, inland 45.00, other 30.00; no insurance → 1% of C&F (1,621 + 45 + 475.50 = 2,141.50) = 21.42
 import fs from 'fs';
 const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
