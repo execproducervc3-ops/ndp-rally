@@ -1,0 +1,614 @@
+{
+  "at": "2026-12-01T03:23:10.584Z",
+  "login": true,
+  "shipments": {
+    "01-paint-air": {
+      "photos": [
+        "awb-photo.jpg",
+        "invoice-photo.jpg"
+      ],
+      "readCalls": [
+        {
+          "status": 200,
+          "secs": 7.648
+        },
+        {
+          "status": 200,
+          "secs": 11.988
+        }
+      ],
+      "read": {
+        "ok": true,
+        "secs": 11.991,
+        "uncertain": [
+          {
+            "field": "transport.insurance",
+            "reason": "No insurance amount is printed on the air waybill."
+          },
+          {
+            "field": "transport.flight_or_vessel",
+            "reason": "Flight date is printed as '20 NOV' with no year. The waybill was executed 2026-11-18 at Miami (MIA)."
+          },
+          {
+            "field": "declared value for customs",
+            "reason": "The field reads 'NVD' (no value declared), so there is no declared value."
+          },
+          {
+            "field": "document validity",
+            "reason": "The document is stamped 'TEST · NOT VALID' and its names are marked '(TEST)'."
+          },
+          {
+            "field": "invoice / permits",
+            "reason": "Only an air waybill was provided. Invoice GBS-INV-24118 is referenced on it, but the invoice itself was not photographed."
+          },
+          {
+            "field": "lines[].net_kg",
+            "reason": "Net weights per line are not shown on the invoice; only total gross weight (2,095 kg) is given."
+          },
+          {
+            "field": "transport",
+            "reason": "The invoice references AWB 000-12345675 via TEST AIR CARGO, but no air waybill was photographed, so the transport section is omitted."
+          },
+          {
+            "field": "document validity",
+            "reason": "The document is marked 'TEST DOCUMENT · NOT VALID · FOR SOFTWARE TESTING ONLY', and the names carry '(TEST)'."
+          },
+          {
+            "field": "charges.internal_freight",
+            "reason": "'Inland freight to airport' (102.00) is mapped to internal_freight as labeled, but it may be a charge in the origin country."
+          }
+        ]
+      },
+      "clsA": {
+        "status": 200
+      },
+      "clsB": {
+        "status": 200
+      },
+      "classifySecs": 24.158,
+      "prepare": {
+        "status": 200,
+        "checks": [
+          {
+            "level": "check",
+            "msg": "Line 1: Is the binder acrylic or vinyl and the medium water?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 2: tariff line 96034030000 is low confidence — broker to confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Line 2: Are the roller and tray packed together for retail sale as a set?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 3: tariff line 96034020000 is low confidence — broker to confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Line 3: Is it a decorating brush rather than an artists' brush?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 4: Is it Portland cement with sand and polymer additives, or a ready-mixed organic mastic?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 5: Is the pipe rigid PVC rather than CPVC or flexible?"
+          }
+        ],
+        "ready": true,
+        "totalDue": 3221.21,
+        "totals": {
+          "ICD": 1076.99,
+          "CSC": 515.31,
+          "VAT": 1628.91
+        },
+        "xmlBytes": 12473
+      },
+      "score": {
+        "right": 36,
+        "total": 36,
+        "misses": []
+      },
+      "hs": [
+        {
+          "desc": "Acrylic latex exterior paint, white, 1 gal",
+          "key": "32091010",
+          "got": "32091010000",
+          "conf": 0.8,
+          "alt": "32091020000",
+          "reason": "Heading 3209 covers paints and varnishes based on synthetic polymers dispersed in an aqueous medium, and 3209.10 specifically covers acrylic or vinyl polymers (GRI 1, 6). Water-based acrylic exterior paint falls in heading 3209, subheading 3209.10 (acrylic or vinyl polymers in aqueous medium). Within that subheading the national line for 'Paints' fits a standard white exterior paint better than the enamel or varnish lines.",
+          "same6": true
+        },
+        {
+          "desc": "Paint roller kit, 9 in, with tray",
+          "key": "96034000",
+          "got": "96034030000",
+          "conf": 0.6,
+          "alt": "96034020000",
+          "reason": "A roller and tray sold together as a retail set is classified under GRI 3(b) by the component giving essential character, which is the paint roller in 9603.40; the tray is incidental. Under GRI 3(b), a roller and tray retail set takes its essential character from the paint roller, so it goes to 9603.40 (paint pads and rollers). The candidate descriptions are scrambled. The 96034030 line carries the 'Paint pads and rollers' text, so I chose it over 96034020.",
+          "same6": true
+        },
+        {
+          "desc": "Synthetic paint brush, 3 in",
+          "key": "96034000",
+          "got": "96034020000",
+          "conf": 0.6,
+          "alt": "96034030000",
+          "reason": "Heading 9603 covers brooms and brushes, and 9603.40 specifically covers paint, distemper and varnish brushes, so a 3 in synthetic paint brush belongs here (GRI 1). A paint brush falls in heading 9603, subheading 9603.40 (paint, distemper and varnish brushes). The 96034020 line is chosen because the 96034030 text is attached to pads and rollers, though the descriptions appear shifted.",
+          "same6": true
+        },
+        {
+          "desc": "Ceramic tile adhesive, 50 lb bag",
+          "key": "32149000",
+          "got": "38245000000",
+          "conf": 0.75,
+          "alt": "32149000000",
+          "reason": "A cement-based powder tile adhesive is a non-refractory mortar, which falls under 3824.50 as a chemical preparation not elsewhere specified (GRI 1, 6). A cement-based powder tile adhesive in a 50 lb bag is a non-refractory mortar under 3824.50. It exceeds the 1 kg retail limit for heading 3506 adhesives, and it is not a bare cement of Chapter 25.",
+          "same6": false
+        },
+        {
+          "desc": "PVC pipe, 1/2 in x 10 ft, Sch 40",
+          "key": "39172390",
+          "got": "39172300000",
+          "conf": 0.93,
+          "alt": null,
+          "reason": "Rigid tubes and pipes of polymers of vinyl chloride fall under 3917.23 (GRI 1). Rigid PVC pipe (Sch 40) is a tube or pipe of polymers of vinyl chloride, classified in 3917.23 under GRI 1. It is the only candidate.",
+          "same6": true
+        }
+      ]
+    },
+    "02-groceries-sea": {
+      "photos": [
+        "bill-of-lading-photo.jpg",
+        "invoice-photo.jpg"
+      ],
+      "readCalls": [
+        {
+          "status": 200,
+          "secs": 7.135
+        },
+        {
+          "status": 200,
+          "secs": 10.14
+        }
+      ],
+      "read": {
+        "ok": true,
+        "secs": 10.141,
+        "uncertain": [
+          {
+            "field": "transport.freight_terms",
+            "reason": "Freight is marked COLLECT, yet an ocean freight amount of 1850.00 USD is also printed. Both are recorded as printed."
+          },
+          {
+            "field": "document validity",
+            "reason": "The page is marked 'TEST DOCUMENT · NOT VALID · FOR SOFTWARE TESTING ONLY' and carries a 'TEST · NOT VALID' watermark."
+          },
+          {
+            "field": "invoice",
+            "reason": "No invoice photo was supplied, so the invoice section is omitted. The B/L references invoice NBF-77302."
+          },
+          {
+            "field": "permits",
+            "reason": "No permit photo was supplied, so the permits section is omitted."
+          },
+          {
+            "field": "invoice.lines[].hs_on_invoice",
+            "reason": "No HS codes printed on the invoice"
+          },
+          {
+            "field": "invoice.lines[].net_kg",
+            "reason": "No net weights printed per line; only total gross weight given"
+          },
+          {
+            "field": "transport",
+            "reason": "Invoice references B/L TSTL-PEF-0045512 (Via TEST LINE SHIPPING) but no transport document was photographed"
+          },
+          {
+            "field": "document",
+            "reason": "Page is marked 'TEST DOCUMENT · NOT VALID'; names include '(TEST)' as printed"
+          }
+        ]
+      },
+      "clsA": {
+        "status": 200
+      },
+      "clsB": {
+        "status": 200
+      },
+      "classifySecs": 30.577,
+      "prepare": {
+        "status": 200,
+        "checks": [
+          {
+            "level": "ok",
+            "msg": "FOB: freight 1850.00 taken from the bill of lading"
+          },
+          {
+            "level": "ok",
+            "msg": "Insurance 45.00 taken from the transport document"
+          },
+          {
+            "level": "check",
+            "msg": "Line 1: tariff line 10063060900 is low confidence — broker to confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Line 1: Is the rice wholly milled (white) or semi-milled/brown?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 2: Is the product preserved with vinegar or seasoned as a sauce? That would change the heading."
+          },
+          {
+            "level": "check",
+            "msg": "Line 3: Is there a grade certificate confirming extra virgin?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 4: tariff line 17019990000 is low confidence — broker to confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Line 4: Is the sugar refined white (polarization 99.5 or higher) or raw cane sugar?"
+          }
+        ],
+        "ready": true,
+        "totalDue": 10661.98,
+        "totals": {
+          "ICD": 5550.92,
+          "CSC": 1366.6,
+          "VAT": 3744.46
+        },
+        "xmlBytes": 12391
+      },
+      "score": {
+        "right": 36,
+        "total": 36,
+        "misses": []
+      },
+      "hs": [
+        {
+          "desc": "Long grain parboiled rice, 25 lb bag",
+          "key": "10063000",
+          "got": "10063060900",
+          "conf": 0.6,
+          "alt": "10063060100",
+          "reason": "Heading 1006 covers rice, and parboiled rice is classified by degree of milling, so milled long grain parboiled rice falls in 1006.30 (GRI 1, Chapter 10 subheading structure). Heading 1006, long grain parboiled rice, assumed wholly milled (white), so 1006.30 wholly milled parboiled. A 25 lb bag (about 11.3 kg) is over 10 kg, so the 'not more than 10 kg' line does not apply. It is also a bulk or foodservice pack, not a retail pack, so 'other, not for retail sale' applies.",
+          "same6": true
+        },
+        {
+          "desc": "Diced tomatoes, canned, 6 x 102 oz case",
+          "key": "20021000",
+          "got": "20021090000",
+          "conf": 0.9,
+          "alt": null,
+          "reason": "Heading 2002 covers tomatoes prepared or preserved otherwise than by vinegar or acetic acid, and diced tomatoes are tomatoes in pieces, so 2002.10 applies (GRI 1). Heading 2002, tomatoes prepared or preserved, diced and canned, so 2002.10 (whole or in pieces). The 6 x 102 oz case holds cans of about 2.9 kg each, well under 50 kg, so the 'not less than 50 kg' line is excluded and 'Other' applies.",
+          "same6": true
+        },
+        {
+          "desc": "Extra virgin olive oil, 4 x 1 gal case",
+          "key": "15091000",
+          "got": "15092000000",
+          "conf": 0.95,
+          "alt": "15093000000",
+          "reason": "Heading 1509 covers olive oil from the fruit by mechanical means, and extra virgin grade is provided for in 1509.20 under HS 2022 (GRI 1 and 6). Heading 1509, olive oil obtained by mechanical means. Extra virgin grade is provided for in 1509.20 (GRI 1 and 6).",
+          "same6": false
+        },
+        {
+          "desc": "Granulated sugar, 50 lb bag",
+          "key": "17019900",
+          "got": "17019990000",
+          "conf": 0.5,
+          "alt": "17011490000",
+          "reason": "Heading 1701 covers cane or beet sugar in solid form, and refined white granulated sugar with no added flavoring or coloring falls under 1701.99 (GRI 1 and 6). Heading 1701, refined white granulated sugar, so 1701.99 (other). It is not icing sugar, and it is refined sugar, not raw cane sugar of 1701.14. The candidate description for this line looks garbled (a lactose phrase), but the line sits in the correct subheading as the residual line.",
+          "same6": true
+        },
+        {
+          "desc": "Paper napkins, 2-ply, case of 3000",
+          "key": "48183000",
+          "got": "48183020000",
+          "conf": 0.95,
+          "alt": null,
+          "reason": "Heading 4818 specifically names paper table napkins (serviettes) among household and sanitary paper articles, so they classify in 4818.30 (GRI 1). Heading 4818 names table napkins (serviettes) specifically, so 4818.30 applies (GRI 1). The 'Serviettes' line is the match, not 'Tablecloths'.",
+          "same6": true
+        }
+      ]
+    },
+    "03-plants-permit": {
+      "photos": [
+        "awb-photo.jpg",
+        "invoice-photo.jpg",
+        "permit-photo.jpg"
+      ],
+      "readCalls": [
+        {
+          "status": 200,
+          "secs": 5.212
+        },
+        {
+          "status": 200,
+          "secs": 11.074
+        },
+        {
+          "status": 200,
+          "secs": 5.653
+        }
+      ],
+      "read": {
+        "ok": true,
+        "secs": 11.077,
+        "uncertain": [
+          {
+            "field": "transport.insurance",
+            "reason": "No insurance amount shown on the air waybill; declared value for customs is NVD (no value declared)."
+          },
+          {
+            "field": "transport.flight_or_vessel",
+            "reason": "Flight date is printed only as '22 NOV' with no year, so it is kept as printed (TA 2207 / 22 NOV)."
+          },
+          {
+            "field": "document validity",
+            "reason": "Document is marked 'TEST DOCUMENT · NOT VALID · FOR SOFTWARE TESTING ONLY' and carries a TEST - NOT VALID stamp."
+          },
+          {
+            "field": "transport.freight",
+            "reason": "Total charge 612.00 USD is shown as weight charge; other charges 0.00. Total prepaid is 612.00."
+          },
+          {
+            "field": "document validity",
+            "reason": "Document is stamped 'TEST DOCUMENT · NOT VALID · FOR SOFTWARE TESTING ONLY' and 'TEST · NOT VALID'."
+          },
+          {
+            "field": "lines[].net_kg",
+            "reason": "No net weights are printed on the invoice."
+          },
+          {
+            "field": "transport",
+            "reason": "The invoice references AWB 000-22446688 via TEST AIR CARGO, but no air waybill photo was provided, so the transport section is omitted."
+          },
+          {
+            "field": "charges.external_freight",
+            "reason": "Printed as 'Air freight' 612.00. Assumed to be the freight to Argyle under CPT terms."
+          },
+          {
+            "field": "lines[3].origin",
+            "reason": "The potting mix line shows origin CA (Canada) while the seller is in the US. Transcribed as printed."
+          },
+          {
+            "field": "permits[0].authority_signature",
+            "reason": "Authorised officer signature line is blank."
+          },
+          {
+            "field": "document validity",
+            "reason": "Document is marked 'TEST DOCUMENT · NOT VALID · FOR SOFTWARE TESTING ONLY' with a 'TEST · NOT VALID' watermark and a 'SPECIMEN TEST ONLY' stamp, so it is not a genuine permit."
+          },
+          {
+            "field": "permits[0].country_of_origin",
+            "reason": "Permit states origin as United States (US); the permit schema has no origin field, so it is noted here."
+          }
+        ]
+      },
+      "clsA": {
+        "status": 200
+      },
+      "clsB": {
+        "status": 200
+      },
+      "classifySecs": 21.994,
+      "prepare": {
+        "status": 200,
+        "checks": [
+          {
+            "level": "check",
+            "msg": "Consignee differs: invoice \"VALLEY GARDEN SUPPLY (TEST)\" / transport \"VALLEY GARDEN SUPPLY (TEST), Mesopotamia, St Vincent and the Grenadines\""
+          },
+          {
+            "level": "check",
+            "msg": "No insurance on any document: enter the amount, or the figure Customs applies when none is declared"
+          },
+          {
+            "level": "ok",
+            "msg": "Permit TEST-PIP-2026-0117 names the importer"
+          },
+          {
+            "level": "stop",
+            "msg": "Permit TEST-PIP-2026-0117 requires: Consignment must be accompanied by an original phytosanitary certificate from the exporting country."
+          },
+          {
+            "level": "stop",
+            "msg": "Permit TEST-PIP-2026-0117 requires: Plants must be free of soil, pests and disease; growing media must be sterile."
+          },
+          {
+            "level": "stop",
+            "msg": "Permit TEST-PIP-2026-0117 requires: Consignment is subject to inspection on arrival before release."
+          },
+          {
+            "level": "check",
+            "msg": "Line 1: Are the plants rooted and growing in the pots, or unrooted cuttings?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 2: Are the plants rooted container-grown plants, or unrooted cuttings?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 3: Is the seed for sowing rather than for consumption or processing?"
+          },
+          {
+            "level": "check",
+            "msg": "Line 4: tariff line 27030000000 is low confidence — broker to confirm"
+          },
+          {
+            "level": "check",
+            "msg": "Line 4: What is the peat percentage, and what are the other components (perlite, vermiculite, sand, bark, compost)?"
+          }
+        ],
+        "ready": true,
+        "totalDue": 1637.53,
+        "totals": {
+          "ICD": 0,
+          "CSC": 427.93,
+          "VAT": 1209.6
+        },
+        "xmlBytes": 10384
+      },
+      "score": {
+        "right": 33,
+        "total": 33,
+        "misses": []
+      },
+      "hs": [
+        {
+          "desc": "Live ornamental plants: croton, 6 in pot",
+          "key": "06029090",
+          "got": "06029090000",
+          "conf": 0.92,
+          "alt": "06021000000",
+          "reason": "Heading 0602 covers live plants, and a rooted potted croton is not edible-fruit/nut stock, a rhododendron/azalea or a rose, so it falls in the residual subheading 0602.90 (GRI 1 and GRI 6). Heading 0602: a live rooted croton in a 6 in pot is an ornamental plant that is not a banana, coconut, cocoa or citrus plant. It falls in the residual national line 0602.90.90 (GRI 1, GRI 6).",
+          "same6": true
+        },
+        {
+          "desc": "Live ornamental plants: bougainvillea, 1 gal",
+          "key": "06029090",
+          "got": "06029090000",
+          "conf": 0.92,
+          "alt": "06021000000",
+          "reason": "Live bougainvillea in 1 gal containers is a live ornamental plant under heading 0602, and as a non-fruit, non-rose, non-azalea plant it goes to the residual 0602.90 (GRI 1 and GRI 6). Heading 0602: a live bougainvillea in a 1 gal container is an ornamental plant, not one of the named fruit or crop plants. It goes to the residual national line 0602.90.90 (GRI 1, GRI 6).",
+          "same6": true
+        },
+        {
+          "desc": "Vegetable seeds, tomato, 100 g pack",
+          "key": "12099100",
+          "got": "12099100000",
+          "conf": 0.96,
+          "alt": null,
+          "reason": "Heading 1209 covers seeds of a kind used for sowing, and subheading 1209.91 is for vegetable seeds, which includes tomato seed (GRI 1 and GRI 6). Heading 1209: tomato seed packed for sowing is vegetable seed under subheading 1209.91. It is the only candidate line (GRI 1, GRI 6).",
+          "same6": true
+        },
+        {
+          "desc": "Potting mix, peat based, 40 qt bag",
+          "key": "27030000",
+          "got": "27030000000",
+          "conf": 0.6,
+          "alt": "31010000000",
+          "reason": "If peat gives the mix its essential character and no fertilizer is intentionally added, it stays in 2703 (peat) under GRI 1 and GRI 3(b); a mix with added organic or chemical fertilizing material would move to Chapter 31. Heading 2703: a peat-based potting mix in which peat gives the essential character stays in peat (GRI 1, GRI 3(b)). This assumes no fertilizer is intentionally added. The candidate list has no Chapter 31 line for chemical fertilizers, so this is the better fit.",
+          "same6": true
+        }
+      ]
+    },
+    "04-mas-costumes-air": {
+      "photos": [
+        "awb-photo.jpg",
+        "invoice-photo.jpg"
+      ],
+      "readCalls": [
+        {
+          "status": 200,
+          "secs": 3.996
+        },
+        {
+          "status": 200,
+          "secs": 7.382
+        }
+      ],
+      "read": {
+        "ok": true,
+        "secs": 7.383,
+        "uncertain": [
+          {
+            "field": "transport.flight_or_vessel",
+            "reason": "Flight date printed as '24 NOV' with no year; the year is not stated, so it is kept as printed."
+          },
+          {
+            "field": "transport.insurance",
+            "reason": "No insurance amount is shown on the air waybill. Declared value for customs is 'NVD' (no value declared)."
+          },
+          {
+            "field": "document.status",
+            "reason": "The document is marked 'TEST DOCUMENT - NOT VALID - FOR SOFTWARE TESTING ONLY'."
+          },
+          {
+            "field": "transport.freight",
+            "reason": "Total charge and weight charge are both 1,240.00 USD, other charges 0.00. Taken as the freight amount."
+          },
+          {
+            "field": "transport",
+            "reason": "Only the AWB number and 'Via: TEST AIR CARGO' are printed on the invoice; no air waybill document was provided, so other transport fields are null. The carrier is taken from the 'Via' field."
+          },
+          {
+            "field": "documents",
+            "reason": "The invoice is stamped 'TEST DOCUMENT - NOT VALID - FOR SOFTWARE TESTING ONLY' and 'TEST - NOT VALID'."
+          },
+          {
+            "field": "invoice.lines.hs_on_invoice",
+            "reason": "No HS codes are printed on the invoice."
+          },
+          {
+            "field": "invoice.lines.net_kg",
+            "reason": "No net weights are printed."
+          },
+          {
+            "field": "invoice.charges",
+            "reason": "No freight, insurance or other charges are shown; the total equals the subtotal."
+          }
+        ]
+      },
+      "clsA": {
+        "status": 500,
+        "err": "Expected ',' or ']' after array element in JSON at position 2307 (line 39 column 6)"
+      },
+      "classifySecs": 21.651,
+      "prepare": {
+        "status": 200,
+        "checks": [
+          {
+            "level": "ok",
+            "msg": "EXW: freight 1240.00 taken from the air waybill"
+          },
+          {
+            "level": "check",
+            "msg": "No insurance on any document: enter the amount, or the figure Customs applies when none is declared"
+          }
+        ],
+        "ready": false,
+        "xmlBytes": 0
+      },
+      "score": {
+        "right": 36,
+        "total": 36,
+        "misses": []
+      },
+      "hs": [
+        {
+          "desc": "Dyed rooster saddle feathers, 8-10 in, ember orange, 100 pcs/bundle",
+          "key": "67010000",
+          "same6": false
+        },
+        {
+          "desc": "Sequin stretch fabric, gold, 1 yd",
+          "key": "58109200",
+          "same6": false
+        },
+        {
+          "desc": "Rhinestone trim, acrylic stones, 1 yd",
+          "key": "71179000",
+          "same6": false
+        },
+        {
+          "desc": "Headpiece wire frame, unadorned",
+          "key": "73269090",
+          "same6": false
+        },
+        {
+          "desc": "Braided elastic, 1 in, 50 yd roll",
+          "key": "58062000",
+          "same6": false
+        }
+      ]
+    }
+  }
+}
