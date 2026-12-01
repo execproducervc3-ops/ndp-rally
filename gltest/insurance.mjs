@@ -1,0 +1,8 @@
+// Live: what Green Lane charges for insurance when none is declared, on the UAT paint shipment's figures.
+const BASE = 'https://askvincy.com/.netlify/functions/greenlane', H = { 'Content-Type': 'application/json', 'x-gl-pass': process.env.GL_PASS };
+const call = async (a, b) => (await fetch(`${BASE}?action=${a}`, { method: 'POST', headers: H, body: JSON.stringify(b) })).json();
+const base = (term, charges) => ({ invoice: { number: 'T', date: '2026-11-20', currency: 'USD', incoterm: term, seller: { name: 'S' }, buyer: { name: 'B' }, charges, lines: [{ description: 'Paint', quantity: 34, unit_price: 19.25, amount: 654.5 }, { description: 'Rest of invoice', quantity: 1, unit_price: 1845.5, amount: 1845.5 }] }, transport: {}, exchangeRate: 2.717, items: [{ code: '32091010000', source: 'broker', confidence: 1 }, { code: '32091010000', source: 'broker', confidence: 1 }] });
+for (const [name, term, ch] of [['EXW, inland US$102 + freight US$486, no insurance', 'EXW', { internal_freight: 102, external_freight: 486 }], ['FOB, freight US$486, no insurance', 'FOB', { external_freight: 486 }], ['CFR (freight in price), no insurance', 'CFR', {}], ['CIF', 'CIF', {}], ['UAT as entered: inland 102, freight 486, insurance 34, other 39', 'CFR', { internal_freight: 102, external_freight: 486, insurance: 34, other: 39 }]]) {
+  const p = await call('prepare', { draft: base(term, ch) }); const it = p.assessment && p.assessment.items[0].assessment;
+  console.log(`${name}\n   paint item insurance EC$ ${it && it.costsXCD.insurance} | value ${it && it.customsValue} | total ${it && it.total} | ${(p.checks || []).filter(c => /insurance/i.test(c.msg)).map(c => c.msg).join(' ')}`);
+}
